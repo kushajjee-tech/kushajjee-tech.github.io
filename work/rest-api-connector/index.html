@@ -49,232 +49,299 @@
 <p class="eyebrow">Hevo Data → Nexla · Data integration</p>
 <h1>One connector for any REST API</h1>
 
-<p class="lede">At Hevo I built a connector that pulls from any REST API without engineering work per source. At Nexla I took the idea further with a config-driven layer.</p>
+<p class="lede">Instead of hand-coding a connector for every API, I built one generic REST connector driven by a config file. A new source became "write a config", not "write a connector".</p>
 </header>
 <div class="case-grid">
-<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#context">Context</a></li><li><a href="#constraints">Constraints</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#result">Result</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#see">See it</a></li><li><a href="#context">Context</a></li><li><a href="#problem">The problem</a></li><li><a href="#role">My role</a></li><li><a href="#why">Why this problem</a></li><li><a href="#decisions">Key decisions</a></li><li><a href="#how">How it works</a></li><li><a href="#shipped">What shipped</a></li><li><a href="#result">Results</a></li><li><a href="#change">What I&rsquo;d do differently</a></li></ol></nav>
 <article class="prose">
-<aside class="tldr" id="tldr" aria-label="Summary"><h2>TL;DR</h2><dl><div><dt>Problem</dt><dd>Long-tail sources had no native connector, and each one needed engineering work.</dd></div><div><dt>My role</dt><dd>At Hevo, I owned source integrations for a 16-person team, 8 of them engineers. At Nexla, I was a product management consultant.</dd></div><div><dt>What shipped</dt><dd>A generic REST API connector. A pre-flight config test, pipeline recovery and Data Spike Alerts. At Nexla, a config-driven layer that bundles REST pipelines into ready connectors.</dd></div><div><dt>Result</dt><dd>At Hevo, 35+ new sources in under 3 months and 200+ live customer pipelines. At Nexla, new source launches from ~3 weeks to under 2 days.</dd></div></dl></aside>
+<aside class="tldr" id="tldr" aria-label="Summary"><h2>TL;DR</h2><dl><div><dt>Problem</dt><dd>Every new source meant building another connector: auth, pagination, schema and errors, all done again. That was slow, and customers waited.</dd></div><div><dt>My role</dt><dd>At Hevo, I owned source integrations for a 16-person team, 8 of them engineers. At Nexla, I was a product management consultant.</dd></div><div><dt>What shipped</dt><dd>At Hevo, a generic REST API connector, plus a pre-flight config test, pipeline recovery from checkpoints, Data Spike Alerts and lookback windows. At Nexla, a config-driven layer that bundles chained and child calls into ready connectors.</dd></div><div><dt>Result</dt><dd>At Hevo, 35+ new sources in under 3 months, 200+ live customer pipelines, and a source connection rate from 25% to 65%+. At Nexla, new source launches from about 3 weeks to under 2 days.</dd></div></dl></aside>
+<h2 id="see">See it</h2>
+<p>There is no demo, repo or deck to link. The Hevo and Nexla work is proprietary, so I can&rsquo;t show the product, and I won&rsquo;t fake a screenshot.</p>
+<p>The two diagrams in <a href="#how">How it works</a> are schematics, labelled as such. One shows how a config becomes a pipeline. The other shows how Nexla&rsquo;s config layer shortened a launch.</p>
 <h2 id="context">Context</h2>
-<p>Hevo Data is a no-code ETL/ELT platform. While I owned source integrations, it grew from about 100 to more than 1,000 paying customers.</p>
-<p>In that time I launched 9 source integrations, powering 290+ pipelines and 236M+ events a month, and shipped 7+ capabilities adopted by 35+ of the top 70 paying customers.</p>
-<h2 id="constraints">Constraints</h2>
-<ul>
-<li>I owned the roadmap and ran sprint grooming, user stories and business cases for a 16-person cross-functional team, 8 of them engineers.</li>
-<li>Long-tail sources had no native connector, and each one needed engineering work.</li>
-<li>At Nexla I was a consultant, from December 2025 to February 2026, and new data-source launches took about 3 weeks.</li>
-</ul>
-<h2 id="decisions">Decisions</h2>
-<h3 id="generic">One connector for any REST API</h3>
-<p><strong>The call.</strong> Build one connector that works with any REST API, instead of a dedicated connector per source.</p>
-<p>The user supplies four things. The engine handles the rest.</p>
-<table>
-<thead>
-<tr>
-<th>Input</th>
-<th>What the user supplies</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>URL</td>
-<td>Where the API lives</td>
-</tr>
-<tr>
-<td>Auth</td>
-<td>How to authenticate</td>
-</tr>
-<tr>
-<td>Pagination</td>
-<td>How the API pages through results</td>
-</tr>
-<tr>
-<td>Records path</td>
-<td>Where the records sit in the response</td>
-</tr>
-</tbody>
-</table>
-<figure class="figure v"><svg class="svg-d" viewBox="0 0 440 340" role="img" aria-labelledby="t-v-connector d-v-connector" focusable="false">
-<title id="t-v-connector">Many sources, one generic REST connector</title>
-<desc id="d-v-connector">At Hevo, one generic REST connector took in 35+ new sources in under 3 months and fed 200+ live customer pipelines. The user supplies a URL, auth, pagination and a records path. At Nexla, a config layer on top cut new source launches from about 3 weeks to under 2 days.</desc>
-<defs><marker id="ah-v-connector" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
-<rect class="v-pill" x="0" y="8" width="92" height="18" rx="9"/>
-<rect class="v-pill" x="0" y="32" width="92" height="18" rx="9"/>
-<rect class="v-pill" x="0" y="56" width="92" height="18" rx="9"/>
-<rect class="v-pill" x="0" y="80" width="92" height="18" rx="9"/>
-<rect class="v-pill" x="0" y="104" width="92" height="18" rx="9"/>
-<rect class="v-pill" x="0" y="128" width="92" height="18" rx="9"/>
-<rect class="v-pill" x="0" y="152" width="92" height="18" rx="9"/>
-<rect class="v-pill" x="0" y="176" width="92" height="18" rx="9"/>
-<line class="v-fan" x1="92" y1="17" x2="184" y2="28.0"/>
-<line class="v-fan" x1="332" y1="28.0" x2="392" y2="17"/>
-<rect class="v-bar-acc" x="392" y="8" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="92" y1="41" x2="184" y2="47.4"/>
-<line class="v-fan" x1="332" y1="47.4" x2="392" y2="41"/>
-<rect class="v-bar-acc" x="392" y="32" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="92" y1="65" x2="184" y2="66.9"/>
-<line class="v-fan" x1="332" y1="66.9" x2="392" y2="65"/>
-<rect class="v-bar-acc" x="392" y="56" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="92" y1="89" x2="184" y2="86.3"/>
-<line class="v-fan" x1="332" y1="86.3" x2="392" y2="89"/>
-<rect class="v-bar-acc" x="392" y="80" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="92" y1="113" x2="184" y2="105.7"/>
-<line class="v-fan" x1="332" y1="105.7" x2="392" y2="113"/>
-<rect class="v-bar-acc" x="392" y="104" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="92" y1="137" x2="184" y2="125.1"/>
-<line class="v-fan" x1="332" y1="125.1" x2="392" y2="137"/>
-<rect class="v-bar-acc" x="392" y="128" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="92" y1="161" x2="184" y2="144.6"/>
-<line class="v-fan" x1="332" y1="144.6" x2="392" y2="161"/>
-<rect class="v-bar-acc" x="392" y="152" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="92" y1="185" x2="184" y2="164.0"/>
-<line class="v-fan" x1="332" y1="164.0" x2="392" y2="185"/>
-<rect class="v-bar-acc" x="392" y="176" width="48" height="18" rx="9"/>
-<rect class="v-card-acc" x="184" y="20" width="148" height="152" rx="10"/>
-<text class="v-ma" x="258" y="62" text-anchor="middle">ONE GENERIC</text>
-<text class="v-t" x="258" y="88" text-anchor="middle">REST</text>
-<text class="v-t" x="258" y="108" text-anchor="middle">connector</text>
-<text class="v-s" x="258" y="140" text-anchor="middle">URL · Auth</text>
-<text class="v-s" x="258" y="160" text-anchor="middle">Pagination · Path</text>
-<text class="v-t" x="0" y="216">35+ new sources</text>
-<text class="v-s" x="0" y="236">in under 3 months</text>
-<text class="v-t" x="440" y="216" text-anchor="end">200+ live</text>
-<text class="v-s" x="440" y="236" text-anchor="end">customer pipelines</text>
-<rect class="v-card" x="0" y="262" width="440" height="66" rx="8"/>
-<text class="v-m" x="16" y="286">AT NEXLA</text>
-<text class="v-s" x="16" y="312">A config layer on top: ~3 weeks to under 2 days</text>
-</svg><svg class="svg-m" viewBox="0 0 350 410" role="img" aria-labelledby="t-v-connector-m d-v-connector-m" focusable="false">
-<title id="t-v-connector-m">Many sources, one generic REST connector</title>
-<desc id="d-v-connector-m">At Hevo, one generic REST connector took in 35+ new sources in under 3 months and fed 200+ live customer pipelines. The user supplies a URL, auth, pagination and a records path. At Nexla, a config layer on top cut new source launches from about 3 weeks to under 2 days.</desc>
-<defs><marker id="ah-v-connector-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
-<rect class="v-pill" x="0" y="8" width="56" height="20" rx="10"/>
-<rect class="v-pill" x="0" y="34" width="56" height="20" rx="10"/>
-<rect class="v-pill" x="0" y="60" width="56" height="20" rx="10"/>
-<rect class="v-pill" x="0" y="86" width="56" height="20" rx="10"/>
-<rect class="v-pill" x="0" y="112" width="56" height="20" rx="10"/>
-<rect class="v-pill" x="0" y="138" width="56" height="20" rx="10"/>
-<rect class="v-pill" x="0" y="164" width="56" height="20" rx="10"/>
-<rect class="v-pill" x="0" y="190" width="56" height="20" rx="10"/>
-<line class="v-fan" x1="56" y1="18" x2="100" y2="30.0"/>
-<line class="v-fan" x1="264" y1="30.0" x2="302" y2="18"/>
-<rect class="v-bar-acc" x="302" y="8" width="48" height="20" rx="10"/>
-<line class="v-fan" x1="56" y1="44" x2="100" y2="52.9"/>
-<line class="v-fan" x1="264" y1="52.9" x2="302" y2="44"/>
-<rect class="v-bar-acc" x="302" y="34" width="48" height="20" rx="10"/>
-<line class="v-fan" x1="56" y1="70" x2="100" y2="75.7"/>
-<line class="v-fan" x1="264" y1="75.7" x2="302" y2="70"/>
-<rect class="v-bar-acc" x="302" y="60" width="48" height="20" rx="10"/>
-<line class="v-fan" x1="56" y1="96" x2="100" y2="98.6"/>
-<line class="v-fan" x1="264" y1="98.6" x2="302" y2="96"/>
-<rect class="v-bar-acc" x="302" y="86" width="48" height="20" rx="10"/>
-<line class="v-fan" x1="56" y1="122" x2="100" y2="121.4"/>
-<line class="v-fan" x1="264" y1="121.4" x2="302" y2="122"/>
-<rect class="v-bar-acc" x="302" y="112" width="48" height="20" rx="10"/>
-<line class="v-fan" x1="56" y1="148" x2="100" y2="144.3"/>
-<line class="v-fan" x1="264" y1="144.3" x2="302" y2="148"/>
-<rect class="v-bar-acc" x="302" y="138" width="48" height="20" rx="10"/>
-<line class="v-fan" x1="56" y1="174" x2="100" y2="167.1"/>
-<line class="v-fan" x1="264" y1="167.1" x2="302" y2="174"/>
-<rect class="v-bar-acc" x="302" y="164" width="48" height="20" rx="10"/>
-<line class="v-fan" x1="56" y1="200" x2="100" y2="190.0"/>
-<line class="v-fan" x1="264" y1="190.0" x2="302" y2="200"/>
-<rect class="v-bar-acc" x="302" y="190" width="48" height="20" rx="10"/>
-<rect class="v-card-acc" x="100" y="20" width="164" height="180" rx="10"/>
-<text class="v-ma" x="182" y="76" text-anchor="middle">ONE GENERIC</text>
-<text class="v-t" x="182" y="104" text-anchor="middle">REST</text>
-<text class="v-t" x="182" y="126" text-anchor="middle">connector</text>
-<text class="v-s" x="182" y="160" text-anchor="middle">URL · Auth</text>
-<text class="v-s" x="182" y="184" text-anchor="middle">Pagination · Path</text>
-<text class="v-t" x="0" y="244">35+ new sources</text>
-<text class="v-s" x="0" y="267">in under 3 months</text>
-<text class="v-t" x="350" y="244" text-anchor="end">200+ live</text>
-<text class="v-s" x="350" y="267" text-anchor="end">customer pipelines</text>
-<rect class="v-card" x="0" y="294" width="350" height="104" rx="8"/>
-<text class="v-m" x="16" y="320">AT NEXLA</text>
-<text class="v-s" x="16" y="348">A config layer on top:</text>
-<text class="v-s" x="16" y="372">~3 weeks to under 2 days</text>
-</svg><figcaption>Notice: many sources fan in to one connector, and the user supplies only four inputs. A schematic, not a product screenshot.</figcaption></figure>
-<p><strong>What it changed.</strong></p>
-<ul>
-<li><strong>Long-tail sources no longer needed engineering work.</strong> A customer could connect a source we had never built.</li>
-<li><strong>It showed which sources deserved native connectors.</strong> Usage of the generic connector told us where a dedicated connector was worth building.</li>
-</ul>
-<p><strong>Result:</strong> 35+ new sources in under 3 months, and 200+ live customer pipelines.</p>
-<h3 id="connections">Making connections dependable</h3>
-<p><strong>The call.</strong> Ship capabilities that make setup and syncs hold up, alongside the connector itself. Four of them:</p>
-<ul>
-<li><strong>Pre-flight config test.</strong> During setup, it shows real rows before a pipeline is created. A wrong setting shows up while the user is still setting up.</li>
-<li><strong>Pipeline recovery from checkpoints.</strong> A pipeline that fails recovers from where it stopped.</li>
-<li><strong>Data Spike Alerts.</strong> They protect customers from surprise usage bills.</li>
-<li><strong>Lookback window for Google Analytics.</strong> For sources that revise past data.</li>
-</ul>
-<h3 id="nexla">Taking it further at Nexla</h3>
-<p><strong>The call.</strong> Add a config layer on top of a generic REST API connector, and ship ready connectors for long-tail sources.</p>
-<p>I shipped the generic REST API connector and a config-driven wrapper. The wrapper bundles REST pipelines, including API chaining and child calls, into ready connectors. Pendo is one example.</p>
-<figure class="figure"><svg class="svg-d" viewBox="0 0 420 414" role="img" aria-labelledby="t-nexla-before-after d-nexla-before-after" focusable="false">
-<title id="t-nexla-before-after">Launching a long-tail source at Nexla</title>
-<desc id="d-nexla-before-after">Before: a new data-source launch took about three weeks. After: a config feeds a config-driven wrapper that bundles REST pipelines, including API chaining and child calls, into a ready connector. Launches took under two days.</desc>
-<defs><marker id="ah-nexla-before-after" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
-<rect class="dg-ext" x="30" y="14" width="360" height="56" rx="6"/>
-<text class="dg-t" x="46" y="39">Before</text>
-<text class="dg-s" x="46" y="57">A new data-source launch: about 3 weeks</text>
-<rect class="dg-box" x="30" y="94" width="360" height="73" rx="6"/>
-<text class="dg-t" x="46" y="119">After: config</text>
-<text class="dg-s" x="46" y="137">REST pipelines, including API chaining</text>
-<text class="dg-s" x="46" y="154">and child calls</text>
-<line class="dg-line" x1="210" y1="169" x2="210" y2="190" marker-end="url(#ah-nexla-before-after)"/>
-<rect class="dg-core" x="30" y="193" width="360" height="56" rx="6"/>
-<text class="dg-t" x="46" y="218">Config-driven wrapper</text>
-<text class="dg-s" x="46" y="236">Bundles the pipelines into a ready connector</text>
-<line class="dg-line" x1="210" y1="251" x2="210" y2="272" marker-end="url(#ah-nexla-before-after)"/>
-<rect class="dg-box" x="30" y="275" width="360" height="56" rx="6"/>
-<text class="dg-t" x="46" y="300">Ready connector</text>
-<text class="dg-s" x="46" y="318">For a long-tail source, such as Pendo</text>
-<line class="dg-line" x1="210" y1="333" x2="210" y2="354" marker-end="url(#ah-nexla-before-after)"/>
-<rect class="dg-ext" x="30" y="357" width="360" height="43" rx="6"/>
-<text class="dg-t" x="46" y="382">New launch: under 2 days</text>
-</svg><svg class="svg-m" viewBox="0 0 350 514" role="img" aria-labelledby="t-nexla-before-after-m d-nexla-before-after-m" focusable="false">
-<title id="t-nexla-before-after-m">Launching a long-tail source at Nexla</title>
-<desc id="d-nexla-before-after-m">Before: a new data-source launch took about three weeks. After: a config feeds a config-driven wrapper that bundles REST pipelines, including API chaining and child calls, into a ready connector. Launches took under two days.</desc>
-<defs><marker id="ah-nexla-before-after-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
-<rect class="dg-ext" x="14" y="14" width="322" height="86" rx="6"/>
-<text class="dg-t" x="30" y="42">Before</text>
-<text class="dg-s" x="30" y="64">A new data-source launch: about 3</text>
-<text class="dg-s" x="30" y="85">weeks</text>
-<rect class="dg-box" x="14" y="124" width="322" height="86" rx="6"/>
-<text class="dg-t" x="30" y="152">After: config</text>
-<text class="dg-s" x="30" y="174">REST pipelines, including API</text>
-<text class="dg-s" x="30" y="195">chaining and child calls</text>
-<line class="dg-line" x1="175" y1="212" x2="175" y2="231" marker-end="url(#ah-nexla-before-after-m)"/>
-<rect class="dg-core" x="14" y="234" width="322" height="86" rx="6"/>
-<text class="dg-t" x="30" y="262">Config-driven wrapper</text>
-<text class="dg-s" x="30" y="284">Bundles the pipelines into a ready</text>
-<text class="dg-s" x="30" y="305">connector</text>
-<line class="dg-line" x1="175" y1="322" x2="175" y2="341" marker-end="url(#ah-nexla-before-after-m)"/>
-<rect class="dg-box" x="14" y="344" width="322" height="86" rx="6"/>
-<text class="dg-t" x="30" y="372">Ready connector</text>
-<text class="dg-s" x="30" y="394">For a long-tail source, such as</text>
-<text class="dg-s" x="30" y="415">Pendo</text>
-<line class="dg-line" x1="175" y1="432" x2="175" y2="451" marker-end="url(#ah-nexla-before-after-m)"/>
-<rect class="dg-ext" x="14" y="454" width="322" height="46" rx="6"/>
-<text class="dg-t" x="30" y="482">New launch: under 2 days</text>
-</svg><figcaption>Notice: the work moves from building a connector per source to writing a config. A schematic of the launch path before and after.</figcaption></figure>
-<p><strong>Result:</strong> new data-source launches dropped from about 3 weeks to under 2 days.</p>
-<p>I also defined an embedded integrations offering for SaaS platforms, with a PRD and a prototype.</p>
-<h2 id="result">Result</h2>
+<p>Hevo Data is a no-code ETL/ELT platform. ETL and ELT are the pipelines that move data from a source, such as a SaaS app, into a warehouse. While I owned source integrations, Hevo grew from about 100 to more than 1,000 paying customers.</p>
+<p>In that time I launched 9 source integrations, powering 290+ pipelines and 236M+ events a month. I also shipped 7+ capabilities that 35+ of the top 70 paying customers adopted.</p>
+<p>Later I worked at Nexla as a product management consultant, from December 2025 to February 2026, and took the idea further.</p>
+<h2 id="problem">The problem</h2>
+<p>Every new source meant building another connector. Auth, pagination, schema and errors were all done again, for each one. That was slow, and customers waited.</p>
+<p>Long-tail sources, the ones without a native connector, each needed engineering work before a customer could use them.</p>
+<p>At Nexla the same cost showed up in time. A new data-source launch took about three weeks.</p>
+<h2 id="role">My role</h2>
 <p><strong>At Hevo Data</strong></p>
 <ul>
-<li><strong>Shipped:</strong> the generic REST API connector, the pre-flight config test, pipeline recovery from checkpoints, Data Spike Alerts and the lookback window for Google Analytics.</li>
-<li><strong>Result:</strong> 35+ new sources in under 3 months and 200+ live customer pipelines. 7+ capabilities adopted by 35+ of the top 70 paying customers.</li>
+<li>I owned the roadmap for source integrations.</li>
+<li>I ran sprint grooming, user stories and business cases for a 16-person cross-functional team, 8 of them engineers.</li>
 </ul>
 <p><strong>At Nexla</strong></p>
 <ul>
-<li><strong>Shipped:</strong> the generic REST API connector, a config-driven wrapper for long-tail sources, and an embedded integrations offering (PRD and prototype).</li>
-<li><strong>Result:</strong> new data-source launches from about 3 weeks to under 2 days.</li>
+<li>I was a product management consultant, from December 2025 to February 2026.</li>
+<li>I shipped the generic REST API connector and a config-driven wrapper.</li>
+<li>I defined an embedded integrations offering for SaaS platforms, with a PRD and a prototype.</li>
 </ul>
-<nav class="next" aria-label="Next case study">
-<p>Next case study</p>
-<a href="/work/handoff/">Handoff: an agent that learns a job from messy instructions &rarr;</a>
+<p><strong>What the team owned.</strong> Engineering built the connectors. I decided what to build and in what order.</p>
+<h2 id="why">Why this problem</h2>
+<p>Most REST APIs follow the same few patterns. So the work of a new connector was mostly repeated work. One connector plus a config could cover them.</p>
+<p><mark class="todo">TODO(Kushaj): what else did you weigh at Hevo before choosing this? Add 1 to 2 sentences if you remember.</mark></p>
+<h2 id="decisions">Key decisions</h2>
+<h3 id="generic">1. One generic connector instead of one per source</h3>
+<p><strong>The decision.</strong> Build one connector that works with any REST API, instead of a dedicated connector for each.</p>
+<p><strong>What it changed.</strong> Each new source is cheaper, and odd APIs are handled through config. Long-tail sources no longer needed engineering work, so a customer could connect a source we had never built. Usage of the generic connector also showed which sources deserved a native connector.</p>
+<p><strong>Result:</strong> 35+ new sources in under 3 months, and 200+ live customer pipelines.</p>
+<h3>2. Config files instead of code per source</h3>
+<p><strong>The decision.</strong> A source is described by a config file, not by new code.</p>
+<p><strong>What it changed.</strong> New sources are faster to launch and easier to hand over.</p>
+<h3>3. Fix setup failures before adding more sources</h3>
+<p><strong>The decision.</strong> Work on getting customers connected, not only on adding sources. Setup was where customers dropped off.</p>
+<p><strong>What it changed.</strong> A connector that doesn&rsquo;t connect is worth nothing, so four capabilities shipped alongside the connector. They are in <a href="#connections">How it works</a>.</p>
+<p><strong>Result:</strong> source connection rate from 25% to 65%+. <mark class="todo">TODO(Kushaj): how did you measure the 25% to 65%+?</mark></p>
+<h2 id="how">How it works</h2>
+<h3>One connector, any REST API (Hevo)</h3>
+<p>A config file is the only thing that changes per source. Everything else is the same engine.</p>
+<figure class="figure wide"><svg class="svg-d" viewBox="0 0 720 589" role="img" aria-labelledby="t-ah-connector d-ah-connector" focusable="false">
+<title id="t-ah-connector">One connector, any REST API</title>
+<desc id="d-ah-connector">A config file with endpoints and parameters is the only thing that changes per source. It drives auth, pagination and a records path, then schema, the pipeline and the destination. Underneath, three checks make connections succeed: a pre-flight test before the pipeline is created, spike alerts during the run, and recovery from a checkpoint after a failure.</desc>
+<defs><marker id="ah-connector" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="cd-acc" x="16" y="12" width="688" height="67" rx="6"/>
+<text class="cd-t cd-t-acc" x="30" y="44.0">Config file</text>
+<text class="cd-s" x="30" y="65.0">Endpoints and parameters. The only thing that changes per source.</text>
+<path class="dg-line" d="M360.0 81.0 V102.0" marker-end="url(#ah-connector)"/>
+<rect class="cd-box" x="16.0" y="105" width="209.33333333333334" height="109" rx="6"/>
+<text class="cd-t" x="30.0" y="137.0">Auth</text>
+<text class="cd-s" x="30.0" y="158.0">Whichever the source</text>
+<text class="cd-s" x="30.0" y="179.0">uses.</text>
+<rect class="cd-box" x="255.33333333333334" y="105" width="209.33333333333334" height="109" rx="6"/>
+<text class="cd-t" x="269.33333333333337" y="137.0">Pagination</text>
+<text class="cd-s" x="269.33333333333337" y="158.0">How to page through</text>
+<text class="cd-s" x="269.33333333333337" y="179.0">the results.</text>
+<path class="dg-line" d="M227.3 159.5 H252.3" marker-end="url(#ah-connector)"/>
+<rect class="cd-box" x="494.6666666666667" y="105" width="209.33333333333334" height="109" rx="6"/>
+<text class="cd-t" x="508.6666666666667" y="137.0">Records path</text>
+<text class="cd-s" x="508.6666666666667" y="158.0">Where in the</text>
+<text class="cd-s" x="508.6666666666667" y="179.0">response the records</text>
+<text class="cd-s" x="508.6666666666667" y="200.0">sit.</text>
+<path class="dg-line" d="M466.7 159.5 H491.7" marker-end="url(#ah-connector)"/>
+<path class="dg-line" d="M599.3 216.0 V227.0 H120.7 V237.0" marker-end="url(#ah-connector)"/>
+<rect class="cd-box" x="16.0" y="240" width="209.33333333333334" height="109" rx="6"/>
+<text class="cd-t" x="30.0" y="272.0">Schema</text>
+<text class="cd-s" x="30.0" y="293.0">Inferred from the</text>
+<text class="cd-s" x="30.0" y="314.0">records. Changes are</text>
+<text class="cd-s" x="30.0" y="335.0">flagged.</text>
+<rect class="cd-box" x="255.33333333333334" y="240" width="209.33333333333334" height="109" rx="6"/>
+<text class="cd-t" x="269.33333333333337" y="272.0">Pipeline</text>
+<text class="cd-s" x="269.33333333333337" y="293.0">Records flow</text>
+<text class="cd-s" x="269.33333333333337" y="314.0">incrementally, with</text>
+<text class="cd-s" x="269.33333333333337" y="335.0">checkpoints.</text>
+<path class="dg-line" d="M227.3 294.5 H252.3" marker-end="url(#ah-connector)"/>
+<rect class="cd-box" x="494.6666666666667" y="240" width="209.33333333333334" height="109" rx="6"/>
+<text class="cd-t" x="508.6666666666667" y="272.0">Destination</text>
+<text class="cd-s" x="508.6666666666667" y="293.0">Where the data</text>
+<text class="cd-s" x="508.6666666666667" y="314.0">lands.</text>
+<path class="dg-line" d="M466.7 294.5 H491.7" marker-end="url(#ah-connector)"/>
+<rect class="cd-band" x="0" y="375" width="720" height="200" rx="8"/>
+<text class="cd-bl" x="20" y="398">MAKING CONNECTIONS SUCCEED</text>
+<rect class="cd-box" x="20.0" y="409" width="216.0" height="152" rx="6"/>
+<text class="cd-t" x="34.0" y="441.0">Pre-flight test</text>
+<text class="cd-s" x="34.0" y="462.0">Before: checks the</text>
+<text class="cd-s" x="34.0" y="483.0">config works before</text>
+<text class="cd-s" x="34.0" y="504.0">the pipeline is</text>
+<text class="cd-s" x="34.0" y="525.0">created.</text>
+<rect class="cd-box" x="252.0" y="409" width="216.0" height="152" rx="6"/>
+<text class="cd-t" x="266.0" y="441.0">Spike alerts</text>
+<text class="cd-s" x="266.0" y="462.0">During: warn when</text>
+<text class="cd-s" x="266.0" y="483.0">data volume suddenly</text>
+<text class="cd-s" x="266.0" y="504.0">jumps.</text>
+<rect class="cd-box" x="484.0" y="409" width="216.0" height="152" rx="6"/>
+<text class="cd-t" x="498.0" y="441.0">Recovery from</text>
+<text class="cd-t" x="498.0" y="463.0">checkpoint</text>
+<text class="cd-s" x="498.0" y="484.0">After a failure:</text>
+<text class="cd-s" x="498.0" y="505.0">resume from where it</text>
+<text class="cd-s" x="498.0" y="526.0">stopped, not from</text>
+<text class="cd-s" x="498.0" y="547.0">zero.</text>
+</svg><svg class="svg-m" viewBox="0 0 350 1106" role="img" aria-labelledby="t-ah-connector-m d-ah-connector-m" focusable="false">
+<title id="t-ah-connector-m">One connector, any REST API</title>
+<desc id="d-ah-connector-m">A config file with endpoints and parameters is the only thing that changes per source. It drives auth, pagination and a records path, then schema, the pipeline and the destination. Underneath, three checks make connections succeed: a pre-flight test before the pipeline is created, spike alerts during the run, and recovery from a checkpoint after a failure.</desc>
+<defs><marker id="ah-connector-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="cd-acc" x="12" y="12" width="326" height="110.0" rx="6"/>
+<text class="cd-t cd-t-acc" x="26" y="44.0">Config file</text>
+<text class="cd-s" x="26" y="65.0">Endpoints and parameters. The</text>
+<text class="cd-s" x="26" y="86.5">only thing that changes per</text>
+<text class="cd-s" x="26" y="108.0">source.</text>
+<path class="dg-line" d="M175.0 124.0 V143.0" marker-end="url(#ah-connector-m)"/>
+<rect class="cd-box" x="12" y="146.0" width="326" height="67.0" rx="6"/>
+<text class="cd-t" x="26" y="178.0">Auth</text>
+<text class="cd-s" x="26" y="199.0">Whichever the source uses.</text>
+<path class="dg-line" d="M175.0 215.0 V234.0" marker-end="url(#ah-connector-m)"/>
+<rect class="cd-box" x="12" y="237.0" width="326" height="67.0" rx="6"/>
+<text class="cd-t" x="26" y="269.0">Pagination</text>
+<text class="cd-s" x="26" y="290.0">How to page through the results.</text>
+<path class="dg-line" d="M175.0 306.0 V325.0" marker-end="url(#ah-connector-m)"/>
+<rect class="cd-box" x="12" y="328.0" width="326" height="88.5" rx="6"/>
+<text class="cd-t" x="26" y="360.0">Records path</text>
+<text class="cd-s" x="26" y="381.0">Where in the response the records</text>
+<text class="cd-s" x="26" y="402.5">sit.</text>
+<path class="dg-line" d="M175.0 418.5 V437.5" marker-end="url(#ah-connector-m)"/>
+<rect class="cd-box" x="12" y="440.5" width="326" height="88.5" rx="6"/>
+<text class="cd-t" x="26" y="472.5">Schema</text>
+<text class="cd-s" x="26" y="493.5">Inferred from the records.</text>
+<text class="cd-s" x="26" y="515.0">Changes are flagged.</text>
+<path class="dg-line" d="M175.0 531.0 V550.0" marker-end="url(#ah-connector-m)"/>
+<rect class="cd-box" x="12" y="553.0" width="326" height="88.5" rx="6"/>
+<text class="cd-t" x="26" y="585.0">Pipeline</text>
+<text class="cd-s" x="26" y="606.0">Records flow incrementally, with</text>
+<text class="cd-s" x="26" y="627.5">checkpoints.</text>
+<path class="dg-line" d="M175.0 643.5 V662.5" marker-end="url(#ah-connector-m)"/>
+<rect class="cd-box" x="12" y="665.5" width="326" height="67.0" rx="6"/>
+<text class="cd-t" x="26" y="697.5">Destination</text>
+<text class="cd-s" x="26" y="718.5">Where the data lands.</text>
+<rect class="cd-band" x="0" y="758.5" width="350" height="333.5" rx="8"/>
+<text class="cd-bl" x="16" y="781.5">MAKING CONNECTIONS SUCCEED</text>
+<rect class="cd-box" x="16" y="792.5" width="318" height="88.5" rx="6"/>
+<text class="cd-t" x="30" y="824.5">Pre-flight test</text>
+<text class="cd-s" x="30" y="845.5">Before: checks the config works</text>
+<text class="cd-s" x="30" y="867.0">before the pipeline is created.</text>
+<rect class="cd-box" x="16" y="891.0" width="318" height="88.5" rx="6"/>
+<text class="cd-t" x="30" y="923.0">Spike alerts</text>
+<text class="cd-s" x="30" y="944.0">During: warn when data volume</text>
+<text class="cd-s" x="30" y="965.5">suddenly jumps.</text>
+<rect class="cd-box" x="16" y="989.5" width="318" height="88.5" rx="6"/>
+<text class="cd-t" x="30" y="1021.5">Recovery from checkpoint</text>
+<text class="cd-s" x="30" y="1042.5">After a failure: resume from</text>
+<text class="cd-s" x="30" y="1064.0">where it stopped, not from zero.</text>
+</svg><figcaption>Notice: only the config file changes per source. A schematic of how a config becomes a pipeline, not a product screenshot.</figcaption></figure>
+<ol>
+<li><strong>Config.</strong> It describes the API: base URL, endpoints and parameters.</li>
+<li><strong>Auth.</strong> Whichever way the source authenticates. <mark class="todo">TODO(Kushaj): which auth types actually shipped?</mark></li>
+<li><strong>Pagination.</strong> How to page through the results. <mark class="todo">TODO(Kushaj): which pagination types actually shipped?</mark></li>
+<li><strong>Records path.</strong> Where in the response the actual records sit.</li>
+<li><strong>Schema.</strong> Inferred from the records, with changes detected.</li>
+<li><strong>Pipeline.</strong> Records flow to the destination, incrementally.</li>
+</ol>
+<h3 id="connections">Making connections succeed (Hevo)</h3>
+<p>Setup was where customers dropped off, so a lot of the work went into getting them connected. Four capabilities:</p>
+<ul>
+<li><strong>Pre-flight config test.</strong> It checks the config works before the pipeline is created. During setup it shows real rows, so a wrong setting shows up while the user is still setting up.</li>
+<li><strong>Data Spike Alerts.</strong> They warn when data volume suddenly jumps, and protect customers from surprise usage bills.</li>
+<li><strong>Pipeline recovery from checkpoints.</strong> A pipeline that fails resumes from where it stopped, not from zero.</li>
+<li><strong>Lookback windows,</strong> for example for Google Analytics. They re-read recent data that a source revises late.</li>
+</ul>
+<h3 id="nexla">The Nexla config layer</h3>
+<p>Some sources need more than one call. A source may need a list fetched first, then the details for each item (child calls). Or it may need one call&rsquo;s output chained into the next.</p>
+<p>At Nexla I shipped the generic REST API connector and a config-driven wrapper on top of it. The wrapper bundles chained calls and child calls into a ready connector. Pendo is one example. A new source is a config, not new code.</p>
+<figure class="figure wide"><svg class="svg-d" viewBox="0 0 720 442" role="img" aria-labelledby="t-ah-nexla d-ah-nexla" focusable="false">
+<title id="t-ah-nexla">The Nexla config layer, before and after</title>
+<desc id="d-ah-nexla">Before: a new source meant building a custom connector, which took about three weeks. After: a new source means writing a config that holds chained calls and child calls, and the result is a ready connector in under two days. Inside the config: call one lists items; for each item, call two gets the details; the results are bundled into the connector.</desc>
+<defs><marker id="ah-nexla" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="cd-band" x="0" y="12" width="720" height="115" rx="8"/>
+<text class="cd-bl" x="20" y="35">BEFORE</text>
+<rect class="cd-ext" x="20.0" y="46" width="323.0" height="67" rx="6"/>
+<text class="cd-t" x="34.0" y="78.0">New source</text>
+<rect class="cd-box" x="377.0" y="46" width="323.0" height="67" rx="6"/>
+<text class="cd-t" x="391.0" y="78.0">Build a custom connector</text>
+<text class="cd-s" x="391.0" y="99.0">About 3 weeks.</text>
+<path class="dg-line" d="M345.0 79.5 H374.0" marker-end="url(#ah-nexla)"/>
+<rect class="cd-band" x="0" y="141" width="720" height="136" rx="8"/>
+<text class="cd-bl" x="20" y="164">AFTER</text>
+<rect class="cd-ext" x="20.0" y="175" width="204.0" height="88" rx="6"/>
+<text class="cd-t" x="34.0" y="207.0">New source</text>
+<rect class="cd-acc" x="258.0" y="175" width="204.0" height="88" rx="6"/>
+<text class="cd-t cd-t-acc" x="272.0" y="207.0">Write a config</text>
+<text class="cd-s" x="272.0" y="228.0">Chained calls and</text>
+<text class="cd-s" x="272.0" y="249.0">child calls.</text>
+<path class="dg-line" d="M226.0 219.0 H255.0" marker-end="url(#ah-nexla)"/>
+<rect class="cd-box" x="496.0" y="175" width="204.0" height="88" rx="6"/>
+<text class="cd-t" x="510.0" y="207.0">Ready connector</text>
+<text class="cd-s" x="510.0" y="228.0">Under 2 days.</text>
+<path class="dg-line" d="M464.0 219.0 H493.0" marker-end="url(#ah-nexla)"/>
+<rect class="cd-band" x="0" y="291" width="720" height="137" rx="8"/>
+<text class="cd-bl" x="20" y="314">INSIDE THE CONFIG</text>
+<rect class="cd-box" x="20.0" y="325" width="204.0" height="89" rx="6"/>
+<text class="cd-t" x="34.0" y="357.0">Call 1</text>
+<text class="cd-s" x="34.0" y="378.0">List the items.</text>
+<rect class="cd-box" x="258.0" y="325" width="204.0" height="89" rx="6"/>
+<text class="cd-t" x="272.0" y="357.0">Call 2, for each</text>
+<text class="cd-t" x="272.0" y="379.0">item</text>
+<text class="cd-s" x="272.0" y="400.0">Get its details.</text>
+<path class="dg-line" d="M226.0 369.5 H255.0" marker-end="url(#ah-nexla)"/>
+<rect class="cd-box" x="496.0" y="325" width="204.0" height="89" rx="6"/>
+<text class="cd-t" x="510.0" y="357.0">Bundle</text>
+<text class="cd-s" x="510.0" y="378.0">The calls become one</text>
+<text class="cd-s" x="510.0" y="399.0">connector.</text>
+<path class="dg-line" d="M464.0 369.5 H493.0" marker-end="url(#ah-nexla)"/>
+</svg><svg class="svg-m" viewBox="0 0 350 812" role="img" aria-labelledby="t-ah-nexla-m d-ah-nexla-m" focusable="false">
+<title id="t-ah-nexla-m">The Nexla config layer, before and after</title>
+<desc id="d-ah-nexla-m">Before: a new source meant building a custom connector, which took about three weeks. After: a new source means writing a config that holds chained calls and child calls, and the result is a ready connector in under two days. Inside the config: call one lists items; for each item, call two gets the details; the results are bundled into the connector.</desc>
+<defs><marker id="ah-nexla-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="cd-band" x="0" y="12" width="350" height="185.0" rx="8"/>
+<text class="cd-bl" x="16" y="35">BEFORE</text>
+<rect class="cd-ext" x="16" y="46" width="318" height="46" rx="6"/>
+<text class="cd-t" x="30" y="78.0">New source</text>
+<path class="dg-line" d="M175.0 94.0 V113.0" marker-end="url(#ah-nexla-m)"/>
+<rect class="cd-box" x="16" y="116" width="318" height="67.0" rx="6"/>
+<text class="cd-t" x="30" y="148.0">Build a custom connector</text>
+<text class="cd-s" x="30" y="169.0">About 3 weeks.</text>
+<rect class="cd-band" x="0" y="211.0" width="350" height="276.0" rx="8"/>
+<text class="cd-bl" x="16" y="234.0">AFTER</text>
+<rect class="cd-ext" x="16" y="245.0" width="318" height="46" rx="6"/>
+<text class="cd-t" x="30" y="277.0">New source</text>
+<path class="dg-line" d="M175.0 293.0 V312.0" marker-end="url(#ah-nexla-m)"/>
+<rect class="cd-acc" x="16" y="315.0" width="318" height="67.0" rx="6"/>
+<text class="cd-t cd-t-acc" x="30" y="347.0">Write a config</text>
+<text class="cd-s" x="30" y="368.0">Chained calls and child calls.</text>
+<path class="dg-line" d="M175.0 384.0 V403.0" marker-end="url(#ah-nexla-m)"/>
+<rect class="cd-box" x="16" y="406.0" width="318" height="67.0" rx="6"/>
+<text class="cd-t" x="30" y="438.0">Ready connector</text>
+<text class="cd-s" x="30" y="459.0">Under 2 days.</text>
+<rect class="cd-band" x="0" y="501.0" width="350" height="297.0" rx="8"/>
+<text class="cd-bl" x="16" y="524.0">INSIDE THE CONFIG</text>
+<rect class="cd-box" x="16" y="535.0" width="318" height="67.0" rx="6"/>
+<text class="cd-t" x="30" y="567.0">Call 1</text>
+<text class="cd-s" x="30" y="588.0">List the items.</text>
+<path class="dg-line" d="M175.0 604.0 V623.0" marker-end="url(#ah-nexla-m)"/>
+<rect class="cd-box" x="16" y="626.0" width="318" height="67.0" rx="6"/>
+<text class="cd-t" x="30" y="658.0">Call 2, for each item</text>
+<text class="cd-s" x="30" y="679.0">Get its details.</text>
+<path class="dg-line" d="M175.0 695.0 V714.0" marker-end="url(#ah-nexla-m)"/>
+<rect class="cd-box" x="16" y="717.0" width="318" height="67.0" rx="6"/>
+<text class="cd-t" x="30" y="749.0">Bundle</text>
+<text class="cd-s" x="30" y="770.0">The calls become one connector.</text>
+</svg><figcaption>Notice: the work moves from building a connector per source to writing a config. A schematic of the launch path before and after, not a product screenshot.</figcaption></figure>
+<p><strong>Result:</strong> new source launches from about 3 weeks to under 2 days. <mark class="todo">TODO(Kushaj): is there a source where it took hours? I won’t write &ldquo;hours&rdquo; until you confirm. Also: the Nexla sources and examples besides Pendo.</mark></p>
+<h2 id="shipped">What shipped</h2>
+<p><strong>At Hevo Data</strong></p>
+<ul>
+<li>The generic REST API connector.</li>
+<li>The pre-flight config test.</li>
+<li>Pipeline recovery from checkpoints.</li>
+<li>Data Spike Alerts.</li>
+<li>Lookback windows, for example for Google Analytics.</li>
+</ul>
+<p><strong>At Nexla</strong></p>
+<ul>
+<li>The generic REST API connector.</li>
+<li>A config-driven wrapper that bundles chained and child calls into ready connectors.</li>
+<li>An embedded integrations offering for SaaS platforms (PRD and prototype).</li>
+</ul>
+<h2 id="result">Results</h2>
+<p><strong>At Hevo Data</strong></p>
+<ul>
+<li>35+ new sources in under 3 months.</li>
+<li>200+ live customer pipelines.</li>
+<li>Source connection rate from 25% to 65%+.</li>
+<li>7+ capabilities adopted by 35+ of the top 70 paying customers.</li>
+<li>9 source integrations launched, powering 290+ pipelines and 236M+ events a month.</li>
+</ul>
+<p><strong>At Nexla</strong></p>
+<ul>
+<li>New source launches from about 3 weeks to under 2 days.</li>
+</ul>
+<h2 id="change">What I&rsquo;d do differently</h2>
+<ul>
+<li><strong>Templates from day one.</strong> I&rsquo;d ship ready-made templates for the most-requested APIs from the start.</li>
+<li><strong>Instrument every setup step from day one.</strong> I&rsquo;d measure where setup fails from the first release, not after.</li>
+</ul>
+<nav class="pn" aria-label="More case studies">
+<div class="pn-prev"><p>Previous case study</p><a href="/work/ask-ax/">&larr; Why executives ignored AI recommendations, and the fix</a></div>
+<div class="pn-next"><p>Next case study</p><a href="/work/handoff/">Handoff: an agent that learns a job from messy instructions &rarr;</a></div>
 </nav>
 </article>
 </div>

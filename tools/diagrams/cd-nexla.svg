@@ -1,0 +1,41 @@
+<svg viewBox="0 0 720 442" role="img" aria-labelledby="t-ah-nexla d-ah-nexla" focusable="false">
+<title id="t-ah-nexla">The Nexla config layer, before and after</title>
+<desc id="d-ah-nexla">Before: a new source meant building a custom connector, which took about three weeks. After: a new source means writing a config that holds chained calls and child calls, and the result is a ready connector in under two days. Inside the config: call one lists items; for each item, call two gets the details; the results are bundled into the connector.</desc>
+<defs><marker id="ah-nexla" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="cd-band" x="0" y="12" width="720" height="115" rx="8"/>
+<text class="cd-bl" x="20" y="35">BEFORE</text>
+<rect class="cd-ext" x="20.0" y="46" width="323.0" height="67" rx="6"/>
+<text class="cd-t" x="34.0" y="78.0">New source</text>
+<rect class="cd-box" x="377.0" y="46" width="323.0" height="67" rx="6"/>
+<text class="cd-t" x="391.0" y="78.0">Build a custom connector</text>
+<text class="cd-s" x="391.0" y="99.0">About 3 weeks.</text>
+<path class="dg-line" d="M345.0 79.5 H374.0" marker-end="url(#ah-nexla)"/>
+<rect class="cd-band" x="0" y="141" width="720" height="136" rx="8"/>
+<text class="cd-bl" x="20" y="164">AFTER</text>
+<rect class="cd-ext" x="20.0" y="175" width="204.0" height="88" rx="6"/>
+<text class="cd-t" x="34.0" y="207.0">New source</text>
+<rect class="cd-acc" x="258.0" y="175" width="204.0" height="88" rx="6"/>
+<text class="cd-t cd-t-acc" x="272.0" y="207.0">Write a config</text>
+<text class="cd-s" x="272.0" y="228.0">Chained calls and</text>
+<text class="cd-s" x="272.0" y="249.0">child calls.</text>
+<path class="dg-line" d="M226.0 219.0 H255.0" marker-end="url(#ah-nexla)"/>
+<rect class="cd-box" x="496.0" y="175" width="204.0" height="88" rx="6"/>
+<text class="cd-t" x="510.0" y="207.0">Ready connector</text>
+<text class="cd-s" x="510.0" y="228.0">Under 2 days.</text>
+<path class="dg-line" d="M464.0 219.0 H493.0" marker-end="url(#ah-nexla)"/>
+<rect class="cd-band" x="0" y="291" width="720" height="137" rx="8"/>
+<text class="cd-bl" x="20" y="314">INSIDE THE CONFIG</text>
+<rect class="cd-box" x="20.0" y="325" width="204.0" height="89" rx="6"/>
+<text class="cd-t" x="34.0" y="357.0">Call 1</text>
+<text class="cd-s" x="34.0" y="378.0">List the items.</text>
+<rect class="cd-box" x="258.0" y="325" width="204.0" height="89" rx="6"/>
+<text class="cd-t" x="272.0" y="357.0">Call 2, for each</text>
+<text class="cd-t" x="272.0" y="379.0">item</text>
+<text class="cd-s" x="272.0" y="400.0">Get its details.</text>
+<path class="dg-line" d="M226.0 369.5 H255.0" marker-end="url(#ah-nexla)"/>
+<rect class="cd-box" x="496.0" y="325" width="204.0" height="89" rx="6"/>
+<text class="cd-t" x="510.0" y="357.0">Bundle</text>
+<text class="cd-s" x="510.0" y="378.0">The calls become one</text>
+<text class="cd-s" x="510.0" y="399.0">connector.</text>
+<path class="dg-line" d="M464.0 369.5 H493.0" marker-end="url(#ah-nexla)"/>
+</svg>

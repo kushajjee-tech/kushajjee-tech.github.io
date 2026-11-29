@@ -1,0 +1,51 @@
+<svg viewBox="0 0 350 1106" role="img" aria-labelledby="t-ah-connector-m d-ah-connector-m" focusable="false">
+<title id="t-ah-connector-m">One connector, any REST API</title>
+<desc id="d-ah-connector-m">A config file with endpoints and parameters is the only thing that changes per source. It drives auth, pagination and a records path, then schema, the pipeline and the destination. Underneath, three checks make connections succeed: a pre-flight test before the pipeline is created, spike alerts during the run, and recovery from a checkpoint after a failure.</desc>
+<defs><marker id="ah-connector-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="cd-acc" x="12" y="12" width="326" height="110.0" rx="6"/>
+<text class="cd-t cd-t-acc" x="26" y="44.0">Config file</text>
+<text class="cd-s" x="26" y="65.0">Endpoints and parameters. The</text>
+<text class="cd-s" x="26" y="86.5">only thing that changes per</text>
+<text class="cd-s" x="26" y="108.0">source.</text>
+<path class="dg-line" d="M175.0 124.0 V143.0" marker-end="url(#ah-connector-m)"/>
+<rect class="cd-box" x="12" y="146.0" width="326" height="67.0" rx="6"/>
+<text class="cd-t" x="26" y="178.0">Auth</text>
+<text class="cd-s" x="26" y="199.0">Whichever the source uses.</text>
+<path class="dg-line" d="M175.0 215.0 V234.0" marker-end="url(#ah-connector-m)"/>
+<rect class="cd-box" x="12" y="237.0" width="326" height="67.0" rx="6"/>
+<text class="cd-t" x="26" y="269.0">Pagination</text>
+<text class="cd-s" x="26" y="290.0">How to page through the results.</text>
+<path class="dg-line" d="M175.0 306.0 V325.0" marker-end="url(#ah-connector-m)"/>
+<rect class="cd-box" x="12" y="328.0" width="326" height="88.5" rx="6"/>
+<text class="cd-t" x="26" y="360.0">Records path</text>
+<text class="cd-s" x="26" y="381.0">Where in the response the records</text>
+<text class="cd-s" x="26" y="402.5">sit.</text>
+<path class="dg-line" d="M175.0 418.5 V437.5" marker-end="url(#ah-connector-m)"/>
+<rect class="cd-box" x="12" y="440.5" width="326" height="88.5" rx="6"/>
+<text class="cd-t" x="26" y="472.5">Schema</text>
+<text class="cd-s" x="26" y="493.5">Inferred from the records.</text>
+<text class="cd-s" x="26" y="515.0">Changes are flagged.</text>
+<path class="dg-line" d="M175.0 531.0 V550.0" marker-end="url(#ah-connector-m)"/>
+<rect class="cd-box" x="12" y="553.0" width="326" height="88.5" rx="6"/>
+<text class="cd-t" x="26" y="585.0">Pipeline</text>
+<text class="cd-s" x="26" y="606.0">Records flow incrementally, with</text>
+<text class="cd-s" x="26" y="627.5">checkpoints.</text>
+<path class="dg-line" d="M175.0 643.5 V662.5" marker-end="url(#ah-connector-m)"/>
+<rect class="cd-box" x="12" y="665.5" width="326" height="67.0" rx="6"/>
+<text class="cd-t" x="26" y="697.5">Destination</text>
+<text class="cd-s" x="26" y="718.5">Where the data lands.</text>
+<rect class="cd-band" x="0" y="758.5" width="350" height="333.5" rx="8"/>
+<text class="cd-bl" x="16" y="781.5">MAKING CONNECTIONS SUCCEED</text>
+<rect class="cd-box" x="16" y="792.5" width="318" height="88.5" rx="6"/>
+<text class="cd-t" x="30" y="824.5">Pre-flight test</text>
+<text class="cd-s" x="30" y="845.5">Before: checks the config works</text>
+<text class="cd-s" x="30" y="867.0">before the pipeline is created.</text>
+<rect class="cd-box" x="16" y="891.0" width="318" height="88.5" rx="6"/>
+<text class="cd-t" x="30" y="923.0">Spike alerts</text>
+<text class="cd-s" x="30" y="944.0">During: warn when data volume</text>
+<text class="cd-s" x="30" y="965.5">suddenly jumps.</text>
+<rect class="cd-box" x="16" y="989.5" width="318" height="88.5" rx="6"/>
+<text class="cd-t" x="30" y="1021.5">Recovery from checkpoint</text>
+<text class="cd-s" x="30" y="1042.5">After a failure: resume from</text>
+<text class="cd-s" x="30" y="1064.0">where it stopped, not from zero.</text>
+</svg>

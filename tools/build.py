@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the static site from content-drafts/*.md.
 
-    python3 tools/diagrams.py && python3 tools/visuals.py   # only if a diagram changed
+    python3 tools/diagrams.py && python3 tools/casediagrams.py && python3 tools/visuals.py   # only if a diagram changed
     python3 tools/build.py
 
 The generated HTML is committed, so GitHub Pages serves the repo as-is: no build step runs on deploy.
@@ -10,7 +10,7 @@ Needs the `markdown` package locally only (pip install markdown).
 Inputs
   content-drafts/home.md       sections (# name) with items (## name) and `key: value` lines
   content-drafts/<slug>.md     case studies: front matter, then Markdown, plus {{figure:...}} / {{image:...}} / ::: tldr
-  tools/diagrams/*.svg         from tools/diagrams.py and tools/visuals.py
+  tools/diagrams/*.svg         from tools/diagrams.py, tools/casediagrams.py and tools/visuals.py
 Outputs
   index.html, work/<slug>/index.html, 404.html, sitemap.xml, robots.txt
 """
@@ -302,7 +302,8 @@ def read_case(slug):
 
 
 def build_case(fm, cases, foot):
-    body = fm["body"]
+    # TODO(Kushaj) items stay visible on the page: {{todo:text}} becomes a labelled marker
+    body = re.sub(r"\{\{todo:(.+?)\}\}", lambda m: f'<mark class="todo">TODO(Kushaj): {txt(m.group(1))}</mark>', fm["body"])
     tldr = ""
     m = re.search(r"::: tldr\n(.*?)\n:::\n", body, re.S)
     if m:
@@ -316,7 +317,7 @@ def build_case(fm, cases, foot):
     def fig(mo):
         key = f"@@B{len(blocks)}@@"
         name, cap = mo.group(1), mo.group(2)
-        cls = "figure v" if name.startswith("v-") else "figure"
+        cls = "figure v" if name.startswith("v-") else "figure wide" if name.startswith("cd-") else "figure"
         blocks[key] = f'<figure class="{cls}">{svg(name)}<figcaption>{txt(cap)}</figcaption></figure>'
         return f"\n{key}\n"
 
@@ -332,6 +333,7 @@ def build_case(fm, cases, foot):
     out = markdown.markdown(body, extensions=["extra", "sane_lists", "smarty"])
     for key, val in blocks.items():
         out = out.replace(f"<p>{key}</p>", val)
+    out = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', out)
     assert "@@B" not in out, f"unreplaced block in {fm['slug']}"
 
     toc_items = ['<li><a href="#tldr">TL;DR</a></li>']
@@ -347,7 +349,16 @@ def build_case(fm, cases, foot):
             parts += [link(l, h, "") for l, h in parse_links(fm["links"])]
         status = f'<p class="status">{"".join(parts)}</p>'
 
-    nxt = next(c for c in cases if c["slug"] == fm["next"])
+    idx = CASES.index(fm["slug"])
+    nxt = next(c for c in cases if c["slug"] == (fm.get("next") or CASES[(idx + 1) % len(CASES)]))
+    prv = next(c for c in cases if c["slug"] == CASES[(idx - 1) % len(CASES)])
+    if fm.get("pn"):
+        end_nav = (f'<nav class="pn" aria-label="More case studies">\n'
+                   f'<div class="pn-prev"><p>Previous case study</p><a href="/work/{prv["slug"]}/">&larr; {txt(prv["title"])}</a></div>\n'
+                   f'<div class="pn-next"><p>Next case study</p><a href="/work/{nxt["slug"]}/">{txt(nxt["title"])} &rarr;</a></div>\n</nav>')
+    else:
+        end_nav = (f'<nav class="next" aria-label="Next case study">\n<p>Next case study</p>\n'
+                   f'<a href="/work/{nxt["slug"]}/">{txt(nxt["title"])} &rarr;</a>\n</nav>')
     url = f"{BASE}/work/{fm['slug']}/"
     article = {
         "@context": "https://schema.org", "@type": "Article", "headline": fm["title"], "description": fm["description"],
@@ -367,10 +378,7 @@ def build_case(fm, cases, foot):
 <article class="prose">
 {tldr}
 {out}
-<nav class="next" aria-label="Next case study">
-<p>Next case study</p>
-<a href="/work/{nxt["slug"]}/">{txt(nxt["title"])} &rarr;</a>
-</nav>
+{end_nav}
 </article>
 </div>
 </main>

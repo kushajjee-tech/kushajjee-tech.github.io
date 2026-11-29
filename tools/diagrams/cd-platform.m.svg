@@ -1,0 +1,79 @@
+<svg viewBox="0 0 350 1520" role="img" aria-labelledby="t-ah-platform-m d-ah-platform-m" focusable="false">
+<title id="t-ah-platform-m">From scattered tools to a leader&#x27;s next action</title>
+<desc id="d-ah-platform-m">Four separate sources feed Source Integrations: ServiceNow, Jira, Slack and Teams with meeting transcripts. Data then passes through PII scrubbing, a tenant-separated container with one per customer account, normalization, and AI extraction that infers missing fields such as the owner and date of a meeting-transcript item. The result is stored in a knowledge graph. The dashboard reads from the graph. Ask AX sits on top of the dashboard, and its queries run directly on the graph.</desc>
+<defs><marker id="ah-platform-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="cd-ext" x="12" y="12" width="118" height="46" rx="6"/>
+<text class="cd-t" x="26" y="44.0">ServiceNow</text>
+<path class="dg-line" d="M132.0 35.0 H171.0" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-ext" x="12" y="68" width="118" height="46" rx="6"/>
+<text class="cd-t" x="26" y="100.0">Jira</text>
+<path class="dg-line" d="M132.0 91.0 H171.0" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-ext" x="12" y="124" width="118" height="46" rx="6"/>
+<text class="cd-t" x="26" y="156.0">Slack</text>
+<path class="dg-line" d="M132.0 147.0 H171.0" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-ext" x="12" y="180" width="118" height="88.5" rx="6"/>
+<text class="cd-t" x="26" y="212.0">Teams</text>
+<text class="cd-s" x="26" y="233.0">+ meeting</text>
+<text class="cd-s" x="26" y="254.5">transcripts</text>
+<path class="dg-line" d="M132.0 224.2 H171.0" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-box" x="174" y="12" width="164" height="256.5" rx="6"/>
+<text class="cd-t" x="188" y="137.8">Source</text>
+<text class="cd-t" x="188" y="160.8">integrations</text>
+<path class="dg-line" d="M256.0 270.5 V291.5" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-box" x="12" y="294.5" width="326" height="110.0" rx="6"/>
+<text class="cd-t" x="26" y="326.5">PII scrubbing</text>
+<text class="cd-s" x="26" y="347.5">Personal information is removed</text>
+<text class="cd-s" x="26" y="369.0">before anything else happens, so</text>
+<text class="cd-s" x="26" y="390.5">the AI never sees it.</text>
+<path class="dg-line" d="M175.0 406.5 V425.5" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-box" x="12" y="428.5" width="326" height="110.0" rx="6"/>
+<text class="cd-t" x="26" y="460.5">Tenant-separated container</text>
+<text class="cd-s" x="26" y="481.5">One per customer account. One</text>
+<text class="cd-s" x="26" y="503.0">customer&#x27;s data never mixes with</text>
+<text class="cd-s" x="26" y="524.5">another&#x27;s.</text>
+<path class="dg-line" d="M175.0 540.5 V559.5" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-box" x="12" y="562.5" width="326" height="288.0" rx="6"/>
+<text class="cd-t" x="26" y="594.5">Normalization</text>
+<text class="cd-s" x="26" y="615.5">Every record takes one common</text>
+<text class="cd-s" x="26" y="637.0">shape: identity, what, when,</text>
+<text class="cd-s" x="26" y="658.5">owner and more. Not every source</text>
+<text class="cd-s" x="26" y="680.0">can fill every field.</text>
+<rect class="cd-chip" x="26.0" y="694.0" width="298.0" height="79.0" rx="4"/>
+<text class="cd-bl" x="38.0" y="716.0">JIRA TICKET</text>
+<text class="cd-s" x="38.0" y="737.0">Owner and date already</text>
+<text class="cd-s" x="38.0" y="758.5">present.</text>
+<rect class="cd-chip" x="26.0" y="781.0" width="298.0" height="57.5" rx="4"/>
+<text class="cd-bl" x="38.0" y="803.0">TRANSCRIPT</text>
+<text class="cd-s" x="38.0" y="824.0">Owner and date missing.</text>
+<path class="dg-line" d="M175.0 852.5 V871.5" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-box" x="12" y="874.5" width="326" height="245.0" rx="6"/>
+<text class="cd-t" x="26" y="906.5">AI extraction</text>
+<text class="cd-s" x="26" y="927.5">Fills the gaps by inferring the</text>
+<text class="cd-s" x="26" y="949.0">missing fields from the text.</text>
+<rect class="cd-chip" x="26.0" y="963.0" width="298.0" height="57.5" rx="4"/>
+<text class="cd-bl" x="38.0" y="985.0">JIRA TICKET</text>
+<text class="cd-s" x="38.0" y="1006.0">Nothing to infer.</text>
+<rect class="cd-chip" x="26.0" y="1028.5" width="298.0" height="79.0" rx="4"/>
+<text class="cd-bl" x="38.0" y="1050.5">TRANSCRIPT</text>
+<text class="cd-s" x="38.0" y="1071.5">The AI infers owner and date</text>
+<text class="cd-s" x="38.0" y="1093.0">from the text.</text>
+<rect class="cd-box" x="34" y="1145.5" width="220" height="110.0" rx="6"/>
+<text class="cd-t" x="48" y="1177.5">Ask AX</text>
+<text class="cd-s" x="48" y="1198.5">Ask in chat or voice</text>
+<text class="cd-s" x="48" y="1220.0">about what the</text>
+<text class="cd-s" x="48" y="1241.5">dashboard shows.</text>
+<rect class="cd-box" x="34" y="1281.5" width="220" height="88.5" rx="6"/>
+<text class="cd-t" x="48" y="1313.5">Dashboard</text>
+<text class="cd-s" x="48" y="1334.5">What needs me, and</text>
+<text class="cd-s" x="48" y="1356.0">the next steps.</text>
+<rect class="cd-acc" x="34" y="1396.0" width="220" height="110.0" rx="6"/>
+<text class="cd-t cd-t-acc" x="48" y="1428.0">Knowledge graph</text>
+<text class="cd-s" x="48" y="1449.0">Entities and the</text>
+<text class="cd-s" x="48" y="1470.5">relationships between</text>
+<text class="cd-s" x="48" y="1492.0">them.</text>
+<path class="dg-line" d="M144.0 1394.0 V1373.0" marker-end="url(#ah-platform-m)"/>
+<path class="dg-line" d="M144.0 1279.5 V1258.5" marker-end="url(#ah-platform-m)"/>
+<path class="dg-line cd-thin" d="M256.0 1200.5 H272.0 V1451.0 H258.0" marker-end="url(#ah-platform-m)"/>
+<text class="cd-cl" text-anchor="middle" transform="translate(292.0 1325.8) rotate(-90)">queries run here</text>
+<path class="dg-line" d="M175.0 1121.5 V1132.5 H22.0 V1451.0 H31.0" marker-end="url(#ah-platform-m)"/>
+</svg>

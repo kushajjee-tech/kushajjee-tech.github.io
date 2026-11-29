@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pivoting a CISO dashboard into an AI-first platform | Kushaj Agarwal</title>
-<meta name="description" content="How I led Axiamatic&#x27;s pivot to an AI-first platform for enterprise programs, built it in layers, and managed 3 of 5 paying accounts, including the largest at $250K a year.">
+<meta name="description" content="How I led Axiamatic&#x27;s pivot from a CISO dashboard to an AI-first platform that tells enterprise leaders what needs them, and managed 3 of 5 paying accounts, including the largest at $250K a year.">
 <link rel="canonical" href="https://kushajjee-tech.github.io/work/ai-insights-platform/">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101011">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kushaj Agarwal">
 <meta property="og:title" content="Pivoting a CISO dashboard into an AI-first platform | Kushaj Agarwal">
-<meta property="og:description" content="How I led Axiamatic&#x27;s pivot to an AI-first platform for enterprise programs, built it in layers, and managed 3 of 5 paying accounts, including the largest at $250K a year.">
+<meta property="og:description" content="How I led Axiamatic&#x27;s pivot from a CISO dashboard to an AI-first platform that tells enterprise leaders what needs them, and managed 3 of 5 paying accounts, including the largest at $250K a year.">
 <meta property="og:url" content="https://kushajjee-tech.github.io/work/ai-insights-platform/">
 <meta property="og:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Kushaj Agarwal. I turn AI into products enterprises trust enough to act on.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pivoting a CISO dashboard into an AI-first platform | Kushaj Agarwal">
-<meta name="twitter:description" content="How I led Axiamatic&#x27;s pivot to an AI-first platform for enterprise programs, built it in layers, and managed 3 of 5 paying accounts, including the largest at $250K a year.">
+<meta name="twitter:description" content="How I led Axiamatic&#x27;s pivot from a CISO dashboard to an AI-first platform that tells enterprise leaders what needs them, and managed 3 of 5 paying accounts, including the largest at $250K a year.">
 <meta name="twitter:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
 <meta name="twitter:image:alt" content="Kushaj Agarwal. I turn AI into products enterprises trust enough to act on.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pivoting a CISO dashboard into an AI-first platform", "description": "How I led Axiamatic's pivot to an AI-first platform for enterprise programs, built it in layers, and managed 3 of 5 paying accounts, including the largest at $250K a year.", "author": {"@type": "Person", "name": "Kushaj Agarwal", "url": "https://kushajjee-tech.github.io/"}, "mainEntityOfPage": "https://kushajjee-tech.github.io/work/ai-insights-platform/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Pivoting a CISO dashboard into an AI-first platform", "description": "How I led Axiamatic's pivot from a CISO dashboard to an AI-first platform that tells enterprise leaders what needs them, and managed 3 of 5 paying accounts, including the largest at $250K a year.", "author": {"@type": "Person", "name": "Kushaj Agarwal", "url": "https://kushajjee-tech.github.io/"}, "mainEntityOfPage": "https://kushajjee-tech.github.io/work/ai-insights-platform/"}</script>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 </head>
@@ -49,126 +49,248 @@
 <p class="eyebrow">Axiamatic · Product Manager · Jul 2023 – Oct 2025</p>
 <h1>Pivoting a CISO dashboard into an AI-first platform</h1>
 
-<p class="lede">I led Axiamatic’s pivot to Automated Insights Monitoring (AIM). The platform flags what needs a leader’s intervention and lets them take the suggested next step from inside it.</p>
+<p class="lede">I led Axiamatic’s pivot to Automated Insights Monitoring (AIM). It reads a program’s tools, chats and meetings, and shows a leader only what needs their intervention.</p>
 </header>
 <div class="case-grid">
-<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#context">Context</a></li><li><a href="#constraints">Constraints</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#result">Result</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#see">See it</a></li><li><a href="#context">Context</a></li><li><a href="#problem">The problem</a></li><li><a href="#role">My role</a></li><li><a href="#why">Why this problem</a></li><li><a href="#decisions">Key decisions</a></li><li><a href="#how">How it works</a></li><li><a href="#shipped">What shipped</a></li><li><a href="#result">Results</a></li></ol></nav>
 <article class="prose">
-<aside class="tldr" id="tldr" aria-label="Summary"><h2>TL;DR</h2><dl><div><dt>Problem</dt><dd>Leaders running large programs, such as ERP transformations, need to know what needs their intervention and what to do about it.</dd></div><div><dt>My role</dt><dd>First and only PM. I led the pivot from a CISO dashboard to AIM and owned implementation end to end.</dd></div><div><dt>What shipped</dt><dd>AIM, built in layers from source integrations to AI insights and Ask AX, plus AI-driven onboarding.</dd></div><div><dt>Result</dt><dd>AI insights with recommended actions became the core of the product. I managed 3 of 5 paying enterprise accounts, including the largest at $250K a year.</dd></div></dl></aside>
+<aside class="tldr" id="tldr" aria-label="Summary"><h2>TL;DR</h2><dl><div><dt>Problem</dt><dd>Leaders of big programs, such as ERP transformations, find out about blockers late, from status meetings. The signals already sit in their tools, chats and meetings, but nobody reads them all.</dd></div><div><dt>My role</dt><dd>First and only PM. I led the pivot from a CISO dashboard to AIM and owned implementation end to end.</dd></div><div><dt>What shipped</dt><dd>AIM. It pulls data from ServiceNow, Jira, Slack, Teams and meeting transcripts into a knowledge graph. A dashboard reads the graph and shows what needs a leader&rsquo;s intervention, with recommended next steps. Ask AX sits on top. Also AI-driven onboarding.</dd></div><div><dt>Result</dt><dd>AI insights with recommended actions became the core of the product. I managed 3 of 5 paying enterprise accounts, including the largest at $250K a year.</dd></div></dl></aside>
+<h2 id="see">See it</h2>
+<p>There is no demo, repo or deck to link. Axiamatic&rsquo;s platform is proprietary. I won&rsquo;t show screenshots I can&rsquo;t share, and I won&rsquo;t fake any.</p>
+<p>The diagram in <a href="#how">How it works</a> is a schematic, labelled as one. It shows the path data takes from a leader&rsquo;s tools to a leader&rsquo;s next action.</p>
 <h2 id="context">Context</h2>
-<p>Axiamatic sells an AI platform to enterprise leaders, the CXOs accountable for large programs such as ERP transformations. Its job is to help them keep those programs on track.</p>
-<p>A large program produces a lot of signals. A leader needs to know which ones need their intervention, and what to do next. That is the job AIM was built for. It flags what needs a leader&rsquo;s intervention, recommends next steps, and lets the leader take them without leaving the platform. It took the place of the CISO dashboard at the center of the product.</p>
-<h2 id="constraints">Constraints</h2>
+<p>Axiamatic sells an AI platform to enterprise leaders. These are the CXOs accountable for large programs, such as ERP transformations. Its job is to help them keep those programs on track.</p>
+<p>AIM pulls data from ServiceNow, Jira, Slack, Teams and meeting transcripts, and builds a knowledge graph of the program from it. A dashboard reads that graph. It shows what needs a leader&rsquo;s intervention and what to do next. <a href="/work/ask-ax/">Ask AX</a> sits on top of the dashboard, as the next layer, where the leader digs into what they see.</p>
+<p>AIM replaced the CISO dashboard at the center of the product.</p>
+<p>The company had five paying enterprise accounts. The largest paid $250K a year. I worked directly with the C-suite at the three I managed.</p>
+<h2 id="problem">The problem</h2>
+<p>Leaders of big programs find out about blockers late, from status meetings.</p>
+<p>The signals already exist. They are in Jira tickets, ServiceNow records, Slack and Teams threads, and meeting transcripts. But nobody reads all of it.</p>
+<p><mark class="todo">TODO(Kushaj): add the evidence: one customer example or quote of a leader learning about a blocker late, and why the CISO dashboard didn’t solve it.</mark></p>
+<h2 id="role">My role</h2>
+<p><strong>What I owned</strong></p>
 <ul>
 <li>I was the first and only product manager.</li>
-<li>The company had five paying enterprise accounts. I managed three of them, including the largest at $250K a year, and worked with their C-suite directly.</li>
-<li>I owned implementation end to end, working with engineering to ship it and with customers&rsquo; C-suites to run it.</li>
+<li>I led the pivot from the CISO dashboard to AIM.</li>
+<li>I owned implementation end to end. I worked with engineering to ship it, and with customers&rsquo; C-suites to run it.</li>
+<li>I managed three of the five paying enterprise accounts, including the largest, and worked with their C-suite directly.</li>
 <li>I built Customer Success from scratch, a two-person team.</li>
 </ul>
-<h2 id="decisions">Decisions</h2>
-<h3>1. Make AI insights the core of the product</h3>
-<p><strong>The call.</strong> Move from a CISO dashboard to AIM, where AI-driven risk detection and recommended next actions are the product.</p>
-<p><strong>What it changed.</strong> The dashboard stopped being the core. AI insights with recommended actions took its place.</p>
-<h3>2. Build in layers, in a fixed order</h3>
-<p><strong>The call.</strong> Source Integrations, then a Metrics Library, then Automated Pulsing, then AI insights with recommended actions, then Ask AX on top.</p>
-<p><strong>What it changed.</strong> AI insights sit on top of the Metrics Library, not directly on tool data. Ask AX sits on top of the insights.</p>
-<figure class="figure v"><svg class="svg-d" viewBox="0 0 440 472" role="img" aria-labelledby="t-v-layers d-v-layers" focusable="false">
-<title id="t-v-layers">The AIM platform layers</title>
-<desc id="d-v-layers">Five layers from the customer&#x27;s tools to the leader: Source Integrations, Metrics Library, Automated Pulsing, AI insights with recommended actions, and Ask AX.</desc>
-<defs><marker id="ah-v-layers" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
-<rect class="v-ext" x="100" y="0" width="240" height="34" rx="17"/>
-<text class="v-s" x="220" y="23" text-anchor="middle">Customer&#x27;s enterprise tools</text>
-<line class="v-line" x1="220" y1="36" x2="220" y2="52" marker-end="url(#ah-v-layers)"/>
-<rect class="v-card" x="0" y="54" width="440" height="56" rx="8"/>
-<text class="v-ma" x="16" y="78">1</text>
-<text class="v-t" x="38" y="78">Source Integrations</text>
-<text class="v-s" x="38" y="94">Pull data in from the customer&#x27;s tools</text>
-<line class="v-line" x1="220" y1="112" x2="220" y2="128" marker-end="url(#ah-v-layers)"/>
-<rect class="v-card" x="0" y="130" width="440" height="56" rx="8"/>
-<text class="v-ma" x="16" y="154">2</text>
-<text class="v-t" x="38" y="154">Metrics Library</text>
-<text class="v-s" x="38" y="170">Standardise the data into metrics</text>
-<line class="v-line" x1="220" y1="188" x2="220" y2="204" marker-end="url(#ah-v-layers)"/>
-<rect class="v-card" x="0" y="206" width="440" height="56" rx="8"/>
-<text class="v-ma" x="16" y="230">3</text>
-<text class="v-t" x="38" y="230">Automated Pulsing</text>
-<text class="v-s" x="38" y="246">Sits between the metrics and the insights</text>
-<line class="v-line" x1="220" y1="264" x2="220" y2="280" marker-end="url(#ah-v-layers)"/>
-<rect class="v-card-ink" x="0" y="282" width="440" height="56" rx="8"/>
-<text class="v-ma" x="16" y="306">4</text>
-<text class="v-t" x="38" y="306">AI insights</text>
-<text class="v-s" x="38" y="322">Flag what needs intervention, recommend next actions</text>
-<line class="v-line" x1="220" y1="340" x2="220" y2="356" marker-end="url(#ah-v-layers)"/>
-<rect class="v-card" x="0" y="358" width="440" height="56" rx="8"/>
-<text class="v-ma" x="16" y="382">5</text>
-<text class="v-t" x="38" y="382">Ask AX</text>
-<text class="v-s" x="38" y="398">Chat and voice assistant for diagnosing issues</text>
-<line class="v-line" x1="220" y1="416" x2="220" y2="432" marker-end="url(#ah-v-layers)"/>
-<rect class="v-ext" x="40" y="434" width="360" height="34" rx="17"/>
-<text class="v-s" x="220" y="457" text-anchor="middle">Leader sees what needs them, and acts</text>
-</svg><svg class="svg-m" viewBox="0 0 350 601" role="img" aria-labelledby="t-v-layers-m d-v-layers-m" focusable="false">
-<title id="t-v-layers-m">The AIM platform layers</title>
-<desc id="d-v-layers-m">Five layers from the customer&#x27;s tools to the leader: Source Integrations, Metrics Library, Automated Pulsing, AI insights with recommended actions, and Ask AX.</desc>
-<defs><marker id="ah-v-layers-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
-<rect class="v-ext" x="45" y="0" width="260" height="34" rx="17"/>
-<text class="v-s" x="175" y="23" text-anchor="middle">Customer&#x27;s enterprise tools</text>
-<line class="v-line" x1="175" y1="36" x2="175" y2="52" marker-end="url(#ah-v-layers-m)"/>
-<rect class="v-card" x="0" y="54" width="350" height="86" rx="8"/>
-<text class="v-ma" x="16" y="81">1</text>
-<text class="v-t" x="38" y="81">Source Integrations</text>
-<text class="v-s" x="38" y="101">Pull data in from the customer&#x27;s</text>
-<text class="v-s" x="38" y="122">tools</text>
-<line class="v-line" x1="175" y1="142" x2="175" y2="158" marker-end="url(#ah-v-layers-m)"/>
-<rect class="v-card" x="0" y="160" width="350" height="65" rx="8"/>
-<text class="v-ma" x="16" y="187">2</text>
-<text class="v-t" x="38" y="187">Metrics Library</text>
-<text class="v-s" x="38" y="207">Standardise the data into metrics</text>
-<line class="v-line" x1="175" y1="227" x2="175" y2="243" marker-end="url(#ah-v-layers-m)"/>
-<rect class="v-card" x="0" y="245" width="350" height="86" rx="8"/>
-<text class="v-ma" x="16" y="272">3</text>
-<text class="v-t" x="38" y="272">Automated Pulsing</text>
-<text class="v-s" x="38" y="292">Sits between the metrics and the</text>
-<text class="v-s" x="38" y="313">insights</text>
-<line class="v-line" x1="175" y1="333" x2="175" y2="349" marker-end="url(#ah-v-layers-m)"/>
-<rect class="v-card-ink" x="0" y="351" width="350" height="86" rx="8"/>
-<text class="v-ma" x="16" y="378">4</text>
-<text class="v-t" x="38" y="378">AI insights</text>
-<text class="v-s" x="38" y="398">Flag what needs intervention,</text>
-<text class="v-s" x="38" y="419">recommend next actions</text>
-<line class="v-line" x1="175" y1="439" x2="175" y2="455" marker-end="url(#ah-v-layers-m)"/>
-<rect class="v-card" x="0" y="457" width="350" height="86" rx="8"/>
-<text class="v-ma" x="16" y="484">5</text>
-<text class="v-t" x="38" y="484">Ask AX</text>
-<text class="v-s" x="38" y="504">Chat and voice assistant for</text>
-<text class="v-s" x="38" y="525">diagnosing issues</text>
-<line class="v-line" x1="175" y1="545" x2="175" y2="561" marker-end="url(#ah-v-layers-m)"/>
-<rect class="v-ext" x="20" y="563" width="310" height="34" rx="17"/>
-<text class="v-s" x="175" y="586" text-anchor="middle">Leader sees what needs them, and acts</text>
-</svg><figcaption>Notice: data enters at the first layer, and a leader acts on what comes out of the last. A schematic of the AIM layers, not a product screenshot.</figcaption></figure>
-<ol>
-<li><strong>Source Integrations</strong> connect to the customer&rsquo;s tools and pull data in.</li>
-<li><strong>Metrics Library</strong> standardises that data into metrics.</li>
-<li><strong>Automated Pulsing</strong> sits between the metrics and the insights.</li>
-<li><strong>AI insights</strong> flag what needs intervention, recommend next actions, and let leaders take them in the platform.</li>
-<li><strong>Ask AX</strong> is the chat and voice assistant executives use to dig into an issue. It has <a href="/work/ask-ax/">its own case study</a>.</li>
-</ol>
-<h3>3. Let leaders act inside the platform</h3>
-<p><strong>The call.</strong> A recommendation is not a report. Leaders can take the suggested next steps from inside the platform.</p>
-<p><strong>What it changed.</strong> The product ends in an action, not a read.</p>
-<h3 id="onboarding">4. Let prospects see it work before they buy</h3>
-<p><strong>The call.</strong> Build onboarding as workflows that set up a customer&rsquo;s initiatives and projects, connect their sources and pull the data. If a prospect isn&rsquo;t ready to share data, the workflow generates sample data instead.</p>
-<p><strong>What it changed.</strong> Prospects see how the system performs before they decide to buy.</p>
-<h2 id="result">Result</h2>
+<p><strong>What the team owned</strong></p>
 <ul>
-<li><strong>AIM</strong> as the core product, with the five layers above.</li>
-<li><strong>Ask AX</strong>, the chat and voice assistant.</li>
+<li>Engineering built the platform. I set what to build and the order. They built it.</li>
+</ul>
+<h2 id="why">Why this problem</h2>
+<p>A leader running a big program needs one thing from its data: what needs me, and what do I do about it? A dashboard of everything doesn&rsquo;t answer that. A system that reads everything and shows only what needs a leader does.</p>
+<p>That is why I moved the product from a CISO dashboard to AIM.</p>
+<p><mark class="todo">TODO(Kushaj): what else did you weigh before the pivot (other bets, other buyers)? Add 2 to 3 sentences, with a number or an example if you have one.</mark></p>
+<h2 id="decisions">Key decisions</h2>
+<h3>1. Make AI insights the core of the product</h3>
+<p><strong>The decision.</strong> Move from a CISO dashboard to AIM, where AI-driven risk detection and recommended next actions are the product.</p>
+<p><strong>What it changed.</strong> The dashboard stopped being the core. Leaders can take the suggested next step from inside the platform, so the product ends in an action, not a read.</p>
+<h3>2. Scrub personal information before any AI step</h3>
+<p><strong>The decision.</strong> PII is removed from the data before anything else happens to it.</p>
+<p><strong>What it changed.</strong> The AI never sees personal data.</p>
+<p><mark class="todo">TODO(Kushaj): were names blanked out, or replaced with consistent placeholders so the same person stays recognisable across records? Say which.</mark></p>
+<h3>3. One isolated container per customer</h3>
+<p><strong>The decision.</strong> Each customer account&rsquo;s data goes into its own container.</p>
+<p><strong>What it changed.</strong> One customer&rsquo;s data never mixes with another&rsquo;s.</p>
+<h3>4. Let the AI infer missing fields</h3>
+<p><strong>The decision.</strong> Not every source carries every field. A Jira ticket has a filed date and an owner. A meeting transcript has neither. For sources that don&rsquo;t carry a field, the AI infers it from the text.</p>
+<p><strong>What it changed.</strong> Transcripts and chats feed the same graph as Jira tickets.</p>
+<p><mark class="todo">TODO(Kushaj): are AI-inferred values marked as inferred and tied to the passage they came from? What happens when the AI isn’t sure?</mark></p>
+<h3>5. Keep extraction and graph building as separate steps</h3>
+<p><strong>The decision.</strong> The AI extraction step fills the gaps. Building the graph is a separate step after it.</p>
+<p><mark class="todo">TODO(Kushaj): why keep these two steps separate?</mark></p>
+<h3>6. One knowledge graph underneath the dashboard and Ask AX</h3>
+<p><strong>The decision.</strong> The dashboard reads from the graph. Ask AX queries the graph directly.</p>
+<p><strong>What it changed.</strong> Both show the same facts.</p>
+<h3>7. Show where every fact comes from</h3>
+<p><strong>The decision.</strong> What the dashboard shows, and what Ask AX answers, should point back to the actual source, so a leader can check it.</p>
+<p><strong>What it changed.</strong> A leader can verify a claim instead of taking the AI&rsquo;s word for it. This is also what fixed the trust problem in <a href="/work/ask-ax/#trust">Ask AX</a>.</p>
+<p><mark class="todo">TODO(Kushaj): how does the dashboard show the source of an insight?</mark></p>
+<h3 id="onboarding">8. Let prospects see it work before they buy</h3>
+<p><strong>The decision.</strong> Build onboarding as AI-driven workflows. They set up a customer&rsquo;s initiatives and projects, connect their sources and pull the data. If a prospect isn&rsquo;t ready to share data, the workflow generates sample data instead.</p>
+<p><strong>What it changed.</strong> Prospects see how the system performs before they decide to buy.</p>
+<p><mark class="todo">TODO(Kushaj): onboarding details: how long it takes, and what a prospect sees at the end.</mark></p>
+<h2 id="how">How it works</h2>
+<p>Here is the path data takes, from a leader&rsquo;s tools to a leader&rsquo;s next action.</p>
+<figure class="figure wide"><svg class="svg-d" viewBox="0 0 720 1120" role="img" aria-labelledby="t-ah-platform d-ah-platform" focusable="false">
+<title id="t-ah-platform">From scattered tools to a leader&#x27;s next action</title>
+<desc id="d-ah-platform">Four separate sources feed Source Integrations: ServiceNow, Jira, Slack and Teams with meeting transcripts. Data then passes through PII scrubbing, a tenant-separated container with one per customer account, normalization, and AI extraction that infers missing fields such as the owner and date of a meeting-transcript item. The result is stored in a knowledge graph. The dashboard reads from the graph. Ask AX sits on top of the dashboard, and its queries run directly on the graph.</desc>
+<defs><marker id="ah-platform" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="cd-ext" x="16.0" y="12" width="160.0" height="88" rx="6"/>
+<text class="cd-t" x="30.0" y="44.0">ServiceNow</text>
+<rect class="cd-ext" x="192.0" y="12" width="160.0" height="88" rx="6"/>
+<text class="cd-t" x="206.0" y="44.0">Jira</text>
+<rect class="cd-ext" x="368.0" y="12" width="160.0" height="88" rx="6"/>
+<text class="cd-t" x="382.0" y="44.0">Slack</text>
+<rect class="cd-ext" x="544.0" y="12" width="160.0" height="88" rx="6"/>
+<text class="cd-t" x="558.0" y="44.0">Teams</text>
+<text class="cd-s" x="558.0" y="65.0">+ meeting</text>
+<text class="cd-s" x="558.0" y="86.0">transcripts</text>
+<path class="dg-line" d="M96.0 102.0 V127.0" marker-end="url(#ah-platform)"/>
+<path class="dg-line" d="M272.0 102.0 V127.0" marker-end="url(#ah-platform)"/>
+<path class="dg-line" d="M448.0 102.0 V127.0" marker-end="url(#ah-platform)"/>
+<path class="dg-line" d="M624.0 102.0 V127.0" marker-end="url(#ah-platform)"/>
+<rect class="cd-box" x="16" y="130" width="688" height="67" rx="6"/>
+<text class="cd-t" x="30" y="162.0">Source integrations</text>
+<text class="cd-s" x="30" y="183.0">A separate integration for each source pulls its data in.</text>
+<path class="dg-line" d="M360.0 199.0 V220.0" marker-end="url(#ah-platform)"/>
+<rect class="cd-box" x="80.0" y="223" width="560" height="88" rx="6"/>
+<text class="cd-t" x="94.0" y="255.0">PII scrubbing</text>
+<text class="cd-s" x="94.0" y="276.0">Personal information is removed before anything else happens,</text>
+<text class="cd-s" x="94.0" y="297.0">so the AI never sees it.</text>
+<path class="dg-line" d="M360.0 313.0 V332.0" marker-end="url(#ah-platform)"/>
+<rect class="cd-box" x="80.0" y="335" width="560" height="88" rx="6"/>
+<text class="cd-t" x="94.0" y="367.0">Tenant-separated container</text>
+<text class="cd-s" x="94.0" y="388.0">One per customer account. One customer&#x27;s data never mixes</text>
+<text class="cd-s" x="94.0" y="409.0">with another&#x27;s.</text>
+<path class="dg-line" d="M360.0 425.0 V444.0" marker-end="url(#ah-platform)"/>
+<rect class="cd-box" x="80.0" y="447" width="560" height="178" rx="6"/>
+<text class="cd-t" x="94.0" y="479.0">Normalization</text>
+<text class="cd-s" x="94.0" y="500.0">Every record takes one common shape: identity, what, when,</text>
+<text class="cd-s" x="94.0" y="521.0">owner and more. Not every source can fill every field.</text>
+<rect class="cd-chip" x="94.0" y="535.0" width="260.0" height="78.0" rx="4"/>
+<text class="cd-bl" x="106.0" y="557.0">JIRA TICKET</text>
+<text class="cd-s" x="106.0" y="578.0">Owner and date already</text>
+<text class="cd-s" x="106.0" y="599.0">present.</text>
+<rect class="cd-chip" x="366.0" y="535.0" width="260.0" height="78.0" rx="4"/>
+<text class="cd-bl" x="378.0" y="557.0">TRANSCRIPT</text>
+<text class="cd-s" x="378.0" y="578.0">Owner and date missing.</text>
+<path class="dg-line" d="M360.0 627.0 V646.0" marker-end="url(#ah-platform)"/>
+<rect class="cd-box" x="80.0" y="649" width="560" height="157" rx="6"/>
+<text class="cd-t" x="94.0" y="681.0">AI extraction</text>
+<text class="cd-s" x="94.0" y="702.0">Fills the gaps by inferring the missing fields from the text.</text>
+<rect class="cd-chip" x="94.0" y="716.0" width="260.0" height="78.0" rx="4"/>
+<text class="cd-bl" x="106.0" y="738.0">JIRA TICKET</text>
+<text class="cd-s" x="106.0" y="759.0">Nothing to infer.</text>
+<rect class="cd-chip" x="366.0" y="716.0" width="260.0" height="78.0" rx="4"/>
+<text class="cd-bl" x="378.0" y="738.0">TRANSCRIPT</text>
+<text class="cd-s" x="378.0" y="759.0">The AI infers owner and</text>
+<text class="cd-s" x="378.0" y="780.0">date from the text.</text>
+<rect class="cd-box" x="60" y="832" width="434" height="88" rx="6"/>
+<text class="cd-t" x="74" y="864.0">Ask AX</text>
+<text class="cd-s" x="74" y="885.0">Ask in chat or voice about what the dashboard</text>
+<text class="cd-s" x="74" y="906.0">shows.</text>
+<rect class="cd-box" x="60" y="946" width="434" height="67" rx="6"/>
+<text class="cd-t" x="74" y="978.0">Dashboard</text>
+<text class="cd-s" x="74" y="999.0">What needs me, and the next steps.</text>
+<rect class="cd-acc" x="60" y="1039" width="434" height="67" rx="6"/>
+<text class="cd-t cd-t-acc" x="74" y="1071.0">Knowledge graph</text>
+<text class="cd-s" x="74" y="1092.0">Entities and the relationships between them.</text>
+<path class="dg-line" d="M277.0 1037.0 V1016.0" marker-end="url(#ah-platform)"/>
+<path class="dg-line" d="M277.0 944.0 V923.0" marker-end="url(#ah-platform)"/>
+<path class="dg-line cd-thin" d="M496.0 876.0 H524.0 V1072.5 H498.0" marker-end="url(#ah-platform)"/>
+<text class="cd-cl" x="536.0" y="980.2">queries run here</text>
+<path class="dg-line" d="M360.0 808.0 V819.0 H26.0 V1072.5 H57.0" marker-end="url(#ah-platform)"/>
+</svg><svg class="svg-m" viewBox="0 0 350 1520" role="img" aria-labelledby="t-ah-platform-m d-ah-platform-m" focusable="false">
+<title id="t-ah-platform-m">From scattered tools to a leader&#x27;s next action</title>
+<desc id="d-ah-platform-m">Four separate sources feed Source Integrations: ServiceNow, Jira, Slack and Teams with meeting transcripts. Data then passes through PII scrubbing, a tenant-separated container with one per customer account, normalization, and AI extraction that infers missing fields such as the owner and date of a meeting-transcript item. The result is stored in a knowledge graph. The dashboard reads from the graph. Ask AX sits on top of the dashboard, and its queries run directly on the graph.</desc>
+<defs><marker id="ah-platform-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="cd-ext" x="12" y="12" width="118" height="46" rx="6"/>
+<text class="cd-t" x="26" y="44.0">ServiceNow</text>
+<path class="dg-line" d="M132.0 35.0 H171.0" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-ext" x="12" y="68" width="118" height="46" rx="6"/>
+<text class="cd-t" x="26" y="100.0">Jira</text>
+<path class="dg-line" d="M132.0 91.0 H171.0" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-ext" x="12" y="124" width="118" height="46" rx="6"/>
+<text class="cd-t" x="26" y="156.0">Slack</text>
+<path class="dg-line" d="M132.0 147.0 H171.0" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-ext" x="12" y="180" width="118" height="88.5" rx="6"/>
+<text class="cd-t" x="26" y="212.0">Teams</text>
+<text class="cd-s" x="26" y="233.0">+ meeting</text>
+<text class="cd-s" x="26" y="254.5">transcripts</text>
+<path class="dg-line" d="M132.0 224.2 H171.0" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-box" x="174" y="12" width="164" height="256.5" rx="6"/>
+<text class="cd-t" x="188" y="137.8">Source</text>
+<text class="cd-t" x="188" y="160.8">integrations</text>
+<path class="dg-line" d="M256.0 270.5 V291.5" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-box" x="12" y="294.5" width="326" height="110.0" rx="6"/>
+<text class="cd-t" x="26" y="326.5">PII scrubbing</text>
+<text class="cd-s" x="26" y="347.5">Personal information is removed</text>
+<text class="cd-s" x="26" y="369.0">before anything else happens, so</text>
+<text class="cd-s" x="26" y="390.5">the AI never sees it.</text>
+<path class="dg-line" d="M175.0 406.5 V425.5" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-box" x="12" y="428.5" width="326" height="110.0" rx="6"/>
+<text class="cd-t" x="26" y="460.5">Tenant-separated container</text>
+<text class="cd-s" x="26" y="481.5">One per customer account. One</text>
+<text class="cd-s" x="26" y="503.0">customer&#x27;s data never mixes with</text>
+<text class="cd-s" x="26" y="524.5">another&#x27;s.</text>
+<path class="dg-line" d="M175.0 540.5 V559.5" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-box" x="12" y="562.5" width="326" height="288.0" rx="6"/>
+<text class="cd-t" x="26" y="594.5">Normalization</text>
+<text class="cd-s" x="26" y="615.5">Every record takes one common</text>
+<text class="cd-s" x="26" y="637.0">shape: identity, what, when,</text>
+<text class="cd-s" x="26" y="658.5">owner and more. Not every source</text>
+<text class="cd-s" x="26" y="680.0">can fill every field.</text>
+<rect class="cd-chip" x="26.0" y="694.0" width="298.0" height="79.0" rx="4"/>
+<text class="cd-bl" x="38.0" y="716.0">JIRA TICKET</text>
+<text class="cd-s" x="38.0" y="737.0">Owner and date already</text>
+<text class="cd-s" x="38.0" y="758.5">present.</text>
+<rect class="cd-chip" x="26.0" y="781.0" width="298.0" height="57.5" rx="4"/>
+<text class="cd-bl" x="38.0" y="803.0">TRANSCRIPT</text>
+<text class="cd-s" x="38.0" y="824.0">Owner and date missing.</text>
+<path class="dg-line" d="M175.0 852.5 V871.5" marker-end="url(#ah-platform-m)"/>
+<rect class="cd-box" x="12" y="874.5" width="326" height="245.0" rx="6"/>
+<text class="cd-t" x="26" y="906.5">AI extraction</text>
+<text class="cd-s" x="26" y="927.5">Fills the gaps by inferring the</text>
+<text class="cd-s" x="26" y="949.0">missing fields from the text.</text>
+<rect class="cd-chip" x="26.0" y="963.0" width="298.0" height="57.5" rx="4"/>
+<text class="cd-bl" x="38.0" y="985.0">JIRA TICKET</text>
+<text class="cd-s" x="38.0" y="1006.0">Nothing to infer.</text>
+<rect class="cd-chip" x="26.0" y="1028.5" width="298.0" height="79.0" rx="4"/>
+<text class="cd-bl" x="38.0" y="1050.5">TRANSCRIPT</text>
+<text class="cd-s" x="38.0" y="1071.5">The AI infers owner and date</text>
+<text class="cd-s" x="38.0" y="1093.0">from the text.</text>
+<rect class="cd-box" x="34" y="1145.5" width="220" height="110.0" rx="6"/>
+<text class="cd-t" x="48" y="1177.5">Ask AX</text>
+<text class="cd-s" x="48" y="1198.5">Ask in chat or voice</text>
+<text class="cd-s" x="48" y="1220.0">about what the</text>
+<text class="cd-s" x="48" y="1241.5">dashboard shows.</text>
+<rect class="cd-box" x="34" y="1281.5" width="220" height="88.5" rx="6"/>
+<text class="cd-t" x="48" y="1313.5">Dashboard</text>
+<text class="cd-s" x="48" y="1334.5">What needs me, and</text>
+<text class="cd-s" x="48" y="1356.0">the next steps.</text>
+<rect class="cd-acc" x="34" y="1396.0" width="220" height="110.0" rx="6"/>
+<text class="cd-t cd-t-acc" x="48" y="1428.0">Knowledge graph</text>
+<text class="cd-s" x="48" y="1449.0">Entities and the</text>
+<text class="cd-s" x="48" y="1470.5">relationships between</text>
+<text class="cd-s" x="48" y="1492.0">them.</text>
+<path class="dg-line" d="M144.0 1394.0 V1373.0" marker-end="url(#ah-platform-m)"/>
+<path class="dg-line" d="M144.0 1279.5 V1258.5" marker-end="url(#ah-platform-m)"/>
+<path class="dg-line cd-thin" d="M256.0 1200.5 H272.0 V1451.0 H258.0" marker-end="url(#ah-platform-m)"/>
+<text class="cd-cl" text-anchor="middle" transform="translate(292.0 1325.8) rotate(-90)">queries run here</text>
+<path class="dg-line" d="M175.0 1121.5 V1132.5 H22.0 V1451.0 H31.0" marker-end="url(#ah-platform-m)"/>
+</svg><figcaption>Notice: the knowledge graph is the one box everything above it feeds and everything below it reads from. A schematic of the data path, not a product screenshot.</figcaption></figure>
+<ol>
+<li><strong>Source integrations.</strong> Separate integrations for ServiceNow, Jira, Slack and Teams each pull data in. <mark class="todo">TODO(Kushaj): how do meeting transcripts arrive?</mark></li>
+<li><strong>PII scrubbing.</strong> Personal information is removed before anything else happens to the data, so the AI never sees it.</li>
+<li><strong>Tenant-separated container.</strong> Each customer account&rsquo;s data goes into its own isolated container. One customer&rsquo;s data never mixes with another&rsquo;s.</li>
+<li><strong>Normalization.</strong> Every record, whatever tool it came from, is put into one common shape: identity, what, when, owner and the other common fields. Not every source can fill every field. <mark class="todo">TODO(Kushaj): list the full field set.</mark></li>
+<li><strong>AI extraction.</strong> This step fills the gaps. A Jira ticket already carries its filed date and owner. A meeting transcript carries neither, so the AI infers them from the text. <mark class="todo">TODO(Kushaj): what else does the AI extract beyond these fields, for example issues, blockers or dependencies?</mark></li>
+<li><strong>Knowledge graph.</strong> A separate step. The normalized records, both source-provided and AI-inferred, become a graph of entities and the relationships between them. <mark class="todo">TODO(Kushaj): entity types and the graph database used.</mark></li>
+<li><strong>Dashboard.</strong> It pulls its data from the knowledge graph. It shows what needs intervention, with recommended next steps. <mark class="todo">TODO(Kushaj): how are the next steps produced?</mark></li>
+<li><strong>Ask AX</strong> is the next layer on top of the dashboard. The leader asks about what the dashboard shows, in chat or voice. Its queries run directly on the knowledge graph, not on the dashboard&rsquo;s computed data. <a href="/work/ask-ax/">The Ask AX case study</a> has the detail.</li>
+</ol>
+<p>Further reading: <a href="https://neo4j.com/blog/developer/construct-knowledge-graphs-unstructured-text/" target="_blank" rel="noopener">how LLMs build knowledge graphs from unstructured text</a> and <a href="https://www.red-gate.com/simple-talk/data-security-privacy-compliance/how-to-anonymize-pii-in-llm-pipelines-5-key-techniques-explained/" target="_blank" rel="noopener">anonymizing PII before LLM pipelines</a>.</p>
+<h2 id="shipped">What shipped</h2>
+<ul>
+<li><strong>AIM</strong>, with source integrations for ServiceNow, Jira, Slack and Teams, PII scrubbing, per-customer containers, normalization, AI extraction and a knowledge graph.</li>
+<li><strong>A dashboard</strong> that shows what needs a leader&rsquo;s intervention, with recommended next steps. Leaders can take them in the platform.</li>
+<li><strong><a href="/work/ask-ax/">Ask AX</a></strong>, the chat and voice agent on top of the dashboard.</li>
 <li><strong>AI-driven onboarding</strong>, with real or sample data.</li>
 <li><strong>A Customer Success function</strong>, built from scratch with two people.</li>
-<li><strong>3 of 5 paying enterprise accounts</strong> managed, including the largest at <strong>$250K a year</strong>.</li>
 </ul>
-<nav class="next" aria-label="Next case study">
-<p>Next case study</p>
-<a href="/work/ask-ax/">Why executives ignored AI recommendations, and the fix &rarr;</a>
+<h2 id="result">Results</h2>
+<ul>
+<li>AI insights with recommended actions became the core of the product, in place of the CISO dashboard.</li>
+<li>I managed <strong>3 of 5 paying enterprise accounts</strong>, including the largest at <strong>$250K a year</strong>.</li>
+<li>Prospects can see the system work on sample data before they decide to buy.</li>
+</ul>
+<nav class="pn" aria-label="More case studies">
+<div class="pn-prev"><p>Previous case study</p><a href="/work/handoff/">&larr; Handoff: an agent that learns a job from messy instructions</a></div>
+<div class="pn-next"><p>Next case study</p><a href="/work/ask-ax/">Why executives ignored AI recommendations, and the fix &rarr;</a></div>
 </nav>
 </article>
 </div>

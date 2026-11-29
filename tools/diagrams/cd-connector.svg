@@ -1,0 +1,61 @@
+<svg viewBox="0 0 720 589" role="img" aria-labelledby="t-ah-connector d-ah-connector" focusable="false">
+<title id="t-ah-connector">One connector, any REST API</title>
+<desc id="d-ah-connector">A config file with endpoints and parameters is the only thing that changes per source. It drives auth, pagination and a records path, then schema, the pipeline and the destination. Underneath, three checks make connections succeed: a pre-flight test before the pipeline is created, spike alerts during the run, and recovery from a checkpoint after a failure.</desc>
+<defs><marker id="ah-connector" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="cd-acc" x="16" y="12" width="688" height="67" rx="6"/>
+<text class="cd-t cd-t-acc" x="30" y="44.0">Config file</text>
+<text class="cd-s" x="30" y="65.0">Endpoints and parameters. The only thing that changes per source.</text>
+<path class="dg-line" d="M360.0 81.0 V102.0" marker-end="url(#ah-connector)"/>
+<rect class="cd-box" x="16.0" y="105" width="209.33333333333334" height="109" rx="6"/>
+<text class="cd-t" x="30.0" y="137.0">Auth</text>
+<text class="cd-s" x="30.0" y="158.0">Whichever the source</text>
+<text class="cd-s" x="30.0" y="179.0">uses.</text>
+<rect class="cd-box" x="255.33333333333334" y="105" width="209.33333333333334" height="109" rx="6"/>
+<text class="cd-t" x="269.33333333333337" y="137.0">Pagination</text>
+<text class="cd-s" x="269.33333333333337" y="158.0">How to page through</text>
+<text class="cd-s" x="269.33333333333337" y="179.0">the results.</text>
+<path class="dg-line" d="M227.3 159.5 H252.3" marker-end="url(#ah-connector)"/>
+<rect class="cd-box" x="494.6666666666667" y="105" width="209.33333333333334" height="109" rx="6"/>
+<text class="cd-t" x="508.6666666666667" y="137.0">Records path</text>
+<text class="cd-s" x="508.6666666666667" y="158.0">Where in the</text>
+<text class="cd-s" x="508.6666666666667" y="179.0">response the records</text>
+<text class="cd-s" x="508.6666666666667" y="200.0">sit.</text>
+<path class="dg-line" d="M466.7 159.5 H491.7" marker-end="url(#ah-connector)"/>
+<path class="dg-line" d="M599.3 216.0 V227.0 H120.7 V237.0" marker-end="url(#ah-connector)"/>
+<rect class="cd-box" x="16.0" y="240" width="209.33333333333334" height="109" rx="6"/>
+<text class="cd-t" x="30.0" y="272.0">Schema</text>
+<text class="cd-s" x="30.0" y="293.0">Inferred from the</text>
+<text class="cd-s" x="30.0" y="314.0">records. Changes are</text>
+<text class="cd-s" x="30.0" y="335.0">flagged.</text>
+<rect class="cd-box" x="255.33333333333334" y="240" width="209.33333333333334" height="109" rx="6"/>
+<text class="cd-t" x="269.33333333333337" y="272.0">Pipeline</text>
+<text class="cd-s" x="269.33333333333337" y="293.0">Records flow</text>
+<text class="cd-s" x="269.33333333333337" y="314.0">incrementally, with</text>
+<text class="cd-s" x="269.33333333333337" y="335.0">checkpoints.</text>
+<path class="dg-line" d="M227.3 294.5 H252.3" marker-end="url(#ah-connector)"/>
+<rect class="cd-box" x="494.6666666666667" y="240" width="209.33333333333334" height="109" rx="6"/>
+<text class="cd-t" x="508.6666666666667" y="272.0">Destination</text>
+<text class="cd-s" x="508.6666666666667" y="293.0">Where the data</text>
+<text class="cd-s" x="508.6666666666667" y="314.0">lands.</text>
+<path class="dg-line" d="M466.7 294.5 H491.7" marker-end="url(#ah-connector)"/>
+<rect class="cd-band" x="0" y="375" width="720" height="200" rx="8"/>
+<text class="cd-bl" x="20" y="398">MAKING CONNECTIONS SUCCEED</text>
+<rect class="cd-box" x="20.0" y="409" width="216.0" height="152" rx="6"/>
+<text class="cd-t" x="34.0" y="441.0">Pre-flight test</text>
+<text class="cd-s" x="34.0" y="462.0">Before: checks the</text>
+<text class="cd-s" x="34.0" y="483.0">config works before</text>
+<text class="cd-s" x="34.0" y="504.0">the pipeline is</text>
+<text class="cd-s" x="34.0" y="525.0">created.</text>
+<rect class="cd-box" x="252.0" y="409" width="216.0" height="152" rx="6"/>
+<text class="cd-t" x="266.0" y="441.0">Spike alerts</text>
+<text class="cd-s" x="266.0" y="462.0">During: warn when</text>
+<text class="cd-s" x="266.0" y="483.0">data volume suddenly</text>
+<text class="cd-s" x="266.0" y="504.0">jumps.</text>
+<rect class="cd-box" x="484.0" y="409" width="216.0" height="152" rx="6"/>
+<text class="cd-t" x="498.0" y="441.0">Recovery from</text>
+<text class="cd-t" x="498.0" y="463.0">checkpoint</text>
+<text class="cd-s" x="498.0" y="484.0">After a failure:</text>
+<text class="cd-s" x="498.0" y="505.0">resume from where it</text>
+<text class="cd-s" x="498.0" y="526.0">stopped, not from</text>
+<text class="cd-s" x="498.0" y="547.0">zero.</text>
+</svg>

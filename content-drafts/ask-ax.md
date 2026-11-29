@@ -2,85 +2,159 @@
 slug: ask-ax
 title: Why executives ignored AI recommendations, and the fix
 meta_title: Why executives ignored AI recommendations, and the fix | Kushaj Agarwal
-description: I owned Ask AX, a chat and voice assistant for executives, from scratch. Leaders weren't acting on its recommendations until we showed where each one came from.
+description: I owned Ask AX, a chat and voice agent that sits on top of Axiamatic's dashboard, from scratch. Leaders weren't acting on its answers until we showed where each one came from.
 eyebrow: Axiamatic · Product Manager · Agentic AI
-lede: Executives weren't acting on the AI's recommendations. I assumed I knew why. Talking to users showed I was wrong.
-next: rest-api-connector
+lede: Executives weren't acting on what the AI told them. I assumed I knew why. Talking to users showed I was wrong.
+pn: yes
 ---
 ::: tldr
-- **Problem** Executives weren't acting on AI recommendations.
-- **My role** I owned Ask AX from scratch: prototyping, the output format, the quality signals and the fix.
-- **What shipped** A chat and voice assistant for diagnosing issues, with a citation on each recommendation linking it to the underlying data.
-- **Result** Executives reach the root cause of an issue in minutes. Once citations were added, leaders began acting on recommendations. The result is qualitative.
+- **Problem** Project leaders weren't acting on the suggestions Ask AX gave. The answers came without citations, so leaders couldn't trust the AI.
+- **My role** First and only PM. I owned Ask AX from scratch: prototyping, the output format, the quality signals, the evaluation suite and the citations fix.
+- **What shipped** A chat and voice agent on top of the dashboard. A leader asks about their programs, and the question runs as a query directly on the knowledge graph. It remembers the conversation, and each answer shows where it comes from.
+- **Result** Executives reach the root cause of an issue in minutes. Once answers showed their sources, leaders began acting on them. The result is qualitative.
 :::
+
+## See it {#see}
+
+There is no demo, repo or deck to link. Ask AX is part of Axiamatic's proprietary platform, so I have no screenshots to share, and I won't fake any.
+
+The diagram in [How it works](#how) is a schematic, labelled as one. It shows how a question becomes an answer, and where Ask AX sits in the product.
 
 ## Context {#context}
 
-Ask AX is the top layer of AIM, [Axiamatic's AI platform](/work/ai-insights-platform/) for executives running large programs. Executives at Axiamatic's paying enterprise accounts use it.
+Ask AX is where an executive asks a question about their programs, by typing or by speaking, and gets the answer back as chat or voice, whichever they prefer. Two example questions: "How many critical risks do we have?" and "Why is this initiative off track?"
 
-It is not a generic chatbot. Executives use it to dig into an issue and diagnose it, and get to the root cause in minutes.
+It sits on top of the dashboard in [Axiamatic's AI platform](/work/ai-insights-platform/). The dashboard shows what needs attention. Ask AX is where the leader digs into it. Its queries run directly on the knowledge graph, not on the dashboard's computed data.
 
-### The problem {#trust}
+It remembers the conversation, so follow-up questions work. I also built an evaluation suite to test it.
 
-The platform recommended next actions. Executives weren't acting on them.
+Executives at Axiamatic's paying enterprise accounts use it. It is not a general chatbot. It exists to diagnose an issue and get to its root cause in minutes.
 
-I assumed the recommendations were too granular. That was my hypothesis, not a finding.
+## The problem {#trust}
 
-So I talked to users. They didn't trust the recommendations, because they couldn't see where they came from.
+**Symptom.** Project leaders were not acting on the suggestions Ask AX gave.
 
-## Constraints {#constraints}
+**What I assumed.** I thought the recommendations were too granular. That was my hypothesis, not a finding.
 
-- I owned Ask AX from scratch: the prototypes, the choice of output format, the quality signals and the citations fix.
+**Cause.** I talked to users, and the cause was different. The answers came without citations. Leaders couldn't see where an answer came from, so they couldn't check it, and they didn't trust the AI.
+
+Some of the facts in the graph are inferred by AI, for example from meeting transcripts, rather than read from a source field. That is part of why leaders needed to see sources. {{todo:confirm this, and how I found the problem: how many users did I talk to, and what did one of them say?}}
+
+**Fix.** Show where each answer comes from, so a leader can check it. {{todo:how citations are stored and shown.}}
+
+**Result.** Leaders began acting on the answers. I have no numbers for this and I won't invent any.
+
+## My role {#role}
+
+**What I owned**
+
+- Ask AX, from scratch, as the first and only PM.
+- The prototypes: visual, text and voice.
+- The choice of output format.
+- The quality signals.
+- The evaluation suite.
+- The citations fix.
+
+**What the team owned**
+
 - Customers tested the prototypes before engineering committed. Engineering built what we chose.
-- Ask AX is scoped to diagnosis, not general conversation.
-- Quality was judged by two signals, thumbs up or down and whether a user took a next action. There was no formal eval set.
 
-## Decisions {#decisions}
+## Why this problem {#why}
 
-### 1. Test the format with customers before choosing it
+The dashboard shows what is wrong. Leaders then ask "why?" and "what do I do?", and were going back to people and spreadsheets to find out. Ask AX answers the follow-up in the same place.
 
-**Options.** Visual, text or voice.
+An answer a leader won't act on is worth nothing. So once the follow-ups had a home, trust was the problem to fix.
 
-**The call.** I tested visual, text and voice prototypes with customers before deciding the output format.
+## Key decisions {#decisions}
 
-**What it changed.** Engineering committed to a format only after customers had used the options. Ask AX shipped as a chat and voice assistant.
+### 1. A semantic layer before the LLM
 
-### 2. Build for diagnosis, not for conversation
+**The decision.** Map the words a customer uses to exact definitions in the data before the LLM writes anything.
 
-**The call.** Ask AX exists to help an executive dig into an issue and reach its root cause. It is not a general-purpose chatbot.
+**What it changed.** The same term always means the same thing.
 
-**What it changed.** The job was clear: from a question to a root cause, in minutes.
+{{todo:2 to 3 real example terms.}}
 
-{{figure:ask-ax-flow|Notice: every recommendation passes through a citation before the executive acts. A schematic of the Ask AX flow.}}
+### 2. The LLM writes a query. It doesn't answer from its own knowledge
 
-### 3. Fix the reason, not my hypothesis
+**The decision.** The LLM generates a query on the knowledge graph instead of answering from what it already knows.
 
-**Options.** Rework the recommendations to be less granular, which is what I first assumed. Or show where each recommendation comes from.
+**What it changed.** Numbers and facts come from the data.
 
-**The call.** Citations. Each recommendation links to the underlying data.
+### 3. Ask AX queries the knowledge graph directly
 
-**What it changed.** Leaders began acting on the recommendations.
+**The decision.** It doesn't read the dashboard's computed data.
 
-{{figure:v-ask-ax|Notice: the only difference between the two cards is the source. A schematic, not a product screenshot.}}
+**What it changed.** Answers don't depend on what the dashboard happens to show.
 
-### 4. Measure whether people act, not only whether they like it
+### 4. Voice and chat as two ways in and out of one flow
 
-**The call.** Two quality signals: thumbs up or down on answers, and whether the user took a next action from the chat.
+**The decision.** I tested visual, text and voice prototypes with customers before choosing the output format. Ask AX shipped with chat and voice.
+
+**What it changed.** Engineering committed to a format only after customers had used the options.
+
+{{todo:why both chat and voice?}}
+
+### 5. Carry context forward
+
+**The decision.** Earlier questions and answers are kept.
+
+**What it changed.** Follow-up questions work without repeating context.
+
+### 6. Build an evaluation suite
+
+**The decision.** I built a test suite to check Ask AX's answers.
+
+{{todo:why build it, what it covers, how answers are scored, and what it changed or caught.}}
+
+### 7. Show where answers come from
+
+**The decision.** Each answer points back to its source.
+
+**What it changed.** Leaders can verify an answer, and they began acting on it.
+
+### 8. Measure whether people act, not only whether they like it
+
+**The decision.** Two quality signals: thumbs up or down on answers, and whether the user took a next action from the chat.
 
 **What it changed.** I could see both how an answer was received and whether it led anywhere.
 
-## Result {#result}
+## How it works {#how}
 
-- **A chat and voice assistant** for diagnosing issues.
-- **Citations** on each recommendation, linking to the underlying data.
-- **Two quality signals**: thumbs up or down, and whether users took a next action.
+An LLM writes the query and phrases the answer. The data comes from running the query on the graph, not from the LLM's memory. That is why answers are grounded in the customer's real data.
 
-Results are qualitative. Executives get to the root cause of an issue in minutes. After citations, leaders began acting on recommendations they had been ignoring.
+{{figure:cd-askax|Notice: the question reaches the knowledge graph as a query, and what comes back is the data, not the model's memory. A schematic of the Ask AX flow, not a product screenshot.}}
 
-## What I'd change {#change}
+1. **Question in.** The customer types it, or speaks it and it is converted to text.
+2. **Semantic layer.** It maps the words the customer uses to exact definitions in the data, so the same term always means the same thing.
+3. **LLM and query generator.** Using the semantic layer's definitions, the LLM turns the question into a query on the knowledge graph. {{todo:which query language?}}
+4. **Run the query.** The query runs directly on the knowledge graph, and the results come back.
+5. **Response.** The results are turned into a chat reply or spoken voice, as the customer wants.
+6. **Context carry-forward.** Earlier questions and answers are kept, so a follow-up like "what about the other team?" is understood.
+7. **Evaluation suite.** A test suite I built to check Ask AX's answers.
 
-I'd close three gaps I knew about.
+Ask AX is the top layer. It sits on the dashboard, not beside it, and the thin line in the stack at the bottom of the diagram is where its queries run.
 
-- **Formal evals.** I judged quality with thumbs and actions taken. I'd build a formal eval set up front, so a change to the model or the prompts can be tested before customers see it.
+Further reading: [why LLM-written graph queries need guarding, and how to test them](https://arxiv.org/html/2412.18702v2).
+
+## What shipped {#shipped}
+
+- **A chat and voice agent** on top of the dashboard.
+- **A semantic layer** and a query generator that run queries directly on the knowledge graph.
+- **Conversation memory,** so follow-ups work.
+- **Answers that show their sources.**
+- **An evaluation suite** and two quality signals: thumbs up or down, and whether users took a next action.
+
+## Results {#result}
+
+Results are qualitative.
+
+- Executives get to the root cause of an issue in minutes.
+- After answers showed their sources, leaders began acting on suggestions they had been ignoring.
+
+I have no numbers for this and I won't invent any.
+
+## What I'd do differently {#change}
+
 - **Outcome measurement.** I measured whether users acted. I didn't measure whether acting led to a better outcome for the program. I'd close that loop.
 - **Human-in-the-loop design.** I'd design explicitly where a person reviews or overrides what the AI recommends.

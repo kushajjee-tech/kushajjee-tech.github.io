@@ -211,6 +211,7 @@ a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness:
 .figure { margin: 2.25rem 0; }
 .figure svg { width: 100%; max-width: 540px; }
 .figure.v svg { max-width: 640px; }
+.figure.wide svg { max-width: 860px; }
 .figure figcaption, .shot figcaption { font-family: var(--mono); font-size: var(--fs-label); line-height: 1.5; color: var(--muted); margin-top: .85rem; max-width: 70ch; }
 .shot { margin: 2.25rem 0; }
 .shot img { width: 100%; border: 1px solid var(--rule-strong); border-radius: 6px; }
@@ -219,6 +220,12 @@ a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness:
 .next p { margin: 0 0 .5rem; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .next a { font-family: var(--display); font-size: clamp(2rem, 4.4vw, 3.2rem); line-height: 1.1; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
 .next a:hover { color: var(--accent); }
+.pn { margin-top: clamp(48px, 7vw, 88px); padding-top: 28px; border-top: 1px solid var(--rule); display: grid; gap: 2rem 3rem; }
+@media (min-width: 720px) { .pn { grid-template-columns: 1fr 1fr; } .pn-next { text-align: right; } }
+.pn p { margin: 0 0 .5rem; font-family: var(--mono); font-size: var(--fs-label); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.pn a { font-family: var(--display); font-size: clamp(1.6rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -.01em; text-decoration: none; color: var(--ink); }
+.pn a:hover { color: var(--accent); }
+.todo { font-family: var(--mono); font-size: .88em; line-height: 1.5; background: var(--surface); border: 1px dashed var(--accent); border-radius: 4px; padding: .05em .45em; color: var(--ink); }
 
 /* Motion: fade and rise, 200ms. Off for reduced motion and without JS. */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .2s ease, transform .2s ease; }
@@ -262,6 +269,19 @@ a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness:
 .dg-k { font-family: var(--mono); font-size: 12px; fill: var(--muted); }
 .dg-line { stroke: var(--muted); stroke-width: 1.5; fill: none; }
 .dg-head { fill: var(--muted); }
+/* case-study diagrams from tools/casediagrams.py (viewBox 720 wide, 350 on phones) */
+.cd-box { fill: var(--bg); stroke: var(--rule-strong); stroke-width: 1.25; }
+.cd-ext { fill: none; stroke: var(--rule-strong); stroke-width: 1.25; stroke-dasharray: 4 4; }
+.cd-acc { fill: var(--bg); stroke: var(--accent); stroke-width: 3; }
+.cd-band { fill: var(--surface); }
+.cd-chip { fill: var(--surface); }
+.cd-eval { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 7 6; }
+.cd-t { font-family: var(--sans); font-weight: 600; font-size: 16.5px; fill: var(--ink); }
+.cd-t-acc { fill: var(--accent); }
+.cd-s { font-family: var(--sans); font-size: 15.5px; fill: var(--muted); }
+.cd-bl { font-family: var(--mono); font-weight: 500; font-size: 15.5px; letter-spacing: .06em; fill: var(--muted); }
+.cd-cl { font-family: var(--mono); font-weight: 500; font-size: 15.5px; letter-spacing: .02em; fill: var(--accent); }
+.cd-k { font-family: var(--sans); font-size: 15.5px; fill: var(--muted); }
 
 @media print { .nav, .theme-btn, .skip { display: none; } }
 .hero .eyebrow { grid-column: 1 / -1; }
@@ -290,6 +310,9 @@ svg[role="img"] { overflow: visible; }
 .svg-m .v-t, .svg-m .dg-t { font-size: 17px; }
 .svg-m .v-s, .svg-m .dg-s { font-size: 15.5px; }
 .svg-m .v-m, .svg-m .v-ma, .svg-m .dg-n, .svg-m .dg-k { font-size: 15.5px; letter-spacing: .02em; }
+.svg-m .cd-t { font-size: 17px; }
+.svg-m .cd-s, .svg-m .cd-k { font-size: 15.5px; }
+.svg-m .cd-bl, .svg-m .cd-cl { font-size: 15.5px; letter-spacing: .02em; }
 .svg-m .v-chip-t { font-size: 15.5px; }
 .svg-m .v-big { font-size: 22px; }
 .svg-m .v-btn-t, .svg-m .v-on { font-size: 15.5px; }
@@ -303,7 +326,7 @@ svg[role="img"] { overflow: visible; }
 /* Touch: every link and button gets a 44px target. Inline links in running text keep their line
    and get an invisible hit area instead. The nav stops being sticky on phones, where it would take a third of the screen. */
 @media (pointer: coarse), (max-width: 719px) {
-  .brand, .nav-links a, .work-title a, .next a, .lnk, .foot-links a, .foot-base a, .back, .toc a, .status a, .skip {
+  .brand, .nav-links a, .work-title a, .next a, .pn a, .lnk, .foot-links a, .foot-base a, .back, .toc a, .status a, .skip {
     display: inline-flex; align-items: center; min-height: 44px;
   }
   .foot-mail { display: inline-block; max-width: 100%; min-height: 44px; }
@@ -313,3 +336,4 @@ svg[role="img"] { overflow: visible; }
   .prose p a::after, .prose li a::after, .tldr dd a::after { content: ""; position: absolute; left: -6px; right: -6px; top: 50%; height: 44px; transform: translateY(-50%); }
 }
 @media (max-width: 719px) { .nav { position: static; } .nav-in { padding-block: 4px; } }
+.cd-thin { stroke-width: 1; }

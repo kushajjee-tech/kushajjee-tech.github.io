@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates the stepwise flow diagrams on the case pages: tools/diagrams/<name>.svg (wide) and <name>.m.svg (phones).
+"""Generates the Handoff flow diagram (the other case pages use tools/casediagrams.py): tools/diagrams/<name>.svg (wide) and <name>.m.svg (phones).
 
     python3 tools/diagrams.py
 
@@ -79,29 +79,6 @@ def flow(name, title, desc, items, legend=None):
 
 def main():
     OUT.mkdir(exist_ok=True)
-
-    flow("ask-ax-flow",
-         "How Ask AX works",
-         "An executive asks in chat or voice. Ask AX answers from AIM's insights and the data beneath them. Each recommendation carries a citation linking it to the underlying data. The executive checks the source and acts. Thumbs up or down and next action taken are the quality signals.",
-         [
-             dict(label="Executive asks", sub=["In chat or by voice"], kind="ext"),
-             dict(label="Ask AX", kind="core", sub=["Diagnoses the issue from AIM's insights", "and the data beneath them"]),
-             dict(label="Answer and recommended next step", sub=["Each recommendation carries a citation"]),
-             dict(label="Citation", sub=["Links the recommendation to the underlying data"]),
-             dict(label="Executive checks the source, then acts", kind="ext"),
-             dict(label="Quality signals", sub=["Thumbs up or down", "Whether the user took a next action"], kind="box"),
-         ])
-
-    flow("nexla-before-after",
-         "Launching a long-tail source at Nexla",
-         "Before: a new data-source launch took about three weeks. After: a config feeds a config-driven wrapper that bundles REST pipelines, including API chaining and child calls, into a ready connector. Launches took under two days.",
-         [
-             dict(label="Before", sub=["A new data-source launch: about 3 weeks"], kind="ext", gap=24, no_arrow=True),
-             dict(label="After: config", sub=["REST pipelines, including API chaining", "and child calls"]),
-             dict(label="Config-driven wrapper", kind="core", sub=["Bundles the pipelines into a ready connector"]),
-             dict(label="Ready connector", sub=["For a long-tail source, such as Pendo"]),
-             dict(label="New launch: under 2 days", kind="ext"),
-         ])
 
     flow("handoff-flow",
          "How Handoff works",

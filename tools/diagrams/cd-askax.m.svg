@@ -1,0 +1,57 @@
+<svg viewBox="0 0 350 1024" role="img" aria-labelledby="t-ah-askax-m d-ah-askax-m" focusable="false">
+<title id="t-ah-askax-m">How Ask AX answers a question</title>
+<desc id="d-ah-askax-m">A customer types a question, or speaks it and speech to text converts it. The semantic layer maps the customer&#x27;s words to exact definitions. An LLM and query generator turns the question into a query. The query runs directly on the knowledge graph, and the results come back as a response, as chat or voice. Earlier turns feed back in as context. An evaluation suite tests the whole flow. Below, the stack shows Ask AX as the top layer on the dashboard, with its queries running on the knowledge graph.</desc>
+<defs><marker id="ah-askax-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="cd-eval" x="1" y="1" width="348" height="765.5" rx="10"/>
+<rect class="cd-ext" x="24" y="70" width="138.0" height="67.0" rx="6"/>
+<text class="cd-t" x="38" y="102.0">Voice</text>
+<text class="cd-s" x="38" y="123.0">Spoken.</text>
+<rect class="cd-box" x="172.0" y="70" width="138.0" height="69" rx="6"/>
+<text class="cd-t" x="186.0" y="102.0">Text</text>
+<text class="cd-t" x="186.0" y="125.0">question</text>
+<rect class="cd-box" x="24" y="161.0" width="138.0" height="69" rx="6"/>
+<text class="cd-t" x="38" y="193.0">Speech to</text>
+<text class="cd-t" x="38" y="216.0">text</text>
+<path class="dg-line" d="M93.0 139.0 V158.0" marker-end="url(#ah-askax-m)"/>
+<path class="dg-line" d="M241.0 139.0 V251.0" marker-end="url(#ah-askax-m)"/>
+<path class="dg-line" d="M93.0 232.0 V251.0" marker-end="url(#ah-askax-m)"/>
+<rect class="cd-box" x="24" y="254.0" width="286" height="110.0" rx="6"/>
+<text class="cd-t" x="38" y="286.0">Semantic layer</text>
+<text class="cd-s" x="38" y="307.0">Maps the customer&#x27;s words to</text>
+<text class="cd-s" x="38" y="328.5">exact definitions, so a term</text>
+<text class="cd-s" x="38" y="350.0">always means the same thing.</text>
+<path class="dg-line" d="M167.0 366.0 V385.0" marker-end="url(#ah-askax-m)"/>
+<rect class="cd-box" x="24" y="388.0" width="286" height="131.5" rx="6"/>
+<text class="cd-t" x="38" y="420.0">LLM and query generator</text>
+<text class="cd-s" x="38" y="441.0">Turns the question into a</text>
+<text class="cd-s" x="38" y="462.5">query on the knowledge</text>
+<text class="cd-s" x="38" y="484.0">graph, using the</text>
+<text class="cd-s" x="38" y="505.5">definitions.</text>
+<text class="cd-cl" x="177.0" y="540.5">query</text>
+<path class="dg-line" d="M167.0 521.5 V542.5" marker-end="url(#ah-askax-m)"/>
+<rect class="cd-acc" x="24" y="545.5" width="286" height="88.5" rx="6"/>
+<text class="cd-t cd-t-acc" x="38" y="577.5">Knowledge graph</text>
+<text class="cd-s" x="38" y="598.5">Entities and the</text>
+<text class="cd-s" x="38" y="620.0">relationships between them.</text>
+<path class="dg-line" d="M167.0 636.0 V657.0" marker-end="url(#ah-askax-m)"/>
+<text class="cd-cl" x="177.0" y="655.0">results</text>
+<rect class="cd-box" x="24" y="660.0" width="286" height="88.5" rx="6"/>
+<text class="cd-t" x="38" y="692.0">Response</text>
+<text class="cd-s" x="38" y="713.0">Chat reply or spoken voice,</text>
+<text class="cd-s" x="38" y="734.5">as the customer wants.</text>
+<path class="dg-line" d="M312.0 704.2 H324.0 V56 H241.0 V67" marker-end="url(#ah-askax-m)"/>
+<text class="cd-cl" text-anchor="middle" transform="translate(344.0 387.1) rotate(-90)">context carry-forward</text>
+<text class="cd-bl" x="16.0" y="24.0">EVALUATION SUITE</text>
+<text class="cd-bl" x="16.0" y="45.0">tests the whole flow</text>
+<text class="cd-bl" x="16.0" y="806.5">WHERE ASK AX LIVES</text>
+<rect class="cd-box" x="12" y="820.5" width="242" height="46" rx="6"/>
+<text class="cd-t" x="26" y="852.5">Ask AX</text>
+<rect class="cd-box" x="12" y="892.5" width="242" height="46" rx="6"/>
+<text class="cd-t" x="26" y="924.5">Dashboard</text>
+<rect class="cd-acc" x="12" y="964.5" width="242" height="46" rx="6"/>
+<text class="cd-t cd-t-acc" x="26" y="996.5">Knowledge graph</text>
+<path class="dg-line" d="M133.0 962.5 V941.5" marker-end="url(#ah-askax-m)"/>
+<path class="dg-line" d="M133.0 890.5 V869.5" marker-end="url(#ah-askax-m)"/>
+<path class="dg-line cd-thin" d="M256.0 843.5 H272.0 V987.5 H258.0" marker-end="url(#ah-askax-m)"/>
+<text class="cd-cl" text-anchor="middle" transform="translate(292.0 915.5) rotate(-90)">queries run here</text>
+</svg>

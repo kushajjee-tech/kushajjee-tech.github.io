@@ -5,13 +5,13 @@ Personal portfolio, served as static files by GitHub Pages (`main`, root). Plain
 ## Layout
 - `index.html`, `work/<slug>/index.html`, `404.html`, `sitemap.xml`, `robots.txt`: generated, committed.
 - `content-drafts/`: the copy. `home.md` plus one Markdown file per case study. Edit these.
-- `tools/build.py`: renders the copy to HTML. `tools/diagrams.py`: generates the inline SVG diagrams.
+- `tools/build.py`: renders the copy to HTML. `tools/diagrams.py`, `tools/casediagrams.py` and `tools/visuals.py`: generate the inline SVG diagrams.
 - `assets/`: CSS, JS, self-hosted fonts (Newsreader, Inter, JetBrains Mono), images.
 
 ## Change something
 ```bash
 pip install markdown        # once
-python3 tools/diagrams.py && python3 tools/visuals.py   # only if a diagram changed (each draws a wide and a phone version)
+python3 tools/diagrams.py && python3 tools/casediagrams.py && python3 tools/visuals.py   # only if a diagram changed (each draws a wide and a phone version)
 python3 tools/build.py
 python3 -m http.server 8000 # preview at http://localhost:8000
 ```

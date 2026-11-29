@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why executives ignored AI recommendations, and the fix | Kushaj Agarwal</title>
-<meta name="description" content="I owned Ask AX, a chat and voice assistant for executives, from scratch. Leaders weren&#x27;t acting on its recommendations until we showed where each one came from.">
+<meta name="description" content="I owned Ask AX, a chat and voice agent that sits on top of Axiamatic&#x27;s dashboard, from scratch. Leaders weren&#x27;t acting on its answers until we showed where each one came from.">
 <link rel="canonical" href="https://kushajjee-tech.github.io/work/ask-ax/">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101011">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kushaj Agarwal">
 <meta property="og:title" content="Why executives ignored AI recommendations, and the fix | Kushaj Agarwal">
-<meta property="og:description" content="I owned Ask AX, a chat and voice assistant for executives, from scratch. Leaders weren&#x27;t acting on its recommendations until we showed where each one came from.">
+<meta property="og:description" content="I owned Ask AX, a chat and voice agent that sits on top of Axiamatic&#x27;s dashboard, from scratch. Leaders weren&#x27;t acting on its answers until we showed where each one came from.">
 <meta property="og:url" content="https://kushajjee-tech.github.io/work/ask-ax/">
 <meta property="og:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Kushaj Agarwal. I turn AI into products enterprises trust enough to act on.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Why executives ignored AI recommendations, and the fix | Kushaj Agarwal">
-<meta name="twitter:description" content="I owned Ask AX, a chat and voice assistant for executives, from scratch. Leaders weren&#x27;t acting on its recommendations until we showed where each one came from.">
+<meta name="twitter:description" content="I owned Ask AX, a chat and voice agent that sits on top of Axiamatic&#x27;s dashboard, from scratch. Leaders weren&#x27;t acting on its answers until we showed where each one came from.">
 <meta name="twitter:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
 <meta name="twitter:image:alt" content="Kushaj Agarwal. I turn AI into products enterprises trust enough to act on.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why executives ignored AI recommendations, and the fix", "description": "I owned Ask AX, a chat and voice assistant for executives, from scratch. Leaders weren't acting on its recommendations until we showed where each one came from.", "author": {"@type": "Person", "name": "Kushaj Agarwal", "url": "https://kushajjee-tech.github.io/"}, "mainEntityOfPage": "https://kushajjee-tech.github.io/work/ask-ax/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Why executives ignored AI recommendations, and the fix", "description": "I owned Ask AX, a chat and voice agent that sits on top of Axiamatic's dashboard, from scratch. Leaders weren't acting on its answers until we showed where each one came from.", "author": {"@type": "Person", "name": "Kushaj Agarwal", "url": "https://kushajjee-tech.github.io/"}, "mainEntityOfPage": "https://kushajjee-tech.github.io/work/ask-ax/"}</script>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 </head>
@@ -49,171 +49,231 @@
 <p class="eyebrow">Axiamatic · Product Manager · Agentic AI</p>
 <h1>Why executives ignored AI recommendations, and the fix</h1>
 
-<p class="lede">Executives weren’t acting on the AI’s recommendations. I assumed I knew why. Talking to users showed I was wrong.</p>
+<p class="lede">Executives weren’t acting on what the AI told them. I assumed I knew why. Talking to users showed I was wrong.</p>
 </header>
 <div class="case-grid">
-<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#context">Context</a></li><li><a href="#constraints">Constraints</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#result">Result</a></li><li><a href="#change">What I&rsquo;d change</a></li></ol></nav>
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#see">See it</a></li><li><a href="#context">Context</a></li><li><a href="#trust">The problem</a></li><li><a href="#role">My role</a></li><li><a href="#why">Why this problem</a></li><li><a href="#decisions">Key decisions</a></li><li><a href="#how">How it works</a></li><li><a href="#shipped">What shipped</a></li><li><a href="#result">Results</a></li><li><a href="#change">What I&rsquo;d do differently</a></li></ol></nav>
 <article class="prose">
-<aside class="tldr" id="tldr" aria-label="Summary"><h2>TL;DR</h2><dl><div><dt>Problem</dt><dd>Executives weren&rsquo;t acting on AI recommendations.</dd></div><div><dt>My role</dt><dd>I owned Ask AX from scratch: prototyping, the output format, the quality signals and the fix.</dd></div><div><dt>What shipped</dt><dd>A chat and voice assistant for diagnosing issues, with a citation on each recommendation linking it to the underlying data.</dd></div><div><dt>Result</dt><dd>Executives reach the root cause of an issue in minutes. Once citations were added, leaders began acting on recommendations. The result is qualitative.</dd></div></dl></aside>
+<aside class="tldr" id="tldr" aria-label="Summary"><h2>TL;DR</h2><dl><div><dt>Problem</dt><dd>Project leaders weren&rsquo;t acting on the suggestions Ask AX gave. The answers came without citations, so leaders couldn&rsquo;t trust the AI.</dd></div><div><dt>My role</dt><dd>First and only PM. I owned Ask AX from scratch: prototyping, the output format, the quality signals, the evaluation suite and the citations fix.</dd></div><div><dt>What shipped</dt><dd>A chat and voice agent on top of the dashboard. A leader asks about their programs, and the question runs as a query directly on the knowledge graph. It remembers the conversation, and each answer shows where it comes from.</dd></div><div><dt>Result</dt><dd>Executives reach the root cause of an issue in minutes. Once answers showed their sources, leaders began acting on them. The result is qualitative.</dd></div></dl></aside>
+<h2 id="see">See it</h2>
+<p>There is no demo, repo or deck to link. Ask AX is part of Axiamatic&rsquo;s proprietary platform, so I have no screenshots to share, and I won&rsquo;t fake any.</p>
+<p>The diagram in <a href="#how">How it works</a> is a schematic, labelled as one. It shows how a question becomes an answer, and where Ask AX sits in the product.</p>
 <h2 id="context">Context</h2>
-<p>Ask AX is the top layer of AIM, <a href="/work/ai-insights-platform/">Axiamatic&rsquo;s AI platform</a> for executives running large programs. Executives at Axiamatic&rsquo;s paying enterprise accounts use it.</p>
-<p>It is not a generic chatbot. Executives use it to dig into an issue and diagnose it, and get to the root cause in minutes.</p>
-<h3 id="trust">The problem</h3>
-<p>The platform recommended next actions. Executives weren&rsquo;t acting on them.</p>
-<p>I assumed the recommendations were too granular. That was my hypothesis, not a finding.</p>
-<p>So I talked to users. They didn&rsquo;t trust the recommendations, because they couldn&rsquo;t see where they came from.</p>
-<h2 id="constraints">Constraints</h2>
+<p>Ask AX is where an executive asks a question about their programs, by typing or by speaking, and gets the answer back as chat or voice, whichever they prefer. Two example questions: &ldquo;How many critical risks do we have?&rdquo; and &ldquo;Why is this initiative off track?&rdquo;</p>
+<p>It sits on top of the dashboard in <a href="/work/ai-insights-platform/">Axiamatic&rsquo;s AI platform</a>. The dashboard shows what needs attention. Ask AX is where the leader digs into it. Its queries run directly on the knowledge graph, not on the dashboard&rsquo;s computed data.</p>
+<p>It remembers the conversation, so follow-up questions work. I also built an evaluation suite to test it.</p>
+<p>Executives at Axiamatic&rsquo;s paying enterprise accounts use it. It is not a general chatbot. It exists to diagnose an issue and get to its root cause in minutes.</p>
+<h2 id="trust">The problem</h2>
+<p><strong>Symptom.</strong> Project leaders were not acting on the suggestions Ask AX gave.</p>
+<p><strong>What I assumed.</strong> I thought the recommendations were too granular. That was my hypothesis, not a finding.</p>
+<p><strong>Cause.</strong> I talked to users, and the cause was different. The answers came without citations. Leaders couldn&rsquo;t see where an answer came from, so they couldn&rsquo;t check it, and they didn&rsquo;t trust the AI.</p>
+<p>Some of the facts in the graph are inferred by AI, for example from meeting transcripts, rather than read from a source field. That is part of why leaders needed to see sources. <mark class="todo">TODO(Kushaj): confirm this, and how I found the problem: how many users did I talk to, and what did one of them say?</mark></p>
+<p><strong>Fix.</strong> Show where each answer comes from, so a leader can check it. <mark class="todo">TODO(Kushaj): how citations are stored and shown.</mark></p>
+<p><strong>Result.</strong> Leaders began acting on the answers. I have no numbers for this and I won&rsquo;t invent any.</p>
+<h2 id="role">My role</h2>
+<p><strong>What I owned</strong></p>
 <ul>
-<li>I owned Ask AX from scratch: the prototypes, the choice of output format, the quality signals and the citations fix.</li>
+<li>Ask AX, from scratch, as the first and only PM.</li>
+<li>The prototypes: visual, text and voice.</li>
+<li>The choice of output format.</li>
+<li>The quality signals.</li>
+<li>The evaluation suite.</li>
+<li>The citations fix.</li>
+</ul>
+<p><strong>What the team owned</strong></p>
+<ul>
 <li>Customers tested the prototypes before engineering committed. Engineering built what we chose.</li>
-<li>Ask AX is scoped to diagnosis, not general conversation.</li>
-<li>Quality was judged by two signals, thumbs up or down and whether a user took a next action. There was no formal eval set.</li>
 </ul>
-<h2 id="decisions">Decisions</h2>
-<h3>1. Test the format with customers before choosing it</h3>
-<p><strong>Options.</strong> Visual, text or voice.</p>
-<p><strong>The call.</strong> I tested visual, text and voice prototypes with customers before deciding the output format.</p>
-<p><strong>What it changed.</strong> Engineering committed to a format only after customers had used the options. Ask AX shipped as a chat and voice assistant.</p>
-<h3>2. Build for diagnosis, not for conversation</h3>
-<p><strong>The call.</strong> Ask AX exists to help an executive dig into an issue and reach its root cause. It is not a general-purpose chatbot.</p>
-<p><strong>What it changed.</strong> The job was clear: from a question to a root cause, in minutes.</p>
-<figure class="figure"><svg class="svg-d" viewBox="0 0 420 515" role="img" aria-labelledby="t-ask-ax-flow d-ask-ax-flow" focusable="false">
-<title id="t-ask-ax-flow">How Ask AX works</title>
-<desc id="d-ask-ax-flow">An executive asks in chat or voice. Ask AX answers from AIM&#x27;s insights and the data beneath them. Each recommendation carries a citation linking it to the underlying data. The executive checks the source and acts. Thumbs up or down and next action taken are the quality signals.</desc>
-<defs><marker id="ah-ask-ax-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
-<rect class="dg-ext" x="30" y="14" width="360" height="56" rx="6"/>
-<text class="dg-t" x="46" y="39">Executive asks</text>
-<text class="dg-s" x="46" y="57">In chat or by voice</text>
-<line class="dg-line" x1="210" y1="72" x2="210" y2="93" marker-end="url(#ah-ask-ax-flow)"/>
-<rect class="dg-core" x="30" y="96" width="360" height="73" rx="6"/>
-<text class="dg-t" x="46" y="121">Ask AX</text>
-<text class="dg-s" x="46" y="139">Diagnoses the issue from AIM&#x27;s insights</text>
-<text class="dg-s" x="46" y="156">and the data beneath them</text>
-<line class="dg-line" x1="210" y1="171" x2="210" y2="192" marker-end="url(#ah-ask-ax-flow)"/>
-<rect class="dg-box" x="30" y="195" width="360" height="56" rx="6"/>
-<text class="dg-t" x="46" y="220">Answer and recommended next step</text>
-<text class="dg-s" x="46" y="238">Each recommendation carries a citation</text>
-<line class="dg-line" x1="210" y1="253" x2="210" y2="274" marker-end="url(#ah-ask-ax-flow)"/>
-<rect class="dg-box" x="30" y="277" width="360" height="56" rx="6"/>
-<text class="dg-t" x="46" y="302">Citation</text>
-<text class="dg-s" x="46" y="320">Links the recommendation to the underlying data</text>
-<line class="dg-line" x1="210" y1="335" x2="210" y2="356" marker-end="url(#ah-ask-ax-flow)"/>
-<rect class="dg-ext" x="30" y="359" width="360" height="43" rx="6"/>
-<text class="dg-t" x="46" y="384">Executive checks the source, then acts</text>
-<line class="dg-line" x1="210" y1="404" x2="210" y2="425" marker-end="url(#ah-ask-ax-flow)"/>
-<rect class="dg-box" x="30" y="428" width="360" height="73" rx="6"/>
-<text class="dg-t" x="46" y="453">Quality signals</text>
-<text class="dg-s" x="46" y="471">Thumbs up or down</text>
-<text class="dg-s" x="46" y="488">Whether the user took a next action</text>
-</svg><svg class="svg-m" viewBox="0 0 350 645" role="img" aria-labelledby="t-ask-ax-flow-m d-ask-ax-flow-m" focusable="false">
-<title id="t-ask-ax-flow-m">How Ask AX works</title>
-<desc id="d-ask-ax-flow-m">An executive asks in chat or voice. Ask AX answers from AIM&#x27;s insights and the data beneath them. Each recommendation carries a citation linking it to the underlying data. The executive checks the source and acts. Thumbs up or down and next action taken are the quality signals.</desc>
-<defs><marker id="ah-ask-ax-flow-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
-<rect class="dg-ext" x="14" y="14" width="322" height="65" rx="6"/>
-<text class="dg-t" x="30" y="42">Executive asks</text>
-<text class="dg-s" x="30" y="64">In chat or by voice</text>
-<line class="dg-line" x1="175" y1="81" x2="175" y2="100" marker-end="url(#ah-ask-ax-flow-m)"/>
-<rect class="dg-core" x="14" y="103" width="322" height="86" rx="6"/>
-<text class="dg-t" x="30" y="131">Ask AX</text>
-<text class="dg-s" x="30" y="153">Diagnoses the issue from AIM&#x27;s</text>
-<text class="dg-s" x="30" y="174">insights and the data beneath them</text>
-<line class="dg-line" x1="175" y1="191" x2="175" y2="210" marker-end="url(#ah-ask-ax-flow-m)"/>
-<rect class="dg-box" x="14" y="213" width="322" height="107" rx="6"/>
-<text class="dg-t" x="30" y="241">Answer and recommended next</text>
-<text class="dg-t" x="30" y="262">step</text>
-<text class="dg-s" x="30" y="284">Each recommendation carries a</text>
-<text class="dg-s" x="30" y="305">citation</text>
-<line class="dg-line" x1="175" y1="322" x2="175" y2="341" marker-end="url(#ah-ask-ax-flow-m)"/>
-<rect class="dg-box" x="14" y="344" width="322" height="86" rx="6"/>
-<text class="dg-t" x="30" y="372">Citation</text>
-<text class="dg-s" x="30" y="394">Links the recommendation to the</text>
-<text class="dg-s" x="30" y="415">underlying data</text>
-<line class="dg-line" x1="175" y1="432" x2="175" y2="451" marker-end="url(#ah-ask-ax-flow-m)"/>
-<rect class="dg-ext" x="14" y="454" width="322" height="67" rx="6"/>
-<text class="dg-t" x="30" y="482">Executive checks the source,</text>
-<text class="dg-t" x="30" y="503">then acts</text>
-<line class="dg-line" x1="175" y1="523" x2="175" y2="542" marker-end="url(#ah-ask-ax-flow-m)"/>
-<rect class="dg-box" x="14" y="545" width="322" height="86" rx="6"/>
-<text class="dg-t" x="30" y="573">Quality signals</text>
-<text class="dg-s" x="30" y="595">Thumbs up or down Whether the user</text>
-<text class="dg-s" x="30" y="616">took a next action</text>
-</svg><figcaption>Notice: every recommendation passes through a citation before the executive acts. A schematic of the Ask AX flow.</figcaption></figure>
-<h3>3. Fix the reason, not my hypothesis</h3>
-<p><strong>Options.</strong> Rework the recommendations to be less granular, which is what I first assumed. Or show where each recommendation comes from.</p>
-<p><strong>The call.</strong> Citations. Each recommendation links to the underlying data.</p>
-<p><strong>What it changed.</strong> Leaders began acting on the recommendations.</p>
-<figure class="figure v"><svg class="svg-d" viewBox="0 0 440 366" role="img" aria-labelledby="t-v-ask-ax d-v-ask-ax" focusable="false">
-<title id="t-v-ask-ax">The same recommendation, before and after citations</title>
-<desc id="d-v-ask-ax">Before: a recommendation with no visible source, and executives don&#x27;t act. After: the same recommendation with a citation to the underlying data, and leaders act. My assumption was that recommendations were too granular. Users showed they couldn&#x27;t see where each one came from.</desc>
-<defs><marker id="ah-v-ask-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
-<text class="v-m" x="0" y="14">BEFORE</text>
-<text class="v-ma" x="235" y="14">AFTER</text>
-<rect class="v-card" x="0" y="26" width="205" height="122" rx="8"/>
-<text class="v-t" x="16" y="54">Recommendation</text>
-<rect class="v-ext" x="14" y="70" width="177" height="44" rx="8"/>
-<text class="v-s" x="102" y="97" text-anchor="middle">No visible source</text>
-<rect class="v-card-acc" x="235" y="26" width="205" height="122" rx="8"/>
-<text class="v-t" x="251" y="54">Recommendation</text>
-<rect class="v-chip" x="247" y="70" width="181" height="44" rx="22"/>
-<text class="v-chip-t" x="337" y="97" text-anchor="middle">Cited: underlying data ↗</text>
-<line class="v-line" x1="102" y1="152" x2="102" y2="180" marker-end="url(#ah-v-ask-ax)"/>
-<line class="v-line" x1="337" y1="152" x2="337" y2="180" marker-end="url(#ah-v-ask-ax)"/>
-<rect class="v-row" x="0" y="184" width="205" height="40" rx="20"/>
-<text class="v-s" x="102" y="209" text-anchor="middle">Executives don&#x27;t act</text>
-<rect class="v-btn" x="235" y="184" width="205" height="40" rx="20"/>
-<text class="v-on" x="337" y="209" text-anchor="middle">Leaders act</text>
-<line class="v-grid" x1="0" y1="250" x2="440" y2="250"/>
-<text class="v-m" x="0" y="276">MY ASSUMPTION</text>
-<text class="v-s v-strike" x="0" y="298">The recommendations were too granular.</text>
-<text class="v-ma" x="0" y="330">WHAT USERS SHOWED</text>
-<text class="v-t" x="0" y="352">They couldn&#x27;t see where each one came from.</text>
-</svg><svg class="svg-m" viewBox="0 0 350 622" role="img" aria-labelledby="t-v-ask-ax-m d-v-ask-ax-m" focusable="false">
-<title id="t-v-ask-ax-m">The same recommendation, before and after citations</title>
-<desc id="d-v-ask-ax-m">Before: a recommendation with no visible source, and executives don&#x27;t act. After: the same recommendation with a citation to the underlying data, and leaders act. My assumption was that recommendations were too granular. Users showed they couldn&#x27;t see where each one came from.</desc>
-<defs><marker id="ah-v-ask-ax-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
-<text class="v-m" x="0" y="16">BEFORE</text>
-<rect class="v-card" x="0" y="26" width="350" height="112" rx="8"/>
-<text class="v-t" x="16" y="54">Recommendation</text>
-<rect class="v-ext" x="16" y="70" width="318" height="48" rx="8"/>
-<text class="v-s" x="175" y="100" text-anchor="middle">No visible source</text>
-<line class="v-line" x1="175" y1="142" x2="175" y2="166" marker-end="url(#ah-v-ask-ax-m)"/>
-<rect class="v-row" x="0" y="168" width="350" height="44" rx="22"/>
-<text class="v-s" x="175" y="196" text-anchor="middle">Executives don&#x27;t act</text>
-<text class="v-ma" x="0" y="246">AFTER</text>
-<rect class="v-card-acc" x="0" y="256" width="350" height="112" rx="8"/>
-<text class="v-t" x="16" y="284">Recommendation</text>
-<rect class="v-chip" x="16" y="300" width="318" height="48" rx="24"/>
-<text class="v-chip-t" x="175" y="330" text-anchor="middle">Cited: underlying data ↗</text>
-<line class="v-line" x1="175" y1="372" x2="175" y2="396" marker-end="url(#ah-v-ask-ax-m)"/>
-<rect class="v-btn" x="0" y="398" width="350" height="44" rx="22"/>
-<text class="v-on" x="175" y="426" text-anchor="middle">Leaders act</text>
-<line class="v-grid" x1="0" y1="470" x2="350" y2="470"/>
-<text class="v-m" x="0" y="500">MY ASSUMPTION</text>
-<text class="v-s v-strike" x="0" y="524">The recommendations were too granular.</text>
-<text class="v-ma" x="0" y="562">WHAT USERS SHOWED</text>
-<text class="v-t" x="0" y="586">They couldn&#x27;t see where each one</text>
-<text class="v-t" x="0" y="608">came from.</text>
-</svg><figcaption>Notice: the only difference between the two cards is the source. A schematic, not a product screenshot.</figcaption></figure>
-<h3>4. Measure whether people act, not only whether they like it</h3>
-<p><strong>The call.</strong> Two quality signals: thumbs up or down on answers, and whether the user took a next action from the chat.</p>
+<h2 id="why">Why this problem</h2>
+<p>The dashboard shows what is wrong. Leaders then ask &ldquo;why?&rdquo; and &ldquo;what do I do?&rdquo;, and were going back to people and spreadsheets to find out. Ask AX answers the follow-up in the same place.</p>
+<p>An answer a leader won&rsquo;t act on is worth nothing. So once the follow-ups had a home, trust was the problem to fix.</p>
+<h2 id="decisions">Key decisions</h2>
+<h3>1. A semantic layer before the LLM</h3>
+<p><strong>The decision.</strong> Map the words a customer uses to exact definitions in the data before the LLM writes anything.</p>
+<p><strong>What it changed.</strong> The same term always means the same thing.</p>
+<p><mark class="todo">TODO(Kushaj): 2 to 3 real example terms.</mark></p>
+<h3>2. The LLM writes a query. It doesn&rsquo;t answer from its own knowledge</h3>
+<p><strong>The decision.</strong> The LLM generates a query on the knowledge graph instead of answering from what it already knows.</p>
+<p><strong>What it changed.</strong> Numbers and facts come from the data.</p>
+<h3>3. Ask AX queries the knowledge graph directly</h3>
+<p><strong>The decision.</strong> It doesn&rsquo;t read the dashboard&rsquo;s computed data.</p>
+<p><strong>What it changed.</strong> Answers don&rsquo;t depend on what the dashboard happens to show.</p>
+<h3>4. Voice and chat as two ways in and out of one flow</h3>
+<p><strong>The decision.</strong> I tested visual, text and voice prototypes with customers before choosing the output format. Ask AX shipped with chat and voice.</p>
+<p><strong>What it changed.</strong> Engineering committed to a format only after customers had used the options.</p>
+<p><mark class="todo">TODO(Kushaj): why both chat and voice?</mark></p>
+<h3>5. Carry context forward</h3>
+<p><strong>The decision.</strong> Earlier questions and answers are kept.</p>
+<p><strong>What it changed.</strong> Follow-up questions work without repeating context.</p>
+<h3>6. Build an evaluation suite</h3>
+<p><strong>The decision.</strong> I built a test suite to check Ask AX&rsquo;s answers.</p>
+<p><mark class="todo">TODO(Kushaj): why build it, what it covers, how answers are scored, and what it changed or caught.</mark></p>
+<h3>7. Show where answers come from</h3>
+<p><strong>The decision.</strong> Each answer points back to its source.</p>
+<p><strong>What it changed.</strong> Leaders can verify an answer, and they began acting on it.</p>
+<h3>8. Measure whether people act, not only whether they like it</h3>
+<p><strong>The decision.</strong> Two quality signals: thumbs up or down on answers, and whether the user took a next action from the chat.</p>
 <p><strong>What it changed.</strong> I could see both how an answer was received and whether it led anywhere.</p>
-<h2 id="result">Result</h2>
+<h2 id="how">How it works</h2>
+<p>An LLM writes the query and phrases the answer. The data comes from running the query on the graph, not from the LLM&rsquo;s memory. That is why answers are grounded in the customer&rsquo;s real data.</p>
+<figure class="figure wide"><svg class="svg-d" viewBox="0 0 720 754" role="img" aria-labelledby="t-ah-askax d-ah-askax" focusable="false">
+<title id="t-ah-askax">How Ask AX answers a question</title>
+<desc id="d-ah-askax">A customer types a question, or speaks it and speech to text converts it. The semantic layer maps the customer&#x27;s words to exact definitions. An LLM and query generator turns the question into a query. The query runs directly on the knowledge graph, and the results come back as a response, as chat or voice. Earlier turns feed back in as context. An evaluation suite tests the whole flow. Below, the stack shows Ask AX as the top layer on the dashboard, with its queries running on the knowledge graph.</desc>
+<defs><marker id="ah-askax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="cd-eval" x="1" y="1" width="718" height="495" rx="10"/>
+<rect class="cd-box" x="16" y="64" width="128" height="68" rx="6"/>
+<text class="cd-t" x="30" y="96.0">Text</text>
+<text class="cd-t" x="30" y="118.0">question</text>
+<rect class="cd-ext" x="16" y="156" width="128" height="67" rx="6"/>
+<text class="cd-t" x="30" y="188.0">Voice</text>
+<text class="cd-s" x="30" y="209.0">Spoken.</text>
+<rect class="cd-box" x="16" y="247" width="128" height="68" rx="6"/>
+<text class="cd-t" x="30" y="279.0">Speech to</text>
+<text class="cd-t" x="30" y="301.0">text</text>
+<path class="dg-line" d="M80.0 225.0 V244.0" marker-end="url(#ah-askax)"/>
+<rect class="cd-box" x="176" y="64" width="150" height="236" rx="6"/>
+<text class="cd-t" x="190" y="96.0">Semantic</text>
+<text class="cd-t" x="190" y="118.0">layer</text>
+<text class="cd-s" x="190" y="139.0">Maps the</text>
+<text class="cd-s" x="190" y="160.0">customer&#x27;s</text>
+<text class="cd-s" x="190" y="181.0">words to exact</text>
+<text class="cd-s" x="190" y="202.0">definitions,</text>
+<text class="cd-s" x="190" y="223.0">so a term</text>
+<text class="cd-s" x="190" y="244.0">always means</text>
+<text class="cd-s" x="190" y="265.0">the same</text>
+<text class="cd-s" x="190" y="286.0">thing.</text>
+<path class="dg-line" d="M146 98.0 H160 V102.0 H173" marker-end="url(#ah-askax)"/>
+<path class="dg-line" d="M146 281.0 H160 V264.0 H173" marker-end="url(#ah-askax)"/>
+<rect class="cd-box" x="358" y="64" width="170" height="236" rx="6"/>
+<text class="cd-t" x="372" y="96.0">LLM and query</text>
+<text class="cd-t" x="372" y="118.0">generator</text>
+<text class="cd-s" x="372" y="139.0">Turns the</text>
+<text class="cd-s" x="372" y="160.0">question into a</text>
+<text class="cd-s" x="372" y="181.0">query on the</text>
+<text class="cd-s" x="372" y="202.0">knowledge graph,</text>
+<text class="cd-s" x="372" y="223.0">using the</text>
+<text class="cd-s" x="372" y="244.0">definitions.</text>
+<path class="dg-line" d="M328.0 182.0 H355.0" marker-end="url(#ah-askax)"/>
+<rect class="cd-box" x="560" y="64" width="144" height="236" rx="6"/>
+<text class="cd-t" x="574" y="96.0">Response</text>
+<text class="cd-s" x="574" y="117.0">Chat reply or</text>
+<text class="cd-s" x="574" y="138.0">spoken voice,</text>
+<text class="cd-s" x="574" y="159.0">as the</text>
+<text class="cd-s" x="574" y="180.0">customer</text>
+<text class="cd-s" x="574" y="201.0">wants.</text>
+<rect class="cd-acc" x="358" y="364" width="346" height="88" rx="6"/>
+<text class="cd-t cd-t-acc" x="372" y="396.0">Knowledge graph</text>
+<text class="cd-s" x="372" y="417.0">Entities and the relationships</text>
+<text class="cd-s" x="372" y="438.0">between them.</text>
+<path class="dg-line" d="M443.0 302.0 V361.0" marker-end="url(#ah-askax)"/>
+<text class="cd-cl" x="453.0" y="336.0">query</text>
+<path class="dg-line" d="M632 362.0 V303.0" marker-end="url(#ah-askax)"/>
+<text class="cd-cl" x="642.0" y="336.0">results</text>
+<path class="dg-line" d="M632 62 V44 H80 V61" marker-end="url(#ah-askax)"/>
+<text class="cd-bl" x="96.0" y="36.0">CONTEXT CARRY-FORWARD · earlier turns feed back in</text>
+<text class="cd-bl" x="16.0" y="480.0">EVALUATION SUITE · tests the whole flow</text>
+<text class="cd-bl" x="20.0" y="536.0">WHERE ASK AX LIVES</text>
+<rect class="cd-box" x="16" y="550" width="478" height="46" rx="6"/>
+<text class="cd-t" x="30" y="582.0">Ask AX</text>
+<rect class="cd-box" x="16" y="622" width="478" height="46" rx="6"/>
+<text class="cd-t" x="30" y="654.0">Dashboard</text>
+<rect class="cd-acc" x="16" y="694" width="478" height="46" rx="6"/>
+<text class="cd-t cd-t-acc" x="30" y="726.0">Knowledge graph</text>
+<path class="dg-line" d="M255.0 692.0 V671.0" marker-end="url(#ah-askax)"/>
+<path class="dg-line" d="M255.0 620.0 V599.0" marker-end="url(#ah-askax)"/>
+<path class="dg-line cd-thin" d="M496.0 573.0 H524.0 V717.0 H498.0" marker-end="url(#ah-askax)"/>
+<text class="cd-cl" x="536.0" y="651.0">queries run here</text>
+</svg><svg class="svg-m" viewBox="0 0 350 1024" role="img" aria-labelledby="t-ah-askax-m d-ah-askax-m" focusable="false">
+<title id="t-ah-askax-m">How Ask AX answers a question</title>
+<desc id="d-ah-askax-m">A customer types a question, or speaks it and speech to text converts it. The semantic layer maps the customer&#x27;s words to exact definitions. An LLM and query generator turns the question into a query. The query runs directly on the knowledge graph, and the results come back as a response, as chat or voice. Earlier turns feed back in as context. An evaluation suite tests the whole flow. Below, the stack shows Ask AX as the top layer on the dashboard, with its queries running on the knowledge graph.</desc>
+<defs><marker id="ah-askax-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="cd-eval" x="1" y="1" width="348" height="765.5" rx="10"/>
+<rect class="cd-ext" x="24" y="70" width="138.0" height="67.0" rx="6"/>
+<text class="cd-t" x="38" y="102.0">Voice</text>
+<text class="cd-s" x="38" y="123.0">Spoken.</text>
+<rect class="cd-box" x="172.0" y="70" width="138.0" height="69" rx="6"/>
+<text class="cd-t" x="186.0" y="102.0">Text</text>
+<text class="cd-t" x="186.0" y="125.0">question</text>
+<rect class="cd-box" x="24" y="161.0" width="138.0" height="69" rx="6"/>
+<text class="cd-t" x="38" y="193.0">Speech to</text>
+<text class="cd-t" x="38" y="216.0">text</text>
+<path class="dg-line" d="M93.0 139.0 V158.0" marker-end="url(#ah-askax-m)"/>
+<path class="dg-line" d="M241.0 139.0 V251.0" marker-end="url(#ah-askax-m)"/>
+<path class="dg-line" d="M93.0 232.0 V251.0" marker-end="url(#ah-askax-m)"/>
+<rect class="cd-box" x="24" y="254.0" width="286" height="110.0" rx="6"/>
+<text class="cd-t" x="38" y="286.0">Semantic layer</text>
+<text class="cd-s" x="38" y="307.0">Maps the customer&#x27;s words to</text>
+<text class="cd-s" x="38" y="328.5">exact definitions, so a term</text>
+<text class="cd-s" x="38" y="350.0">always means the same thing.</text>
+<path class="dg-line" d="M167.0 366.0 V385.0" marker-end="url(#ah-askax-m)"/>
+<rect class="cd-box" x="24" y="388.0" width="286" height="131.5" rx="6"/>
+<text class="cd-t" x="38" y="420.0">LLM and query generator</text>
+<text class="cd-s" x="38" y="441.0">Turns the question into a</text>
+<text class="cd-s" x="38" y="462.5">query on the knowledge</text>
+<text class="cd-s" x="38" y="484.0">graph, using the</text>
+<text class="cd-s" x="38" y="505.5">definitions.</text>
+<text class="cd-cl" x="177.0" y="540.5">query</text>
+<path class="dg-line" d="M167.0 521.5 V542.5" marker-end="url(#ah-askax-m)"/>
+<rect class="cd-acc" x="24" y="545.5" width="286" height="88.5" rx="6"/>
+<text class="cd-t cd-t-acc" x="38" y="577.5">Knowledge graph</text>
+<text class="cd-s" x="38" y="598.5">Entities and the</text>
+<text class="cd-s" x="38" y="620.0">relationships between them.</text>
+<path class="dg-line" d="M167.0 636.0 V657.0" marker-end="url(#ah-askax-m)"/>
+<text class="cd-cl" x="177.0" y="655.0">results</text>
+<rect class="cd-box" x="24" y="660.0" width="286" height="88.5" rx="6"/>
+<text class="cd-t" x="38" y="692.0">Response</text>
+<text class="cd-s" x="38" y="713.0">Chat reply or spoken voice,</text>
+<text class="cd-s" x="38" y="734.5">as the customer wants.</text>
+<path class="dg-line" d="M312.0 704.2 H324.0 V56 H241.0 V67" marker-end="url(#ah-askax-m)"/>
+<text class="cd-cl" text-anchor="middle" transform="translate(344.0 387.1) rotate(-90)">context carry-forward</text>
+<text class="cd-bl" x="16.0" y="24.0">EVALUATION SUITE</text>
+<text class="cd-bl" x="16.0" y="45.0">tests the whole flow</text>
+<text class="cd-bl" x="16.0" y="806.5">WHERE ASK AX LIVES</text>
+<rect class="cd-box" x="12" y="820.5" width="242" height="46" rx="6"/>
+<text class="cd-t" x="26" y="852.5">Ask AX</text>
+<rect class="cd-box" x="12" y="892.5" width="242" height="46" rx="6"/>
+<text class="cd-t" x="26" y="924.5">Dashboard</text>
+<rect class="cd-acc" x="12" y="964.5" width="242" height="46" rx="6"/>
+<text class="cd-t cd-t-acc" x="26" y="996.5">Knowledge graph</text>
+<path class="dg-line" d="M133.0 962.5 V941.5" marker-end="url(#ah-askax-m)"/>
+<path class="dg-line" d="M133.0 890.5 V869.5" marker-end="url(#ah-askax-m)"/>
+<path class="dg-line cd-thin" d="M256.0 843.5 H272.0 V987.5 H258.0" marker-end="url(#ah-askax-m)"/>
+<text class="cd-cl" text-anchor="middle" transform="translate(292.0 915.5) rotate(-90)">queries run here</text>
+</svg><figcaption>Notice: the question reaches the knowledge graph as a query, and what comes back is the data, not the model’s memory. A schematic of the Ask AX flow, not a product screenshot.</figcaption></figure>
+<ol>
+<li><strong>Question in.</strong> The customer types it, or speaks it and it is converted to text.</li>
+<li><strong>Semantic layer.</strong> It maps the words the customer uses to exact definitions in the data, so the same term always means the same thing.</li>
+<li><strong>LLM and query generator.</strong> Using the semantic layer&rsquo;s definitions, the LLM turns the question into a query on the knowledge graph. <mark class="todo">TODO(Kushaj): which query language?</mark></li>
+<li><strong>Run the query.</strong> The query runs directly on the knowledge graph, and the results come back.</li>
+<li><strong>Response.</strong> The results are turned into a chat reply or spoken voice, as the customer wants.</li>
+<li><strong>Context carry-forward.</strong> Earlier questions and answers are kept, so a follow-up like &ldquo;what about the other team?&rdquo; is understood.</li>
+<li><strong>Evaluation suite.</strong> A test suite I built to check Ask AX&rsquo;s answers.</li>
+</ol>
+<p>Ask AX is the top layer. It sits on the dashboard, not beside it, and the thin line in the stack at the bottom of the diagram is where its queries run.</p>
+<p>Further reading: <a href="https://arxiv.org/html/2412.18702v2" target="_blank" rel="noopener">why LLM-written graph queries need guarding, and how to test them</a>.</p>
+<h2 id="shipped">What shipped</h2>
 <ul>
-<li><strong>A chat and voice assistant</strong> for diagnosing issues.</li>
-<li><strong>Citations</strong> on each recommendation, linking to the underlying data.</li>
-<li><strong>Two quality signals</strong>: thumbs up or down, and whether users took a next action.</li>
+<li><strong>A chat and voice agent</strong> on top of the dashboard.</li>
+<li><strong>A semantic layer</strong> and a query generator that run queries directly on the knowledge graph.</li>
+<li><strong>Conversation memory,</strong> so follow-ups work.</li>
+<li><strong>Answers that show their sources.</strong></li>
+<li><strong>An evaluation suite</strong> and two quality signals: thumbs up or down, and whether users took a next action.</li>
 </ul>
-<p>Results are qualitative. Executives get to the root cause of an issue in minutes. After citations, leaders began acting on recommendations they had been ignoring.</p>
-<h2 id="change">What I&rsquo;d change</h2>
-<p>I&rsquo;d close three gaps I knew about.</p>
+<h2 id="result">Results</h2>
+<p>Results are qualitative.</p>
 <ul>
-<li><strong>Formal evals.</strong> I judged quality with thumbs and actions taken. I&rsquo;d build a formal eval set up front, so a change to the model or the prompts can be tested before customers see it.</li>
+<li>Executives get to the root cause of an issue in minutes.</li>
+<li>After answers showed their sources, leaders began acting on suggestions they had been ignoring.</li>
+</ul>
+<p>I have no numbers for this and I won&rsquo;t invent any.</p>
+<h2 id="change">What I&rsquo;d do differently</h2>
+<ul>
 <li><strong>Outcome measurement.</strong> I measured whether users acted. I didn&rsquo;t measure whether acting led to a better outcome for the program. I&rsquo;d close that loop.</li>
 <li><strong>Human-in-the-loop design.</strong> I&rsquo;d design explicitly where a person reviews or overrides what the AI recommends.</li>
 </ul>
-<nav class="next" aria-label="Next case study">
-<p>Next case study</p>
-<a href="/work/rest-api-connector/">One connector for any REST API &rarr;</a>
+<nav class="pn" aria-label="More case studies">
+<div class="pn-prev"><p>Previous case study</p><a href="/work/ai-insights-platform/">&larr; Pivoting a CISO dashboard into an AI-first platform</a></div>
+<div class="pn-next"><p>Next case study</p><a href="/work/rest-api-connector/">One connector for any REST API &rarr;</a></div>
 </nav>
 </article>
 </div>
