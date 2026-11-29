@@ -62,19 +62,6 @@ def flow(name, title, desc, items, legend=None):
 def main():
     OUT.mkdir(exist_ok=True)
 
-    flow("platform-layers",
-         "The AIM platform layers",
-         "Five layers from the customer's tools to the leader: Source Integrations, Metrics Library, Automated Pulsing, AI insights with recommended actions, and Ask AX.",
-         [
-             dict(label="Customer's enterprise tools", sub=["Where the program's data lives"], kind="ext"),
-             dict(label="Source Integrations", num="1", sub=["Connect to the tools and pull data in"]),
-             dict(label="Metrics Library", num="2", sub=["Standardise the data into metrics"]),
-             dict(label="Automated Pulsing", num="3", sub=["Sits between the metrics and the insights"]),
-             dict(label="AI insights", num="4", kind="core", sub=["Flag what needs intervention", "Recommend next actions", "Let leaders take them in the platform"]),
-             dict(label="Ask AX", num="5", sub=["Chat and voice assistant for diagnosing issues"]),
-             dict(label="Program leader", sub=["Sees what needs intervention, acts on it"], kind="ext"),
-         ])
-
     flow("ask-ax-flow",
          "How Ask AX works",
          "An executive asks in chat or voice. Ask AX answers from AIM's insights and the data beneath them. Each recommendation carries a citation linking it to the underlying data. The executive checks the source and acts. Thumbs up or down and next action taken are the quality signals.",
@@ -85,30 +72,6 @@ def main():
              dict(label="Citation", sub=["Links the recommendation to the underlying data"]),
              dict(label="Executive checks the source, then acts", kind="ext"),
              dict(label="Quality signals", sub=["Thumbs up or down", "Whether the user took a next action"], kind="box"),
-         ])
-
-    flow("rest-connector-flow",
-         "The generic REST API connector",
-         "A user supplies the URL, auth, pagination and records path. The engine authenticates, pages through results, finds the records, builds a schema, and feeds a live pipeline.",
-         [
-             dict(label="What the user supplies", sub=["URL · auth · pagination · records path"], kind="ext"),
-             dict(label="Auth", num="1", sub=["Authenticate with the API"], kind="model"),
-             dict(label="Pagination", num="2", sub=["Page through the results"], kind="model"),
-             dict(label="Records path", num="3", sub=["Find the records in each response"], kind="model"),
-             dict(label="Schema", num="4", sub=["Structure the records"], kind="model"),
-             dict(label="Live pipeline", kind="core", sub=["200+ live customer pipelines"]),
-         ],
-         legend=[("dg-model", "Handled by the engine"), ("dg-ext", "User input")])
-
-    flow("connection-funnel",
-         "Where connection rate sits",
-         "Setting up a source leads to a pre-flight config test, then a pipeline, then usage. If a source can't connect, there is no pipeline and no usage. Connection rate rose from 25% to 65%+ in two quarters.",
-         [
-             dict(label="Set up a source", sub=["The user configures a connection"], kind="ext", arrow_note="Connection rate measured here"),
-             dict(label="Pre-flight config test", kind="core", sub=["Shows real rows during setup,", "before a pipeline is created"]),
-             dict(label="Pipeline created", sub=["Recovers from checkpoints if it fails"]),
-             dict(label="Usage", sub=["No connection, no pipeline, no usage"]),
-             dict(label="Connection rate: 25% → 65%+", sub=["In two quarters. A metric the CTO reviewed."], kind="ext"),
          ])
 
     flow("nexla-before-after",

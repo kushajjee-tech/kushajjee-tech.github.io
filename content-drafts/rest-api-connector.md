@@ -2,16 +2,16 @@
 slug: rest-api-connector
 title: One connector for any REST API
 meta_title: One connector for any REST API: Hevo and Nexla | Kushaj Agarwal
-description: How I built a generic REST API connector at Hevo (35+ sources in under 3 months, 200+ live pipelines), raised the source connection rate from 25% to 65%+, and took the idea further at Nexla.
+description: How I built a generic REST API connector at Hevo (35+ sources in under 3 months, 200+ live pipelines) and took the idea further at Nexla, cutting new source launches from about 3 weeks to under 2 days.
 eyebrow: Hevo Data → Nexla · Data integration
-lede: At Hevo I built a connector that pulls from any REST API without engineering work per source. I then owned the connection rate, and at Nexla took the idea further with a config-driven layer.
+lede: At Hevo I built a connector that pulls from any REST API without engineering work per source. At Nexla I took the idea further with a config-driven layer.
 next: handoff
 ---
 ::: tldr
-- **Problem** Long-tail sources had no native connector and needed engineering work. And the source connection rate was 25%.
-- **My role** At Hevo, I owned source integrations for a 16-person team, 8 of them engineers, and the source connection rate, a metric the CTO reviewed. At Nexla, I was a product management consultant.
+- **Problem** Long-tail sources had no native connector, and each one needed engineering work.
+- **My role** At Hevo, I owned source integrations for a 16-person team, 8 of them engineers. At Nexla, I was a product management consultant.
 - **What shipped** A generic REST API connector. A pre-flight config test, pipeline recovery and Data Spike Alerts. At Nexla, a config-driven layer that bundles REST pipelines into ready connectors.
-- **Result** At Hevo, 35+ new sources in under 3 months and 200+ live customer pipelines. Connection rate from 25% to 65%+ in two quarters. At Nexla, new source launches from ~3 weeks to under 2 days.
+- **Result** At Hevo, 35+ new sources in under 3 months and 200+ live customer pipelines. At Nexla, new source launches from ~3 weeks to under 2 days.
 :::
 
 ## Context {#context}
@@ -24,7 +24,6 @@ In that time I launched 9 source integrations, powering 290+ pipelines and 236M+
 
 - I owned the roadmap and ran sprint grooming, user stories and business cases for a 16-person cross-functional team, 8 of them engineers.
 - Long-tail sources had no native connector, and each one needed engineering work.
-- The source connection rate was 25%, and the CTO reviewed it.
 - At Nexla I was a consultant, from December 2025 to February 2026, and new data-source launches took about 3 weeks.
 
 ## Decisions {#decisions}
@@ -42,7 +41,7 @@ The user supplies four things. The engine handles the rest.
 | Pagination | How the API pages through results |
 | Records path | Where the records sit in the response |
 
-{{figure:rest-connector-flow|Notice: the user supplies four inputs and the engine does the rest. A schematic of the generic connector flow.}}
+{{figure:v-connector|Notice: the user supplies four inputs, and the engine does the rest. A schematic, not a product screenshot.}}
 
 **What it changed.**
 
@@ -51,17 +50,9 @@ The user supplies four things. The engine handles the rest.
 
 **Result:** 35+ new sources in under 3 months, and 200+ live customer pipelines.
 
-### Making connections succeed {#connections}
+### Making connections dependable {#connections}
 
-**The call.** Own the source connection rate, a metric the CTO reviewed. If a source can't connect, there is no pipeline and no usage. It is the first number that matters.
-
-I raised it from **25% to 65%+ in two quarters.**
-
-{{figure:v-hevo|Notice: two points only, the start and the end of two quarters. A schematic, not a product screenshot.}}
-
-{{figure:connection-funnel|Notice: the pre-flight test sits before the pipeline exists. A schematic of where connection rate sits.}}
-
-The work behind that number, in four capabilities:
+**The call.** Ship capabilities that make setup and syncs hold up, alongside the connector itself. Four of them:
 
 - **Pre-flight config test.** During setup, it shows real rows before a pipeline is created. A wrong setting shows up while the user is still setting up.
 - **Pipeline recovery from checkpoints.** A pipeline that fails recovers from where it stopped.
@@ -85,7 +76,7 @@ I also defined an embedded integrations offering for SaaS platforms, with a PRD 
 **At Hevo Data**
 
 - **Shipped:** the generic REST API connector, the pre-flight config test, pipeline recovery from checkpoints, Data Spike Alerts and the lookback window for Google Analytics.
-- **Result:** 35+ new sources in under 3 months, 200+ live customer pipelines, and a connection rate up from 25% to 65%+ in two quarters.
+- **Result:** 35+ new sources in under 3 months and 200+ live customer pipelines. 7+ capabilities adopted by 35+ of the top 70 paying customers.
 
 **At Nexla**
 

@@ -1,0 +1,27 @@
+<svg viewBox="0 0 440 362" role="img" aria-labelledby="t-v-connector d-v-connector" focusable="false">
+<title id="t-v-connector">One connector for any REST API</title>
+<desc id="d-v-connector">The user supplies a URL, auth, pagination and records path. The generic REST engine authenticates, pages through the results, finds the records and structures them. At Hevo this gave 35+ new sources in under 3 months and 200+ live customer pipelines. At Nexla, a config layer on top cut new source launches from about 3 weeks to under 2 days.</desc>
+<defs><marker id="ah-v-connector" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
+<rect class="v-card" x="0" y="0" width="190" height="124" rx="8"/>
+<text class="v-m" x="16" y="24">YOU SUPPLY</text>
+<text class="v-t" x="16" y="52">URL</text>
+<text class="v-t" x="16" y="72">Auth</text>
+<text class="v-t" x="16" y="92">Pagination</text>
+<text class="v-t" x="16" y="112">Records path</text>
+<line class="v-line" x1="196" y1="62" x2="226" y2="62" marker-end="url(#ah-v-connector)"/>
+<rect class="v-card-acc" x="230" y="0" width="210" height="124" rx="8"/>
+<text class="v-ma" x="246" y="24">GENERIC REST ENGINE</text>
+<text class="v-s" x="246" y="52">Authenticates, pages through</text>
+<text class="v-s" x="246" y="70">the results, finds the records</text>
+<text class="v-s" x="246" y="88">and structures them</text>
+<line class="v-line" x1="335" y1="128" x2="335" y2="158" marker-end="url(#ah-v-connector)"/>
+<rect class="v-card-ink" x="0" y="160" width="440" height="84" rx="8"/>
+<text class="v-m" x="16" y="184">AT HEVO</text>
+<text class="v-t" x="16" y="210">35+ new sources in under 3 months</text>
+<text class="v-s" x="16" y="230">200+ live customer pipelines, no engineering work per source</text>
+<line class="v-line" x1="220" y1="248" x2="220" y2="272" marker-end="url(#ah-v-connector)"/>
+<rect class="v-card" x="0" y="274" width="440" height="84" rx="8"/>
+<text class="v-m" x="16" y="298">AT NEXLA</text>
+<text class="v-t" x="16" y="324">A config layer on top of the connector</text>
+<text class="v-s" x="16" y="344">New source launches: about 3 weeks to under 2 days</text>
+</svg>

@@ -114,7 +114,8 @@ def head(title, desc, canonical, extra="", og_type="website", noindex=False):
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{OG_IMAGE}">
 <meta name="twitter:image:alt" content="{esc(OG_ALT)}">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -177,12 +178,8 @@ def parse_home(text):
 
 
 def build_home(d):
-    hero, proof, work, builds = d["hero"], d["proof"], d["work"], d["builds"]
+    hero, work, builds = d["hero"], d["work"], d["builds"]
     xp, how, foot = d["experience"], d["principles"], d["footer"]
-
-    proof_items = "".join(
-        f'<li class="proof-item"><p class="proof-num">{txt(i["name"])}</p><p class="proof-cap">{txt(i["caption"])}</p></li>'
-        for i in proof["items"])
 
     rows = []
     for it in work["items"]:
@@ -241,14 +238,11 @@ def build_home(d):
              f'<script type="application/ld+json">{json.dumps(person, ensure_ascii=False)}</script>\n')
     page = head(title, desc, BASE + "/", extra) + nav() + f"""<main id="main">
 <section class="wrap hero grid" aria-labelledby="h1">
+<img class="hero-photo" src="/assets/img/portrait.webp" width="480" height="480" alt="{esc(hero["portrait_alt"])}" fetchpriority="high">
 <p class="eyebrow">{txt(hero["eyebrow"])}</p>
 <h1 id="h1">{txt(hero["headline"])}</h1>
 <p class="hero-sub">{txt(hero["subline"])}</p>
 <div class="hero-cta"><a class="btn" href="#work">{txt(hero["cta"])}</a>{link(hero["resume_label"], RESUME)}</div>
-</section>
-
-<section class="proof reveal" aria-label="Proof">
-<div class="wrap"><ul class="proof-list">{proof_items}</ul></div>
 </section>
 
 <section class="wrap section" id="work" aria-labelledby="work-h">
@@ -266,7 +260,7 @@ def build_home(d):
 </section>
 
 <section class="wrap section" id="experience" aria-labelledby="xp-h">
-<div class="section-head"><img class="avatar" src="/assets/img/portrait.webp" width="360" height="360" alt="{esc(xp["avatar_alt"])}" loading="lazy" decoding="async"><h2 id="xp-h">{txt(xp["heading"])}</h2></div>
+<div class="section-head"><h2 id="xp-h">{txt(xp["heading"])}</h2></div>
 <ol class="xp">
 {chr(10).join(xp_rows)}
 </ol>

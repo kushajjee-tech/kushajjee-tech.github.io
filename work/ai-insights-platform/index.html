@@ -22,7 +22,8 @@
 <meta name="twitter:description" content="How I led Axiamatic&#x27;s pivot to an AI-first platform for enterprise programs, built it in layers, and managed 3 of 5 paying accounts, including the largest at $250K a year.">
 <meta name="twitter:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
 <meta name="twitter:image:alt" content="Kushaj Agarwal. I turn AI into products enterprises trust enough to act on.">
-<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -68,83 +69,44 @@
 <h3>1. Make AI insights the core of the product</h3>
 <p><strong>The call.</strong> Move from a CISO dashboard to AIM, where AI-driven risk detection and recommended next actions are the product.</p>
 <p><strong>What it changed.</strong> The dashboard stopped being the core. AI insights with recommended actions took its place.</p>
-<figure class="figure v"><svg viewBox="0 0 440 314" role="img" aria-labelledby="t-v-axiamatic d-v-axiamatic" focusable="false">
-<title id="t-v-axiamatic">Before and after the pivot</title>
-<desc id="d-v-axiamatic">Before: a CISO dashboard, data to read. After: an insight feed in AIM that leads with what needs a leader&#x27;s intervention, shows the recommended next step, and ends in a take-action button.</desc>
-<defs><marker id="ah-v-axiamatic" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
-<text class="v-m" x="0" y="14">BEFORE</text>
-<text class="v-ma" x="240" y="14">AFTER</text>
-<rect class="v-card" x="0" y="26" width="200" height="236" rx="8"/>
-<text class="v-t" x="16" y="54">CISO dashboard</text>
-<rect class="v-bar" x="16" y="130" width="22" height="46" rx="3"/>
-<rect class="v-bar" x="50" y="98" width="22" height="78" rx="3"/>
-<rect class="v-bar" x="84" y="138" width="22" height="38" rx="3"/>
-<rect class="v-bar" x="118" y="84" width="22" height="92" rx="3"/>
-<rect class="v-bar" x="152" y="118" width="22" height="58" rx="3"/>
-<rect class="v-line-fill" x="16" y="196" width="168" height="6" rx="3"/>
-<rect class="v-line-fill" x="16" y="214" width="124" height="6" rx="3"/>
-<rect class="v-line-fill" x="16" y="232" width="148" height="6" rx="3"/>
-<rect class="v-card-acc" x="240" y="26" width="200" height="236" rx="8"/>
-<text class="v-t" x="256" y="54">Insight feed (AIM)</text>
-<rect class="v-row-acc" x="256" y="68" width="168" height="100" rx="6"/>
-<text class="v-ma" x="270" y="88">NEEDS INTERVENTION</text>
-<rect class="v-line-fill" x="270" y="98" width="130" height="6" rx="3"/>
-<rect class="v-line-fill" x="270" y="112" width="96" height="6" rx="3"/>
-<text class="v-s" x="270" y="132">Next step</text>
-<rect class="v-btn" x="270" y="140" width="94" height="22" rx="11"/>
-<text class="v-btn-t" x="317" y="155" text-anchor="middle">Take action</text>
-<rect class="v-row" x="256" y="180" width="168" height="36" rx="6"/>
-<rect class="v-line-fill" x="270" y="192" width="120" height="6" rx="3"/>
-<rect class="v-line-fill" x="270" y="204" width="80" height="6" rx="3"/>
-<rect class="v-row" x="256" y="224" width="168" height="28" rx="6"/>
-<rect class="v-line-fill" x="270" y="235" width="110" height="6" rx="3"/>
-<line class="v-line" x1="206" y1="144" x2="234" y2="144" marker-end="url(#ah-v-axiamatic)"/>
-<text class="v-s" x="0" y="284">Data to read.</text>
-<text class="v-s" x="240" y="284">What needs you,</text>
-<text class="v-s" x="240" y="302">and the next step.</text>
-</svg><figcaption>Notice: the feed leads with what needs a leader, and ends in an action, not a report. A schematic, not a product screenshot.</figcaption></figure>
 <h3>2. Build in layers, in a fixed order</h3>
 <p><strong>The call.</strong> Source Integrations, then a Metrics Library, then Automated Pulsing, then AI insights with recommended actions, then Ask AX on top.</p>
 <p><strong>What it changed.</strong> AI insights sit on top of the Metrics Library, not directly on tool data. Ask AX sits on top of the insights.</p>
-<figure class="figure"><svg viewBox="0 0 420 629" role="img" aria-labelledby="t-platform-layers d-platform-layers" focusable="false">
-<title id="t-platform-layers">The AIM platform layers</title>
-<desc id="d-platform-layers">Five layers from the customer&#x27;s tools to the leader: Source Integrations, Metrics Library, Automated Pulsing, AI insights with recommended actions, and Ask AX.</desc>
-<defs><marker id="ah-platform-layers" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
-<rect class="dg-ext" x="30" y="14" width="360" height="59" rx="6"/>
-<text class="dg-t" x="46" y="39">Customer&#x27;s enterprise tools</text>
-<text class="dg-s" x="46" y="59">Where the program&#x27;s data lives</text>
-<line class="dg-line" x1="210" y1="75" x2="210" y2="96" marker-end="url(#ah-platform-layers)"/>
-<rect class="dg-box" x="30" y="99" width="360" height="59" rx="6"/>
-<text class="dg-n" x="46" y="124">1</text>
-<text class="dg-t" x="68" y="124">Source Integrations</text>
-<text class="dg-s" x="46" y="144">Connect to the tools and pull data in</text>
-<line class="dg-line" x1="210" y1="160" x2="210" y2="181" marker-end="url(#ah-platform-layers)"/>
-<rect class="dg-box" x="30" y="184" width="360" height="59" rx="6"/>
-<text class="dg-n" x="46" y="209">2</text>
-<text class="dg-t" x="68" y="209">Metrics Library</text>
-<text class="dg-s" x="46" y="229">Standardise the data into metrics</text>
-<line class="dg-line" x1="210" y1="245" x2="210" y2="266" marker-end="url(#ah-platform-layers)"/>
-<rect class="dg-box" x="30" y="269" width="360" height="59" rx="6"/>
-<text class="dg-n" x="46" y="294">3</text>
-<text class="dg-t" x="68" y="294">Automated Pulsing</text>
-<text class="dg-s" x="46" y="314">Sits between the metrics and the insights</text>
-<line class="dg-line" x1="210" y1="330" x2="210" y2="351" marker-end="url(#ah-platform-layers)"/>
-<rect class="dg-core" x="30" y="354" width="360" height="91" rx="6"/>
-<text class="dg-n" x="46" y="379">4</text>
-<text class="dg-t" x="68" y="379">AI insights</text>
-<text class="dg-s" x="46" y="399">Flag what needs intervention</text>
-<text class="dg-s" x="46" y="415">Recommend next actions</text>
-<text class="dg-s" x="46" y="431">Let leaders take them in the platform</text>
-<line class="dg-line" x1="210" y1="447" x2="210" y2="468" marker-end="url(#ah-platform-layers)"/>
-<rect class="dg-box" x="30" y="471" width="360" height="59" rx="6"/>
-<text class="dg-n" x="46" y="496">5</text>
-<text class="dg-t" x="68" y="496">Ask AX</text>
-<text class="dg-s" x="46" y="516">Chat and voice assistant for diagnosing issues</text>
-<line class="dg-line" x1="210" y1="532" x2="210" y2="553" marker-end="url(#ah-platform-layers)"/>
-<rect class="dg-ext" x="30" y="556" width="360" height="59" rx="6"/>
-<text class="dg-t" x="46" y="581">Program leader</text>
-<text class="dg-s" x="46" y="601">Sees what needs intervention, acts on it</text>
-</svg><figcaption>Notice: data enters at layer 1 and a leader acts on what comes out of the last. A schematic of the AIM layers.</figcaption></figure>
+<figure class="figure v"><svg viewBox="0 0 440 432" role="img" aria-labelledby="t-v-layers d-v-layers" focusable="false">
+<title id="t-v-layers">The AIM platform layers</title>
+<desc id="d-v-layers">Five layers from the customer&#x27;s tools to the leader: Source Integrations, Metrics Library, Automated Pulsing, AI insights with recommended actions, and Ask AX.</desc>
+<defs><marker id="ah-v-layers" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
+<rect class="v-ext" x="110" y="0" width="220" height="30" rx="15"/>
+<text class="v-s" x="220" y="20" text-anchor="middle">Customer&#x27;s enterprise tools</text>
+<line class="v-line" x1="220" y1="32" x2="220" y2="46" marker-end="url(#ah-v-layers)"/>
+<rect class="v-card" x="0" y="48" width="440" height="52" rx="8"/>
+<text class="v-ma" x="16" y="70">1</text>
+<text class="v-t" x="38" y="70">Source Integrations</text>
+<text class="v-s" x="38" y="89">Pull data in from the customer&#x27;s tools</text>
+<line class="v-line" x1="220" y1="102" x2="220" y2="116" marker-end="url(#ah-v-layers)"/>
+<rect class="v-card" x="0" y="118" width="440" height="52" rx="8"/>
+<text class="v-ma" x="16" y="140">2</text>
+<text class="v-t" x="38" y="140">Metrics Library</text>
+<text class="v-s" x="38" y="159">Standardise the data into metrics</text>
+<line class="v-line" x1="220" y1="172" x2="220" y2="186" marker-end="url(#ah-v-layers)"/>
+<rect class="v-card" x="0" y="188" width="440" height="52" rx="8"/>
+<text class="v-ma" x="16" y="210">3</text>
+<text class="v-t" x="38" y="210">Automated Pulsing</text>
+<text class="v-s" x="38" y="229">Sits between the metrics and the insights</text>
+<line class="v-line" x1="220" y1="242" x2="220" y2="256" marker-end="url(#ah-v-layers)"/>
+<rect class="v-card-ink" x="0" y="258" width="440" height="52" rx="8"/>
+<text class="v-ma" x="16" y="280">4</text>
+<text class="v-t" x="38" y="280">AI insights</text>
+<text class="v-s" x="38" y="299">Flag what needs intervention, recommend next actions</text>
+<line class="v-line" x1="220" y1="312" x2="220" y2="326" marker-end="url(#ah-v-layers)"/>
+<rect class="v-card" x="0" y="328" width="440" height="52" rx="8"/>
+<text class="v-ma" x="16" y="350">5</text>
+<text class="v-t" x="38" y="350">Ask AX</text>
+<text class="v-s" x="38" y="369">Chat and voice assistant for diagnosing issues</text>
+<line class="v-line" x1="220" y1="382" x2="220" y2="396" marker-end="url(#ah-v-layers)"/>
+<rect class="v-ext" x="40" y="398" width="360" height="30" rx="15"/>
+<text class="v-s" x="220" y="418" text-anchor="middle">Leader sees what needs them, and acts</text>
+</svg><figcaption>Notice: data enters at the first layer, and a leader acts on what comes out of the last. A schematic of the AIM layers, not a product screenshot.</figcaption></figure>
 <ol>
 <li><strong>Source Integrations</strong> connect to the customer&rsquo;s tools and pull data in.</li>
 <li><strong>Metrics Library</strong> standardises that data into metrics.</li>

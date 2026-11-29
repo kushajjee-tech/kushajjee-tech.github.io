@@ -4,7 +4,7 @@
     python3 tools/visuals.py
 
 Each visual uses only facts already on the site. Nothing here is a product screenshot or real data:
-the dashboard and feed are abstract blocks, and the chart plots two points (the start and the end of two quarters).
+each one is a labelled schematic of something described in the case study.
 Colours come from CSS classes (assets/css/site.css) so they follow the light and dark themes.
 """
 from html import escape
@@ -36,27 +36,30 @@ def wrap(name, h, title, desc, body):
     )
 
 
-def axiamatic():
-    n, b = "v-axiamatic", []
-    b += [t(0, 14, "BEFORE", "v-m"), t(240, 14, "AFTER", "v-ma")]
-    # Before: an abstract dashboard to read
-    b += [rect(0, 26, 200, 236, "v-card", 8), t(16, 54, "CISO dashboard", "v-t")]
-    for i, h in enumerate([46, 78, 38, 92, 58]):
-        b.append(rect(16 + i * 34, 176 - h, 22, h, "v-bar", 3))
-    for i, w in enumerate([168, 124, 148]):
-        b.append(rect(16, 196 + i * 18, w, 6, "v-line-fill", 3))
-    # After: an insight feed that ends in an action
-    b += [rect(240, 26, 200, 236, "v-card-acc", 8), t(256, 54, "Insight feed (AIM)", "v-t")]
-    b += [rect(256, 68, 168, 100, "v-row-acc", 6), t(270, 88, "NEEDS INTERVENTION", "v-ma"),
-          rect(270, 98, 130, 6, "v-line-fill", 3), rect(270, 112, 96, 6, "v-line-fill", 3),
-          t(270, 132, "Next step", "v-s"),
-          rect(270, 140, 94, 22, "v-btn", 11), t(317, 155, "Take action", "v-btn-t", "middle")]
-    b += [rect(256, 180, 168, 36, "v-row", 6), rect(270, 192, 120, 6, "v-line-fill", 3), rect(270, 204, 80, 6, "v-line-fill", 3),
-          rect(256, 224, 168, 28, "v-row", 6), rect(270, 235, 110, 6, "v-line-fill", 3)]
-    b += [arrow(206, 144, 234, 144, n)]
-    b += [t(0, 284, "Data to read.", "v-s"), t(240, 284, "What needs you,", "v-s"), t(240, 302, "and the next step.", "v-s")]
-    return wrap(n, 314, "Before and after the pivot",
-                "Before: a CISO dashboard, data to read. After: an insight feed in AIM that leads with what needs a leader's intervention, shows the recommended next step, and ends in a take-action button.", b)
+def layers():
+    n, b = "v-layers", []
+    rows = [
+        ("1", "Source Integrations", "Pull data in from the customer's tools"),
+        ("2", "Metrics Library", "Standardise the data into metrics"),
+        ("3", "Automated Pulsing", "Sits between the metrics and the insights"),
+        ("4", "AI insights", "Flag what needs intervention, recommend next actions"),
+        ("5", "Ask AX", "Chat and voice assistant for diagnosing issues"),
+    ]
+    y = 0
+    b += [rect(110, y, 220, 30, "v-ext", 15), t(220, y + 20, "Customer's enterprise tools", "v-s", "middle")]
+    y += 30
+    for i, (num, title, sub) in enumerate(rows):
+        b.append(arrow(220, y + 2, 220, y + 16, n))
+        y += 18
+        cls = "v-card-ink" if num == "4" else "v-card"
+        b += [rect(0, y, 440, 52, cls, 8), t(16, y + 22, num, "v-ma"), t(38, y + 22, title, "v-t"), t(38, y + 41, sub, "v-s")]
+        y += 52
+    b.append(arrow(220, y + 2, 220, y + 16, n))
+    y += 18
+    b += [rect(40, y, 360, 30, "v-ext", 15), t(220, y + 20, "Leader sees what needs them, and acts", "v-s", "middle")]
+    y += 30
+    return wrap(n, y + 4, "The AIM platform layers",
+                "Five layers from the customer's tools to the leader: Source Integrations, Metrics Library, Automated Pulsing, AI insights with recommended actions, and Ask AX.", b)
 
 
 def ask_ax():
@@ -67,31 +70,30 @@ def ask_ax():
           t(256, 52, "They couldn't see where", "v-t"), t(256, 70, "each one came from.", "v-t")]
     b += [arrow(204, 46, 236, 46, n)]
     b += [arrow(340, 96, 340, 142, n), t(330, 124, "The fix: show the source", "v-m", "end")]
-    b += [rect(0, 148, 440, 196, "v-card", 8), t(16, 172, "RECOMMENDATION", "v-m"),
-          t(16, 198, "Recommended next step", "v-t"),
-          rect(16, 212, 380, 6, "v-line-fill", 3), rect(16, 226, 330, 6, "v-line-fill", 3), rect(16, 240, 260, 6, "v-line-fill", 3)]
-    b += [rect(16, 262, 188, 28, "v-chip", 14), t(30, 280, "Cited: underlying data ↗", "v-ma")]
-    b += [t(16, 318, "Each recommendation links to the data behind it.", "v-s")]
-    return wrap(n, 360, "Assumption versus finding",
+    b += [rect(0, 148, 440, 132, "v-card", 8), t(16, 172, "RECOMMENDATION", "v-m"),
+          t(16, 198, "Recommended next step", "v-t")]
+    b += [rect(16, 212, 188, 28, "v-chip", 14), t(30, 230, "Cited: underlying data ↗", "v-ma")]
+    b += [t(16, 264, "Each recommendation links to the data behind it.", "v-s")]
+    return wrap(n, 296, "Assumption versus finding",
                 "My assumption was that recommendations were too granular. Talking to users showed they couldn't see where each one came from. The fix was a citation on each recommendation, linking it to the underlying data.", b)
 
 
-def hevo():
-    n, b = "v-hevo", []
-    x0, x1, y0, y1 = 52, 410, 28, 220  # plot box; y scale 0-80%
-    def y(v):
-        return round(y1 - v / 80 * (y1 - y0), 1)
-    b.append(t(0, 12, "SOURCE CONNECTION RATE", "v-m"))
-    for v in (0, 20, 40, 60, 80):
-        b += [f'<line class="v-grid" x1="{x0}" y1="{y(v)}" x2="{x1}" y2="{y(v)}"/>', t(x0 - 8, y(v) + 4, f"{v}%", "v-m", "end")]
-    xs, xe = 84, 380
-    b.append(f'<line class="v-series" x1="{xs}" y1="{y(25)}" x2="{xe}" y2="{y(65)}"/>')
-    b += [f'<circle class="v-pt" cx="{xs}" cy="{y(25)}" r="6"/>', f'<circle class="v-pt-acc" cx="{xe}" cy="{y(65)}" r="7"/>']
-    b += [t(xs, y(25) - 14, "25%", "v-t", "middle"), t(xe, y(65) - 16, "65%+", "v-big", "middle")]
-    b += [t(xs, y1 + 22, "Start", "v-m", "middle"), t(xe, y1 + 22, "Two quarters later", "v-m", "end")]
-    b += [t(x0, y1 + 50, "Only the start and the end are plotted.", "v-s"), t(x0, y1 + 68, "A metric the CTO reviewed.", "v-s")]
-    return wrap(n, 306, "Source connection rate, 25% to 65%+",
-                "A line from 25% at the start to 65%+ two quarters later. Only the two endpoints are plotted.", b)
+def connector():
+    n, b = "v-connector", []
+    b += [rect(0, 0, 190, 124, "v-card", 8), t(16, 24, "YOU SUPPLY", "v-m")]
+    for i, line in enumerate(["URL", "Auth", "Pagination", "Records path"]):
+        b.append(t(16, 52 + i * 20, line, "v-t"))
+    b += [arrow(196, 62, 226, 62, n)]
+    b += [rect(230, 0, 210, 124, "v-card-acc", 8), t(246, 24, "GENERIC REST ENGINE", "v-ma"),
+          t(246, 52, "Authenticates, pages through", "v-s"), t(246, 70, "the results, finds the records", "v-s"), t(246, 88, "and structures them", "v-s")]
+    b += [arrow(335, 128, 335, 158, n)]
+    b += [rect(0, 160, 440, 84, "v-card-ink", 8), t(16, 184, "AT HEVO", "v-m"),
+          t(16, 210, "35+ new sources in under 3 months", "v-t"), t(16, 230, "200+ live customer pipelines, no engineering work per source", "v-s")]
+    b += [arrow(220, 248, 220, 272, n)]
+    b += [rect(0, 274, 440, 84, "v-card", 8), t(16, 298, "AT NEXLA", "v-m"),
+          t(16, 324, "A config layer on top of the connector", "v-t"), t(16, 344, "New source launches: about 3 weeks to under 2 days", "v-s")]
+    return wrap(n, 362, "One connector for any REST API",
+                "The user supplies a URL, auth, pagination and records path. The generic REST engine authenticates, pages through the results, finds the records and structures them. At Hevo this gave 35+ new sources in under 3 months and 200+ live customer pipelines. At Nexla, a config layer on top cut new source launches from about 3 weeks to under 2 days.", b)
 
 
 def handoff():
@@ -115,7 +117,7 @@ def handoff():
 
 def main():
     OUT.mkdir(exist_ok=True)
-    for name, fn in [("v-axiamatic", axiamatic), ("v-ask-ax", ask_ax), ("v-hevo", hevo), ("v-handoff", handoff)]:
+    for name, fn in [("v-layers", layers), ("v-ask-ax", ask_ax), ("v-connector", connector), ("v-handoff", handoff)]:
         (OUT / f"{name}.svg").write_text(fn(), encoding="utf-8")
 
 

@@ -35,15 +35,13 @@ A large program produces a lot of signals. A leader needs to know which ones nee
 
 **What it changed.** The dashboard stopped being the core. AI insights with recommended actions took its place.
 
-{{figure:v-axiamatic|Notice: the feed leads with what needs a leader, and ends in an action, not a report. A schematic, not a product screenshot.}}
-
 ### 2. Build in layers, in a fixed order
 
 **The call.** Source Integrations, then a Metrics Library, then Automated Pulsing, then AI insights with recommended actions, then Ask AX on top.
 
 **What it changed.** AI insights sit on top of the Metrics Library, not directly on tool data. Ask AX sits on top of the insights.
 
-{{figure:platform-layers|Notice: data enters at layer 1 and a leader acts on what comes out of the last. A schematic of the AIM layers.}}
+{{figure:v-layers|Notice: data enters at the first layer, and a leader acts on what comes out of the last. A schematic of the AIM layers, not a product screenshot.}}
 
 1. **Source Integrations** connect to the customer's tools and pull data in.
 2. **Metrics Library** standardises that data into metrics.

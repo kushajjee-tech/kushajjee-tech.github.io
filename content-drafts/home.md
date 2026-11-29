@@ -4,16 +4,7 @@ headline: I turn AI into products enterprises trust enough to act on.
 subline: Engineer by training, 4+ years in product. First PM at Axiamatic, where I led the pivot to an AI-first platform. Before that, Hevo Data, owning integrations from 100 to 1,000+ customers.
 cta: View selected work
 resume_label: Resume ↗
-
-# proof
-## 3 of 5
-caption: paying accounts managed, including the $250K/yr largest
-## 25% → 65%+
-caption: source connection rate, in two quarters
-## ~3 wks → <2 days
-caption: to launch a new data source (Nexla)
-## 52/52
-caption: auto-approved mappings correct, on a 60-account gold set
+portrait_alt: Portrait of Kushaj Agarwal
 
 # work
 heading: Selected work
@@ -24,8 +15,8 @@ title: Pivoting a CISO dashboard into an AI-first platform
 summary: AIM flags what needs a leader's intervention and lets them take the next step from inside the platform. I led the pivot and owned implementation end to end.
 metric: 3 of 5 paying accounts managed, incl. the $250K/yr largest
 href: /work/ai-insights-platform/
-visual: v-axiamatic
-notice: Notice: the feed leads with what needs a leader, and ends in an action, not a report.
+visual: v-layers
+notice: Notice: data enters at the first layer, and a leader acts on what comes out of the last.
 
 ## 02
 eyebrow: Axiamatic · Ask AX
@@ -39,11 +30,11 @@ notice: Notice: the fix wasn't changing the recommendations. It was showing thei
 ## 03
 eyebrow: Hevo Data → Nexla · Product Manager
 title: One connector for any REST API
-summary: One connector pulls from any REST API without engineering work per source: 35+ sources in under 3 months, 200+ live pipelines. I also owned the connection rate.
-metric: 25% → 65%+ source connection rate in two quarters
+summary: One connector pulls from any REST API without engineering work per source. At Nexla, a config layer on top cut new source launches from ~3 weeks to under 2 days.
+metric: 35+ sources in under 3 months · 200+ live pipelines
 href: /work/rest-api-connector/
-visual: v-hevo
-notice: Notice: two points only, the start and the end of two quarters.
+visual: v-connector
+notice: Notice: the user supplies four inputs, and the engine does the rest.
 
 ## 04
 eyebrow: Independent build · Agentic AI
@@ -76,7 +67,6 @@ links: Try it ↗|https://handoff-kushaj.vercel.app/ ; Code ↗|https://github.c
 
 # experience
 heading: Experience
-avatar_alt: Portrait of Kushaj Agarwal
 
 ## Dec 2025 – Feb 2026
 role: Product Management Consultant
@@ -93,7 +83,7 @@ href: /work/ai-insights-platform/
 ## Sep 2021 – Jun 2023
 role: Associate Product Manager
 company: Hevo Data
-result: Owned source integrations from ~100 to 1,000+ customers. Raised source connection rate from 25% to 65%+.
+result: Owned source integrations from ~100 to 1,000+ customers. Shipped 7+ capabilities adopted by 35+ of the top 70 paying customers.
 href: /work/rest-api-connector/
 
 ## Jan 2019 – Mar 2021
@@ -117,9 +107,9 @@ link: Read the Ask AX story →|/work/ask-ax/#trust
 text: I tested visual, text and voice prototypes with customers before choosing Ask AX's format.
 link: See how I decided →|/work/ask-ax/#decisions
 
-## Fix the first step first.
-text: If a source can't connect, there's no pipeline and no usage, so I owned the connection rate.
-link: Read the connection-rate story →|/work/rest-api-connector/#connections
+## Start generic, then go native where usage proves it.
+text: One connector for any REST API unblocked long-tail sources, and its usage showed which ones deserved native connectors.
+link: Read the connector story →|/work/rest-api-connector/#generic
 
 # footer
 outside: I host meditation retreats.
