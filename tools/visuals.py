@@ -63,56 +63,72 @@ def layers():
 
 
 def ask_ax():
+    """Before/after: the same recommendation, with and without a visible source."""
     n, b = "v-ask-ax", []
-    b += [rect(0, 0, 200, 92, "v-card", 8), t(16, 24, "MY ASSUMPTION", "v-m"),
-          t(16, 52, "Recommendations are", "v-s v-strike"), t(16, 70, "too granular.", "v-s v-strike")]
-    b += [rect(240, 0, 200, 92, "v-card-acc", 8), t(256, 24, "WHAT USERS SHOWED", "v-ma"),
-          t(256, 52, "They couldn't see where", "v-t"), t(256, 70, "each one came from.", "v-t")]
-    b += [arrow(204, 46, 236, 46, n)]
-    b += [arrow(340, 96, 340, 142, n), t(330, 124, "The fix: show the source", "v-m", "end")]
-    b += [rect(0, 148, 440, 132, "v-card", 8), t(16, 172, "RECOMMENDATION", "v-m"),
-          t(16, 198, "Recommended next step", "v-t")]
-    b += [rect(16, 212, 188, 28, "v-chip", 14), t(30, 230, "Cited: underlying data ↗", "v-ma")]
-    b += [t(16, 264, "Each recommendation links to the data behind it.", "v-s")]
-    return wrap(n, 296, "Assumption versus finding",
-                "My assumption was that recommendations were too granular. Talking to users showed they couldn't see where each one came from. The fix was a citation on each recommendation, linking it to the underlying data.", b)
+    b += [t(0, 14, "BEFORE", "v-m"), t(240, 14, "AFTER", "v-ma")]
+    b += [rect(0, 26, 200, 122, "v-card", 8), t(16, 54, "Recommendation", "v-t"),
+          rect(16, 70, 168, 44, "v-ext", 8), t(100, 97, "No visible source", "v-s", "middle")]
+    b += [rect(240, 26, 200, 122, "v-card-acc", 8), t(256, 54, "Recommendation", "v-t"),
+          rect(252, 70, 176, 44, "v-chip", 22), t(340, 97, "Cited: underlying data ↗", "v-chip-t", "middle")]
+    b += [arrow(100, 152, 100, 180, n), arrow(340, 152, 340, 180, n)]
+    b += [rect(0, 184, 200, 40, "v-row", 20), t(100, 209, "Executives don't act", "v-s", "middle")]
+    b += [rect(240, 184, 200, 40, "v-btn", 20), t(340, 209, "Leaders act", "v-on", "middle")]
+    b += [f'<line class="v-grid" x1="0" y1="250" x2="440" y2="250"/>']
+    b += [t(0, 274, "MY ASSUMPTION", "v-m"), t(0, 294, "The recommendations were too granular.", "v-s v-strike")]
+    b += [t(0, 324, "WHAT USERS SHOWED", "v-ma"), t(0, 344, "They couldn't see where each one came from.", "v-t")]
+    return wrap(n, 356, "The same recommendation, before and after citations",
+                "Before: a recommendation with no visible source, and executives don't act. After: the same recommendation with a citation to the underlying data, and leaders act. My assumption was that recommendations were too granular. Users showed they couldn't see where each one came from.", b)
 
 
 def connector():
+    """Fan-in / fan-out: many sources, one generic connector, many pipelines."""
     n, b = "v-connector", []
-    b += [rect(0, 0, 190, 124, "v-card", 8), t(16, 24, "YOU SUPPLY", "v-m")]
-    for i, line in enumerate(["URL", "Auth", "Pagination", "Records path"]):
-        b.append(t(16, 52 + i * 20, line, "v-t"))
-    b += [arrow(196, 62, 226, 62, n)]
-    b += [rect(230, 0, 210, 124, "v-card-acc", 8), t(246, 24, "GENERIC REST ENGINE", "v-ma"),
-          t(246, 52, "Authenticates, pages through", "v-s"), t(246, 70, "the results, finds the records", "v-s"), t(246, 88, "and structures them", "v-s")]
-    b += [arrow(335, 128, 335, 158, n)]
-    b += [rect(0, 160, 440, 84, "v-card-ink", 8), t(16, 184, "AT HEVO", "v-m"),
-          t(16, 210, "35+ new sources in under 3 months", "v-t"), t(16, 230, "200+ live customer pipelines, no engineering work per source", "v-s")]
-    b += [arrow(220, 248, 220, 272, n)]
-    b += [rect(0, 274, 440, 84, "v-card", 8), t(16, 298, "AT NEXLA", "v-m"),
-          t(16, 324, "A config layer on top of the connector", "v-t"), t(16, 344, "New source launches: about 3 weeks to under 2 days", "v-s")]
-    return wrap(n, 362, "One connector for any REST API",
-                "The user supplies a URL, auth, pagination and records path. The generic REST engine authenticates, pages through the results, finds the records and structures them. At Hevo this gave 35+ new sources in under 3 months and 200+ live customer pipelines. At Nexla, a config layer on top cut new source launches from about 3 weeks to under 2 days.", b)
+    ys = [8 + i * 24 for i in range(8)]
+    for y in ys:
+        b.append(rect(0, y, 92, 18, "v-pill", 9))
+    hub_y0, hub_y1 = 20, 172
+    for i, y in enumerate(ys):
+        ty = hub_y0 + 8 + i * (hub_y1 - hub_y0 - 16) / 7
+        b.append(f'<line class="v-fan" x1="92" y1="{y + 9}" x2="192" y2="{round(ty, 1)}"/>')
+    b += [t(0, 214, "35+ new sources", "v-t"), t(0, 232, "in under 3 months", "v-s")]
+    b += [rect(192, hub_y0, 120, hub_y1 - hub_y0, "v-card-acc", 10), t(252, 70, "ONE GENERIC", "v-ma", "middle"),
+          t(252, 94, "REST", "v-t", "middle"), t(252, 114, "connector", "v-t", "middle"),
+          t(252, 146, "URL · Auth", "v-s", "middle"), t(252, 162, "Pagination · Path", "v-s", "middle")]
+    bars = [8 + i * 24 for i in range(8)]
+    for i, y in enumerate(bars):
+        ty = hub_y0 + 8 + i * (hub_y1 - hub_y0 - 16) / 7
+        b.append(f'<line class="v-fan" x1="312" y1="{round(ty, 1)}" x2="392" y2="{y + 9}"/>')
+        b.append(rect(392, y, 48, 18, "v-bar-acc", 9))
+    b += [t(440, 214, "200+ live", "v-t", "end"), t(440, 232, "customer pipelines", "v-s", "end")]
+    b += [rect(0, 258, 440, 62, "v-card", 8), t(16, 282, "AT NEXLA", "v-m"),
+          t(16, 306, "A config layer on top: ~3 weeks to under 2 days", "v-s")]
+    return wrap(n, 330, "Many sources, one generic REST connector",
+                "At Hevo, one generic REST connector took in 35+ new sources in under 3 months and fed 200+ live customer pipelines. The user supplies a URL, auth, pagination and a records path. At Nexla, a config layer on top cut new source launches from about 3 weeks to under 2 days.", b)
 
 
 def handoff():
+    """Three lanes through a policy gate: what the model proposes versus what code lets through."""
     n, b = "v-handoff", []
-    b += [rect(0, 0, 300, 92, "v-card-acc", 8), t(16, 24, "MODEL", "v-ma"),
-          t(16, 52, "Proposes: builds the playbook,", "v-t"), t(16, 72, "plans each dry-run case", "v-t")]
-    b += [arrow(150, 94, 150, 126, n)]
-    b += [rect(0, 128, 300, 136, "v-card-ink", 8), t(16, 152, "POLICY LAYER · CODE", "v-m"),
-          t(16, 180, "Hard stops", "v-t"),
-          t(16, 202, "Fraud or security stop → forced to", "v-s"), t(16, 220, "“waiting”, handed to a named person", "v-s"),
-          t(16, 244, "Refuses a teach that skips a stop", "v-s")]
-    b += [arrow(150, 266, 150, 298, n)]
-    b += [rect(0, 300, 300, 88, "v-card", 8), t(16, 324, "ACTION", "v-m"),
-          t(16, 350, "Done · Draft · Waiting · Needs you", "v-t"), t(16, 370, "Dry run: nothing touches real systems", "v-s")]
-    for i, line in enumerate(["The model", "can't override", "a hard stop."]):
-        b.append(t(322, 190 + i * 18, line, "v-s"))
-    b.append(f'<line class="v-line" x1="304" y1="196" x2="318" y2="196"/>')
-    return wrap(n, 404, "Handoff: model, policy layer, action",
-                "The model proposes. A policy layer in code enforces hard stops for fraud and security: the case is forced to waiting and handed to a named person, and a teach that skips a stop is refused. Then the action: done, draft, waiting or needs you.", b)
+    lanes = [(24, "ROUTINE CASE", "Done, draft, or needs you", None, False),
+             (100, "FRAUD OR SECURITY STOP", "Waiting", "Handed to the named person", True),
+             (176, "A TEACH THAT SKIPS A STOP", "Refused", "Playbook left as it was", True)]
+    b += [rect(0, 24, 92, 218, "v-card-acc", 8), t(12, 50, "MODEL", "v-ma"), t(12, 80, "Proposes", "v-t"),
+          t(12, 100, "an outcome", "v-s"), t(12, 118, "for each", "v-s"), t(12, 136, "case", "v-s")]
+    b += [rect(160, 24, 30, 218, "v-card-ink", 6)]
+    b.append(f'<text class="v-m" transform="rotate(-90 175 133)" x="175" y="137" text-anchor="middle">POLICY LAYER · CODE</text>')
+    for y, tag, title, sub, rerouted in lanes:
+        cy = y + 33
+        b.append(f'<line class="v-line" x1="94" y1="{cy}" x2="158" y2="{cy}" marker-end="url(#ah-{n})"/>')
+        cls = "v-line-d" if rerouted else "v-line"
+        b.append(f'<line class="{cls}" x1="192" y1="{cy}" x2="214" y2="{cy}" marker-end="url(#ah-{n})"/>')
+        b.append(rect(216, y, 224, 66, "v-card" if not rerouted else "v-card-ink", 8))
+        b += [t(230, y + 22, tag, "v-m"), t(230, y + 44, title, "v-t")]
+        if sub:
+            b.append(t(230, y + 60, sub, "v-s"))
+    b += [f'<line class="v-line" x1="0" y1="274" x2="28" y2="274"/>', t(36, 278, "Passes through", "v-m"),
+          f'<line class="v-line-d" x1="180" y1="274" x2="208" y2="274"/>', t(216, 278, "Rerouted by code", "v-m")]
+    return wrap(n, 292, "What the model proposes versus what code lets through",
+                "The model proposes an outcome for each case. The policy layer is code. A routine case passes through and ends as done, draft or needs you. A fraud or security stop is forced to waiting and handed to the person the stop names. A teach that skips a hard stop is refused and the playbook is left as it was.", b)
 
 
 def main():

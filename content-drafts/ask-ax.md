@@ -61,7 +61,7 @@ So I talked to users. They didn't trust the recommendations, because they couldn
 
 **What it changed.** Leaders began acting on the recommendations.
 
-{{figure:v-ask-ax|Notice: the fix wasn't changing the recommendations. It was showing their source. A schematic, not a product screenshot.}}
+{{figure:v-ask-ax|Notice: the only difference between the two cards is the source. A schematic, not a product screenshot.}}
 
 ### 4. Measure whether people act, not only whether they like it
 

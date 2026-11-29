@@ -51,7 +51,7 @@ The refund sample shows it. Finance says refunds only within 30 days, no excepti
 
 **What it changed.** A taught answer can never turn a fraud or security stop into "done". If a teach asks the agent to skip or weaken a hard stop, it is refused and the playbook is left as it was.
 
-{{figure:v-handoff|Notice: the model proposes, and the policy layer in code has the last word on hard stops. A schematic of the architecture.}}
+{{figure:v-handoff|Notice: only the routine case passes straight through. The other two are rerouted by code. A schematic of the architecture.}}
 
 ### 3. Prove it before you trust it
 

@@ -270,3 +270,10 @@ a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness:
   .hero-sub { grid-column: 1 / span 7; }
   .hero-photo { grid-column: 10 / span 3; grid-row: 1 / span 4; justify-self: end; align-self: start; width: min(100%, 280px); height: auto; aspect-ratio: 1; margin: 0; }
 }
+.v-pill { fill: var(--surface); stroke: var(--rule-strong); stroke-width: 1; }
+.v-bar-acc { fill: var(--accent); }
+.v-fan { stroke: var(--rule-strong); stroke-width: 1.2; fill: none; }
+.v-on { font: 600 13px var(--sans); fill: var(--on-accent); }
+.v-line-d { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; fill: none; }
+svg[role="img"] { overflow: visible; }
+.v-chip-t { font: 500 10.5px var(--mono); fill: var(--accent); }

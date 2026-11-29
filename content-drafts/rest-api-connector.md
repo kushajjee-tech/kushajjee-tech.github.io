@@ -41,7 +41,7 @@ The user supplies four things. The engine handles the rest.
 | Pagination | How the API pages through results |
 | Records path | Where the records sit in the response |
 
-{{figure:v-connector|Notice: the user supplies four inputs, and the engine does the rest. A schematic, not a product screenshot.}}
+{{figure:v-connector|Notice: many sources fan in to one connector, and the user supplies only four inputs. A schematic, not a product screenshot.}}
 
 **What it changed.**
 

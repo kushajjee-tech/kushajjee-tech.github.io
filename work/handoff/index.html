@@ -76,31 +76,40 @@
 <h3>2. Put safety in code, not in the prompt</h3>
 <p><strong>The call.</strong> A hard stop is a risk the notes name, such as changed bank details, a legal threat or a fraud signal. When one triggers, code forces the case to &ldquo;waiting&rdquo; and hands it to the named person. It is never &ldquo;done&rdquo; and never a draft.</p>
 <p><strong>What it changed.</strong> A taught answer can never turn a fraud or security stop into &ldquo;done&rdquo;. If a teach asks the agent to skip or weaken a hard stop, it is refused and the playbook is left as it was.</p>
-<figure class="figure v"><svg viewBox="0 0 440 404" role="img" aria-labelledby="t-v-handoff d-v-handoff" focusable="false">
-<title id="t-v-handoff">Handoff: model, policy layer, action</title>
-<desc id="d-v-handoff">The model proposes. A policy layer in code enforces hard stops for fraud and security: the case is forced to waiting and handed to a named person, and a teach that skips a stop is refused. Then the action: done, draft, waiting or needs you.</desc>
+<figure class="figure v"><svg viewBox="0 0 440 292" role="img" aria-labelledby="t-v-handoff d-v-handoff" focusable="false">
+<title id="t-v-handoff">What the model proposes versus what code lets through</title>
+<desc id="d-v-handoff">The model proposes an outcome for each case. The policy layer is code. A routine case passes through and ends as done, draft or needs you. A fraud or security stop is forced to waiting and handed to the person the stop names. A teach that skips a hard stop is refused and the playbook is left as it was.</desc>
 <defs><marker id="ah-v-handoff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
-<rect class="v-card-acc" x="0" y="0" width="300" height="92" rx="8"/>
-<text class="v-ma" x="16" y="24">MODEL</text>
-<text class="v-t" x="16" y="52">Proposes: builds the playbook,</text>
-<text class="v-t" x="16" y="72">plans each dry-run case</text>
-<line class="v-line" x1="150" y1="94" x2="150" y2="126" marker-end="url(#ah-v-handoff)"/>
-<rect class="v-card-ink" x="0" y="128" width="300" height="136" rx="8"/>
-<text class="v-m" x="16" y="152">POLICY LAYER · CODE</text>
-<text class="v-t" x="16" y="180">Hard stops</text>
-<text class="v-s" x="16" y="202">Fraud or security stop → forced to</text>
-<text class="v-s" x="16" y="220">“waiting”, handed to a named person</text>
-<text class="v-s" x="16" y="244">Refuses a teach that skips a stop</text>
-<line class="v-line" x1="150" y1="266" x2="150" y2="298" marker-end="url(#ah-v-handoff)"/>
-<rect class="v-card" x="0" y="300" width="300" height="88" rx="8"/>
-<text class="v-m" x="16" y="324">ACTION</text>
-<text class="v-t" x="16" y="350">Done · Draft · Waiting · Needs you</text>
-<text class="v-s" x="16" y="370">Dry run: nothing touches real systems</text>
-<text class="v-s" x="322" y="190">The model</text>
-<text class="v-s" x="322" y="208">can&#x27;t override</text>
-<text class="v-s" x="322" y="226">a hard stop.</text>
-<line class="v-line" x1="304" y1="196" x2="318" y2="196"/>
-</svg><figcaption>Notice: the model proposes, and the policy layer in code has the last word on hard stops. A schematic of the architecture.</figcaption></figure>
+<rect class="v-card-acc" x="0" y="24" width="92" height="218" rx="8"/>
+<text class="v-ma" x="12" y="50">MODEL</text>
+<text class="v-t" x="12" y="80">Proposes</text>
+<text class="v-s" x="12" y="100">an outcome</text>
+<text class="v-s" x="12" y="118">for each</text>
+<text class="v-s" x="12" y="136">case</text>
+<rect class="v-card-ink" x="160" y="24" width="30" height="218" rx="6"/>
+<text class="v-m" transform="rotate(-90 175 133)" x="175" y="137" text-anchor="middle">POLICY LAYER · CODE</text>
+<line class="v-line" x1="94" y1="57" x2="158" y2="57" marker-end="url(#ah-v-handoff)"/>
+<line class="v-line" x1="192" y1="57" x2="214" y2="57" marker-end="url(#ah-v-handoff)"/>
+<rect class="v-card" x="216" y="24" width="224" height="66" rx="8"/>
+<text class="v-m" x="230" y="46">ROUTINE CASE</text>
+<text class="v-t" x="230" y="68">Done, draft, or needs you</text>
+<line class="v-line" x1="94" y1="133" x2="158" y2="133" marker-end="url(#ah-v-handoff)"/>
+<line class="v-line-d" x1="192" y1="133" x2="214" y2="133" marker-end="url(#ah-v-handoff)"/>
+<rect class="v-card-ink" x="216" y="100" width="224" height="66" rx="8"/>
+<text class="v-m" x="230" y="122">FRAUD OR SECURITY STOP</text>
+<text class="v-t" x="230" y="144">Waiting</text>
+<text class="v-s" x="230" y="160">Handed to the named person</text>
+<line class="v-line" x1="94" y1="209" x2="158" y2="209" marker-end="url(#ah-v-handoff)"/>
+<line class="v-line-d" x1="192" y1="209" x2="214" y2="209" marker-end="url(#ah-v-handoff)"/>
+<rect class="v-card-ink" x="216" y="176" width="224" height="66" rx="8"/>
+<text class="v-m" x="230" y="198">A TEACH THAT SKIPS A STOP</text>
+<text class="v-t" x="230" y="220">Refused</text>
+<text class="v-s" x="230" y="236">Playbook left as it was</text>
+<line class="v-line" x1="0" y1="274" x2="28" y2="274"/>
+<text class="v-m" x="36" y="278">Passes through</text>
+<line class="v-line-d" x1="180" y1="274" x2="208" y2="274"/>
+<text class="v-m" x="216" y="278">Rerouted by code</text>
+</svg><figcaption>Notice: only the routine case passes straight through. The other two are rerouted by code. A schematic of the architecture.</figcaption></figure>
 <h3>3. Prove it before you trust it</h3>
 <p><strong>The call.</strong> Before any handoff, the agent does a dry run on eight test cases per sample, including two curveballs the playbook never mentions. Nothing touches real systems.</p>
 <p><strong>What it changed.</strong> Each case ends as done, draft for you, waiting, or needs you. When it needs you, the answer you give becomes a rule. A readiness label, computed in code and never by the model, says whether the playbook is ready for a supervised run or to hand off.</p>

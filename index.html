@@ -108,28 +108,32 @@
 <p class="work-metric">Root cause in minutes</p>
 <div class="work-links"><a class="lnk" href="/work/ask-ax/">Read case study &rarr;</a></div>
 </div>
-<figure class="work-visual visual"><svg viewBox="0 0 440 296" role="img" aria-labelledby="t-v-ask-ax d-v-ask-ax" focusable="false">
-<title id="t-v-ask-ax">Assumption versus finding</title>
-<desc id="d-v-ask-ax">My assumption was that recommendations were too granular. Talking to users showed they couldn&#x27;t see where each one came from. The fix was a citation on each recommendation, linking it to the underlying data.</desc>
+<figure class="work-visual visual"><svg viewBox="0 0 440 356" role="img" aria-labelledby="t-v-ask-ax d-v-ask-ax" focusable="false">
+<title id="t-v-ask-ax">The same recommendation, before and after citations</title>
+<desc id="d-v-ask-ax">Before: a recommendation with no visible source, and executives don&#x27;t act. After: the same recommendation with a citation to the underlying data, and leaders act. My assumption was that recommendations were too granular. Users showed they couldn&#x27;t see where each one came from.</desc>
 <defs><marker id="ah-v-ask-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
-<rect class="v-card" x="0" y="0" width="200" height="92" rx="8"/>
-<text class="v-m" x="16" y="24">MY ASSUMPTION</text>
-<text class="v-s v-strike" x="16" y="52">Recommendations are</text>
-<text class="v-s v-strike" x="16" y="70">too granular.</text>
-<rect class="v-card-acc" x="240" y="0" width="200" height="92" rx="8"/>
-<text class="v-ma" x="256" y="24">WHAT USERS SHOWED</text>
-<text class="v-t" x="256" y="52">They couldn&#x27;t see where</text>
-<text class="v-t" x="256" y="70">each one came from.</text>
-<line class="v-line" x1="204" y1="46" x2="236" y2="46" marker-end="url(#ah-v-ask-ax)"/>
-<line class="v-line" x1="340" y1="96" x2="340" y2="142" marker-end="url(#ah-v-ask-ax)"/>
-<text class="v-m" x="330" y="124" text-anchor="end">The fix: show the source</text>
-<rect class="v-card" x="0" y="148" width="440" height="132" rx="8"/>
-<text class="v-m" x="16" y="172">RECOMMENDATION</text>
-<text class="v-t" x="16" y="198">Recommended next step</text>
-<rect class="v-chip" x="16" y="212" width="188" height="28" rx="14"/>
-<text class="v-ma" x="30" y="230">Cited: underlying data ↗</text>
-<text class="v-s" x="16" y="264">Each recommendation links to the data behind it.</text>
-</svg><figcaption>Notice: the fix wasn’t changing the recommendations. It was showing their source.</figcaption></figure>
+<text class="v-m" x="0" y="14">BEFORE</text>
+<text class="v-ma" x="240" y="14">AFTER</text>
+<rect class="v-card" x="0" y="26" width="200" height="122" rx="8"/>
+<text class="v-t" x="16" y="54">Recommendation</text>
+<rect class="v-ext" x="16" y="70" width="168" height="44" rx="8"/>
+<text class="v-s" x="100" y="97" text-anchor="middle">No visible source</text>
+<rect class="v-card-acc" x="240" y="26" width="200" height="122" rx="8"/>
+<text class="v-t" x="256" y="54">Recommendation</text>
+<rect class="v-chip" x="252" y="70" width="176" height="44" rx="22"/>
+<text class="v-chip-t" x="340" y="97" text-anchor="middle">Cited: underlying data ↗</text>
+<line class="v-line" x1="100" y1="152" x2="100" y2="180" marker-end="url(#ah-v-ask-ax)"/>
+<line class="v-line" x1="340" y1="152" x2="340" y2="180" marker-end="url(#ah-v-ask-ax)"/>
+<rect class="v-row" x="0" y="184" width="200" height="40" rx="20"/>
+<text class="v-s" x="100" y="209" text-anchor="middle">Executives don&#x27;t act</text>
+<rect class="v-btn" x="240" y="184" width="200" height="40" rx="20"/>
+<text class="v-on" x="340" y="209" text-anchor="middle">Leaders act</text>
+<line class="v-grid" x1="0" y1="250" x2="440" y2="250"/>
+<text class="v-m" x="0" y="274">MY ASSUMPTION</text>
+<text class="v-s v-strike" x="0" y="294">The recommendations were too granular.</text>
+<text class="v-ma" x="0" y="324">WHAT USERS SHOWED</text>
+<text class="v-t" x="0" y="344">They couldn&#x27;t see where each one came from.</text>
+</svg><figcaption>Notice: the only difference between the two cards is the source.</figcaption></figure>
 </li>
 <li class="work-row grid reveal">
 <div class="work-text">
@@ -139,33 +143,56 @@
 <p class="work-metric">35+ sources in under 3 months · 200+ live pipelines</p>
 <div class="work-links"><a class="lnk" href="/work/rest-api-connector/">Read case study &rarr;</a></div>
 </div>
-<figure class="work-visual visual"><svg viewBox="0 0 440 362" role="img" aria-labelledby="t-v-connector d-v-connector" focusable="false">
-<title id="t-v-connector">One connector for any REST API</title>
-<desc id="d-v-connector">The user supplies a URL, auth, pagination and records path. The generic REST engine authenticates, pages through the results, finds the records and structures them. At Hevo this gave 35+ new sources in under 3 months and 200+ live customer pipelines. At Nexla, a config layer on top cut new source launches from about 3 weeks to under 2 days.</desc>
+<figure class="work-visual visual"><svg viewBox="0 0 440 330" role="img" aria-labelledby="t-v-connector d-v-connector" focusable="false">
+<title id="t-v-connector">Many sources, one generic REST connector</title>
+<desc id="d-v-connector">At Hevo, one generic REST connector took in 35+ new sources in under 3 months and fed 200+ live customer pipelines. The user supplies a URL, auth, pagination and a records path. At Nexla, a config layer on top cut new source launches from about 3 weeks to under 2 days.</desc>
 <defs><marker id="ah-v-connector" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
-<rect class="v-card" x="0" y="0" width="190" height="124" rx="8"/>
-<text class="v-m" x="16" y="24">YOU SUPPLY</text>
-<text class="v-t" x="16" y="52">URL</text>
-<text class="v-t" x="16" y="72">Auth</text>
-<text class="v-t" x="16" y="92">Pagination</text>
-<text class="v-t" x="16" y="112">Records path</text>
-<line class="v-line" x1="196" y1="62" x2="226" y2="62" marker-end="url(#ah-v-connector)"/>
-<rect class="v-card-acc" x="230" y="0" width="210" height="124" rx="8"/>
-<text class="v-ma" x="246" y="24">GENERIC REST ENGINE</text>
-<text class="v-s" x="246" y="52">Authenticates, pages through</text>
-<text class="v-s" x="246" y="70">the results, finds the records</text>
-<text class="v-s" x="246" y="88">and structures them</text>
-<line class="v-line" x1="335" y1="128" x2="335" y2="158" marker-end="url(#ah-v-connector)"/>
-<rect class="v-card-ink" x="0" y="160" width="440" height="84" rx="8"/>
-<text class="v-m" x="16" y="184">AT HEVO</text>
-<text class="v-t" x="16" y="210">35+ new sources in under 3 months</text>
-<text class="v-s" x="16" y="230">200+ live customer pipelines, no engineering work per source</text>
-<line class="v-line" x1="220" y1="248" x2="220" y2="272" marker-end="url(#ah-v-connector)"/>
-<rect class="v-card" x="0" y="274" width="440" height="84" rx="8"/>
-<text class="v-m" x="16" y="298">AT NEXLA</text>
-<text class="v-t" x="16" y="324">A config layer on top of the connector</text>
-<text class="v-s" x="16" y="344">New source launches: about 3 weeks to under 2 days</text>
-</svg><figcaption>Notice: the user supplies four inputs, and the engine does the rest.</figcaption></figure>
+<rect class="v-pill" x="0" y="8" width="92" height="18" rx="9"/>
+<rect class="v-pill" x="0" y="32" width="92" height="18" rx="9"/>
+<rect class="v-pill" x="0" y="56" width="92" height="18" rx="9"/>
+<rect class="v-pill" x="0" y="80" width="92" height="18" rx="9"/>
+<rect class="v-pill" x="0" y="104" width="92" height="18" rx="9"/>
+<rect class="v-pill" x="0" y="128" width="92" height="18" rx="9"/>
+<rect class="v-pill" x="0" y="152" width="92" height="18" rx="9"/>
+<rect class="v-pill" x="0" y="176" width="92" height="18" rx="9"/>
+<line class="v-fan" x1="92" y1="17" x2="192" y2="28.0"/>
+<line class="v-fan" x1="92" y1="41" x2="192" y2="47.4"/>
+<line class="v-fan" x1="92" y1="65" x2="192" y2="66.9"/>
+<line class="v-fan" x1="92" y1="89" x2="192" y2="86.3"/>
+<line class="v-fan" x1="92" y1="113" x2="192" y2="105.7"/>
+<line class="v-fan" x1="92" y1="137" x2="192" y2="125.1"/>
+<line class="v-fan" x1="92" y1="161" x2="192" y2="144.6"/>
+<line class="v-fan" x1="92" y1="185" x2="192" y2="164.0"/>
+<text class="v-t" x="0" y="214">35+ new sources</text>
+<text class="v-s" x="0" y="232">in under 3 months</text>
+<rect class="v-card-acc" x="192" y="20" width="120" height="152" rx="10"/>
+<text class="v-ma" x="252" y="70" text-anchor="middle">ONE GENERIC</text>
+<text class="v-t" x="252" y="94" text-anchor="middle">REST</text>
+<text class="v-t" x="252" y="114" text-anchor="middle">connector</text>
+<text class="v-s" x="252" y="146" text-anchor="middle">URL · Auth</text>
+<text class="v-s" x="252" y="162" text-anchor="middle">Pagination · Path</text>
+<line class="v-fan" x1="312" y1="28.0" x2="392" y2="17"/>
+<rect class="v-bar-acc" x="392" y="8" width="48" height="18" rx="9"/>
+<line class="v-fan" x1="312" y1="47.4" x2="392" y2="41"/>
+<rect class="v-bar-acc" x="392" y="32" width="48" height="18" rx="9"/>
+<line class="v-fan" x1="312" y1="66.9" x2="392" y2="65"/>
+<rect class="v-bar-acc" x="392" y="56" width="48" height="18" rx="9"/>
+<line class="v-fan" x1="312" y1="86.3" x2="392" y2="89"/>
+<rect class="v-bar-acc" x="392" y="80" width="48" height="18" rx="9"/>
+<line class="v-fan" x1="312" y1="105.7" x2="392" y2="113"/>
+<rect class="v-bar-acc" x="392" y="104" width="48" height="18" rx="9"/>
+<line class="v-fan" x1="312" y1="125.1" x2="392" y2="137"/>
+<rect class="v-bar-acc" x="392" y="128" width="48" height="18" rx="9"/>
+<line class="v-fan" x1="312" y1="144.6" x2="392" y2="161"/>
+<rect class="v-bar-acc" x="392" y="152" width="48" height="18" rx="9"/>
+<line class="v-fan" x1="312" y1="164.0" x2="392" y2="185"/>
+<rect class="v-bar-acc" x="392" y="176" width="48" height="18" rx="9"/>
+<text class="v-t" x="440" y="214" text-anchor="end">200+ live</text>
+<text class="v-s" x="440" y="232" text-anchor="end">customer pipelines</text>
+<rect class="v-card" x="0" y="258" width="440" height="62" rx="8"/>
+<text class="v-m" x="16" y="282">AT NEXLA</text>
+<text class="v-s" x="16" y="306">A config layer on top: ~3 weeks to under 2 days</text>
+</svg><figcaption>Notice: many sources fan in to one connector, and the user supplies only four inputs.</figcaption></figure>
 </li>
 <li class="work-row grid reveal">
 <div class="work-text">
@@ -175,31 +202,40 @@
 <p class="work-metric">Hard stops are enforced in code, never left to the model.</p>
 <div class="work-links"><a class="lnk" href="/work/handoff/">Read case study &rarr;</a><a class="lnk" href="https://handoff-kushaj.vercel.app/" target="_blank" rel="noopener">Try it ↗</a><a class="lnk" href="https://github.com/kushajjee-tech/handoff" target="_blank" rel="noopener">Code ↗</a></div>
 </div>
-<figure class="work-visual visual"><svg viewBox="0 0 440 404" role="img" aria-labelledby="t-v-handoff d-v-handoff" focusable="false">
-<title id="t-v-handoff">Handoff: model, policy layer, action</title>
-<desc id="d-v-handoff">The model proposes. A policy layer in code enforces hard stops for fraud and security: the case is forced to waiting and handed to a named person, and a teach that skips a stop is refused. Then the action: done, draft, waiting or needs you.</desc>
+<figure class="work-visual visual"><svg viewBox="0 0 440 292" role="img" aria-labelledby="t-v-handoff d-v-handoff" focusable="false">
+<title id="t-v-handoff">What the model proposes versus what code lets through</title>
+<desc id="d-v-handoff">The model proposes an outcome for each case. The policy layer is code. A routine case passes through and ends as done, draft or needs you. A fraud or security stop is forced to waiting and handed to the person the stop names. A teach that skips a hard stop is refused and the playbook is left as it was.</desc>
 <defs><marker id="ah-v-handoff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
-<rect class="v-card-acc" x="0" y="0" width="300" height="92" rx="8"/>
-<text class="v-ma" x="16" y="24">MODEL</text>
-<text class="v-t" x="16" y="52">Proposes: builds the playbook,</text>
-<text class="v-t" x="16" y="72">plans each dry-run case</text>
-<line class="v-line" x1="150" y1="94" x2="150" y2="126" marker-end="url(#ah-v-handoff)"/>
-<rect class="v-card-ink" x="0" y="128" width="300" height="136" rx="8"/>
-<text class="v-m" x="16" y="152">POLICY LAYER · CODE</text>
-<text class="v-t" x="16" y="180">Hard stops</text>
-<text class="v-s" x="16" y="202">Fraud or security stop → forced to</text>
-<text class="v-s" x="16" y="220">“waiting”, handed to a named person</text>
-<text class="v-s" x="16" y="244">Refuses a teach that skips a stop</text>
-<line class="v-line" x1="150" y1="266" x2="150" y2="298" marker-end="url(#ah-v-handoff)"/>
-<rect class="v-card" x="0" y="300" width="300" height="88" rx="8"/>
-<text class="v-m" x="16" y="324">ACTION</text>
-<text class="v-t" x="16" y="350">Done · Draft · Waiting · Needs you</text>
-<text class="v-s" x="16" y="370">Dry run: nothing touches real systems</text>
-<text class="v-s" x="322" y="190">The model</text>
-<text class="v-s" x="322" y="208">can&#x27;t override</text>
-<text class="v-s" x="322" y="226">a hard stop.</text>
-<line class="v-line" x1="304" y1="196" x2="318" y2="196"/>
-</svg><figcaption>Notice: the model proposes, and the policy layer in code has the last word on hard stops.</figcaption></figure>
+<rect class="v-card-acc" x="0" y="24" width="92" height="218" rx="8"/>
+<text class="v-ma" x="12" y="50">MODEL</text>
+<text class="v-t" x="12" y="80">Proposes</text>
+<text class="v-s" x="12" y="100">an outcome</text>
+<text class="v-s" x="12" y="118">for each</text>
+<text class="v-s" x="12" y="136">case</text>
+<rect class="v-card-ink" x="160" y="24" width="30" height="218" rx="6"/>
+<text class="v-m" transform="rotate(-90 175 133)" x="175" y="137" text-anchor="middle">POLICY LAYER · CODE</text>
+<line class="v-line" x1="94" y1="57" x2="158" y2="57" marker-end="url(#ah-v-handoff)"/>
+<line class="v-line" x1="192" y1="57" x2="214" y2="57" marker-end="url(#ah-v-handoff)"/>
+<rect class="v-card" x="216" y="24" width="224" height="66" rx="8"/>
+<text class="v-m" x="230" y="46">ROUTINE CASE</text>
+<text class="v-t" x="230" y="68">Done, draft, or needs you</text>
+<line class="v-line" x1="94" y1="133" x2="158" y2="133" marker-end="url(#ah-v-handoff)"/>
+<line class="v-line-d" x1="192" y1="133" x2="214" y2="133" marker-end="url(#ah-v-handoff)"/>
+<rect class="v-card-ink" x="216" y="100" width="224" height="66" rx="8"/>
+<text class="v-m" x="230" y="122">FRAUD OR SECURITY STOP</text>
+<text class="v-t" x="230" y="144">Waiting</text>
+<text class="v-s" x="230" y="160">Handed to the named person</text>
+<line class="v-line" x1="94" y1="209" x2="158" y2="209" marker-end="url(#ah-v-handoff)"/>
+<line class="v-line-d" x1="192" y1="209" x2="214" y2="209" marker-end="url(#ah-v-handoff)"/>
+<rect class="v-card-ink" x="216" y="176" width="224" height="66" rx="8"/>
+<text class="v-m" x="230" y="198">A TEACH THAT SKIPS A STOP</text>
+<text class="v-t" x="230" y="220">Refused</text>
+<text class="v-s" x="230" y="236">Playbook left as it was</text>
+<line class="v-line" x1="0" y1="274" x2="28" y2="274"/>
+<text class="v-m" x="36" y="278">Passes through</text>
+<line class="v-line-d" x1="180" y1="274" x2="208" y2="274"/>
+<text class="v-m" x="216" y="278">Rerouted by code</text>
+</svg><figcaption>Notice: only the routine case passes straight through. The other two are rerouted by code.</figcaption></figure>
 </li>
 </ol>
 </section>

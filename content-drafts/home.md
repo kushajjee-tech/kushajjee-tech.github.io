@@ -25,7 +25,7 @@ summary: I assumed the recommendations were too granular. They actually couldn't
 metric: Root cause in minutes
 href: /work/ask-ax/
 visual: v-ask-ax
-notice: Notice: the fix wasn't changing the recommendations. It was showing their source.
+notice: Notice: the only difference between the two cards is the source.
 
 ## 03
 eyebrow: Hevo Data → Nexla · Product Manager
@@ -34,7 +34,7 @@ summary: One connector pulls from any REST API without engineering work per sour
 metric: 35+ sources in under 3 months · 200+ live pipelines
 href: /work/rest-api-connector/
 visual: v-connector
-notice: Notice: the user supplies four inputs, and the engine does the rest.
+notice: Notice: many sources fan in to one connector, and the user supplies only four inputs.
 
 ## 04
 eyebrow: Independent build · Agentic AI
@@ -43,7 +43,7 @@ summary: You describe a job in your own words. Handoff builds a playbook, proves
 metric: Hard stops are enforced in code, never left to the model.
 href: /work/handoff/
 visual: v-handoff
-notice: Notice: the model proposes, and the policy layer in code has the last word on hard stops.
+notice: Notice: only the routine case passes straight through. The other two are rerouted by code.
 badge: ● Live
 links: Try it ↗|https://handoff-kushaj.vercel.app/ ; Code ↗|https://github.com/kushajjee-tech/handoff
 
