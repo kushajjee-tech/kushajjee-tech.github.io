@@ -32,7 +32,7 @@ GITHUB = "https://github.com/kushajjee-tech"
 RESUME = "https://tinyurl.com/KushajAgarwal1"
 SITE = "Kushaj Agarwal"
 OG_IMAGE = f"{BASE}/assets/img/og.png"
-OG_ALT = "Kushaj Agarwal. I turn AI into products enterprises trust enough to act on."
+OG_ALT = "Kushaj Agarwal. I build AI products enterprise leaders trust enough to act on."
 CASES = ["ai-insights-platform", "ask-ax", "rest-api-connector", "handoff"]
 TODAY = date.today().isoformat()
 
@@ -231,7 +231,7 @@ def build_home(d):
 </li>""")
 
     title = "Kushaj Agarwal | Product Manager, Agentic AI & Data Platforms"
-    desc = ("Product manager in Bangalore. I turn AI into products enterprises trust enough to act on: "
+    desc = ("Product manager in Bangalore. I build AI products enterprise leaders trust enough to act on: "
             "0→1 in agentic AI and data integration. First PM at Axiamatic, previously Hevo Data.")
     person = {
         "@context": "https://schema.org", "@type": "Person", "name": SITE, "jobTitle": "Product Manager",

@@ -1,6 +1,6 @@
 # hero
 eyebrow: Product Manager · Agentic AI & Data Platforms · Bangalore
-headline: I turn AI into products enterprises trust enough to act on.
+headline: I build AI products enterprise leaders trust enough to act on.
 subline: Engineer by training, 4+ years in product. First PM at Axiamatic, where I led the pivot to an AI-first platform. Before that, Hevo Data, owning integrations from 100 to 1,000+ customers.
 cta: View selected work
 resume_label: Resume ↗
