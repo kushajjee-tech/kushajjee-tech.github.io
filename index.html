@@ -2,619 +2,217 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kushaj Agarwal, AI Product Manager</title>
-<meta name="description" content="Kushaj Agarwal builds 0-to-1 B2B products: AI platforms and the data plumbing under them.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<style>
-:root {
-  --paper: #FFFFFF;
-  --ink: #000000;
-  --muted: #555555;
-  --rule: #000000;
-  --hair: #DDDDDD;
-  --box: #FFFFFF;
-  --serif: "EB Garamond", Garamond, "Times New Roman", serif;
-  --sans: "Lato", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  color-scheme: light;
-  box-sizing: border-box;
-  padding-top: env(safe-area-inset-top, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --paper: #000000; --ink: #FFFFFF; --muted: #AAAAAA; --rule: #FFFFFF; --hair: #333333; --box: #000000;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --paper: #000000; --ink: #FFFFFF; --muted: #AAAAAA; --rule: #FFFFFF; --hair: #333333; --box: #000000;
-  color-scheme: dark;
-}
-*, *::before, *::after { box-sizing: inherit; }
-html { scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 1rem; line-height: 1.55; }
-img { max-width: 100%; display: block; }
-a { color: inherit; text-underline-offset: 3px; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-
-.wrap { max-width: 50rem; margin: 0 auto; padding: 0 1.5rem; }
-
-/* Header */
-.site-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--hair); flex-wrap: wrap; }
-.site-head .home-link { font-family: var(--serif); font-size: 1.25rem; font-weight: 600; text-decoration: none; letter-spacing: .02em; }
-.site-head nav { display: flex; gap: 1.5rem; font-size: .95rem; flex-wrap: wrap; }
-.site-head nav a, .site-head nav button { color: var(--ink); text-decoration: none; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
-.site-head nav a:hover, .site-head nav button:hover { text-decoration: underline; }
-
-/* Hero */
-.hero { display: grid; grid-template-columns: 1fr 200px; gap: 2.5rem; align-items: center; padding: 2.75rem 0 1.5rem; }
-.hero h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2.4rem, 6vw, 3.4rem); line-height: 1.05; letter-spacing: .01em; margin: 0 0 .6rem; }
-.hero .tagline { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--muted); margin: 0 0 1rem; }
-.hero .summary { margin: 0; line-height: 1.6; max-width: 34rem; }
-.portrait { width: 200px; height: 236px; object-fit: cover; object-position: 50% 30%; }
-
-/* Resume sections */
-.r-section { padding: 1.25rem 0 .5rem; }
-.r-section > h2 { font-family: var(--serif); font-variant: small-caps; font-weight: 600; font-size: 1.45rem; letter-spacing: .04em; margin: 0 0 .9rem; padding-bottom: .25rem; border-bottom: 1px solid var(--rule); }
-
-.job { margin: 0 0 1rem; }
-.job .about { margin: .15rem 0 0; color: var(--muted); font-size: .95rem; }
-.edu { margin: 1.25rem 0 0; color: var(--muted); font-size: .95rem; }
-.job-row { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
-.job-row > :first-child { flex: 1; min-width: 0; }
-.job-row h3 { font-size: 1.05rem; font-weight: 700; margin: 0; }
-.job-row h3 span { font-weight: 400; color: var(--muted); font-size: .9rem; }
-.job-row .right { color: var(--muted); font-size: .9rem; white-space: nowrap; }
-.job-row .role { font-style: italic; margin: 0; }
-.job ul { margin: .35rem 0 0; padding-left: 1.2rem; }
-.job li { margin-bottom: .15rem; }
-.job li strong { font-weight: 700; }
-
-/* Projects */
-.project { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1.5rem; padding: .75rem 0; border-bottom: 1px solid var(--hair); text-decoration: none; }
-.project:first-of-type { padding-top: 0; }
-.project h3 { font-size: 1.05rem; font-weight: 700; margin: 0; }
-.project .meta { color: var(--muted); font-size: .9rem; white-space: nowrap; }
-.project p { grid-column: 1 / -1; margin: 0; }
-.project .read { grid-column: 1 / -1; font-size: .9rem; text-decoration: underline; }
-a.project:hover h3 { text-decoration: underline; }
-.subhead { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; margin: 1.25rem 0 .25rem; }
-.builds { list-style: none; margin: 0; padding: 0; }
-.builds li { padding: .35rem 0; }
-.builds a { font-weight: 700; }
-.contact-row { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-.theme-toggle { border-left: 1px solid var(--hair) !important; padding-left: 1.5rem !important; display: inline-flex; align-items: center; }
-.theme-toggle.on .bulb-glass { fill: currentColor; }
-.builds li strong { font-weight: 700; }
-
-/* Skills */
-.skills { display: grid; grid-template-columns: 7rem 1fr; gap: .4rem 1rem; margin: 0; }
-.skills dt { font-weight: 700; }
-.skills dd { margin: 0; }
-
-/* Contact */
-.contact-list { display: grid; grid-template-columns: 7rem 1fr; gap: .45rem 1rem; margin: 0; }
-.contact-list dt { color: var(--muted); }
-.contact-list dd { margin: 0; overflow-wrap: anywhere; }
-
-.site-foot { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--hair); margin-top: 1.5rem; }
-.site-foot .aside { margin: 0 0 .75rem; font-size: .95rem; }
-.site-foot .aside a { color: var(--ink); text-decoration: none; }
-.site-foot .aside a:hover { text-decoration: underline; }
-
-/* Case study */
-.case { padding: 2rem 0 1rem; }
-.back { display: inline-block; color: var(--ink); font-size: .95rem; margin-bottom: 2.5rem; }
-.case .where { color: var(--muted); margin: 0 0 .75rem; }
-.case h1 { font-family: var(--serif); font-weight: 600; font-size: clamp(2rem, 4.5vw, 2.7rem); line-height: 1.15; margin: 0 0 1.25rem; }
-.case .lede { font-family: var(--serif); font-size: 1.3rem; line-height: 1.5; color: var(--muted); margin: 0 0 2rem; }
-.glance { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 3rem; border: 1px solid var(--ink); }
-.glance div { padding: 1.25rem; }
-.glance div + div { border-left: 1px solid var(--ink); }
-.glance dt { font-family: var(--serif); font-variant: small-caps; font-weight: 600; font-size: 1.1rem; letter-spacing: .03em; margin-bottom: .4rem; }
-.glance dd { margin: 0; font-size: .95rem; line-height: 1.5; }
-.glance div:last-child dd { font-weight: 700; }
-.figure { margin: 0 0 3rem; }
-.figure .scroll { overflow-x: auto; border: 1px solid var(--hair); padding: 1.25rem; }
-.figure svg { display: block; width: 100%; min-width: 680px; height: auto; }
-.figure figcaption { color: var(--muted); font-size: .9rem; margin-top: .75rem; font-style: italic; }
-.essay { font-family: var(--serif); font-size: 1.22rem; line-height: 1.65; }
-.essay h2 { font-family: var(--serif); font-weight: 600; font-size: 1.35rem; margin: 1.75rem 0 .4rem; }
-.essay p { margin: 0 0 1.1rem; }
-.essay ul { margin: 0 0 1.1rem; padding-left: 1.25rem; }
-.essay li { margin-bottom: .5rem; }
-.essay pre { font-family: var(--mono); font-size: .82rem; line-height: 1.6; border: 1px solid var(--hair); padding: 1rem 1.25rem; overflow-x: auto; margin: 0 0 1.25rem; }
-.next { margin: 3rem 0 0; padding: 1.5rem 0; border-top: 1px solid var(--hair); }
-.next p { margin: 0 0 .25rem; color: var(--muted); font-size: .9rem; }
-.next a { font-family: var(--serif); font-size: 1.3rem; }
-
-/* Diagrams: black and white */
-.d-box { fill: var(--box); stroke: var(--ink); stroke-width: 1; }
-.d-box-accent { fill: var(--box); stroke: var(--ink); stroke-width: 2.5; }
-.d-group { fill: none; stroke: var(--muted); stroke-dasharray: 4 4; }
-.d-title { font-family: var(--sans); font-size: 14px; font-weight: 700; fill: var(--ink); }
-.d-sub { font-family: var(--sans); font-size: 12px; fill: var(--muted); }
-.d-lane { font-family: var(--sans); font-size: 13px; font-weight: 700; fill: var(--ink); }
-.d-time { font-family: var(--sans); font-size: 14px; font-weight: 700; fill: var(--muted); }
-.d-time-accent { font-family: var(--sans); font-size: 14px; font-weight: 700; fill: var(--ink); text-decoration: underline; }
-.d-line { stroke: var(--ink); stroke-width: 1.25; fill: none; }
-.d-sep { stroke: var(--hair); stroke-width: 1; }
-.d-arrowhead { fill: var(--ink); }
-
-[hidden] { display: none !important; }
-
-@media (max-width: 640px) {
-  .hero { grid-template-columns: 1fr; gap: 1.5rem; padding-top: 2rem; }
-  .portrait { order: -1; width: 150px; height: 177px; }
-  .theme-toggle { border-left: 0 !important; padding-left: 0 !important; }
-  .glance { grid-template-columns: 1fr; }
-  .glance div + div { border-left: 0; border-top: 1px solid var(--ink); }
-  .skills, .contact-list { grid-template-columns: 1fr; gap: .1rem; }
-  .skills dd, .contact-list dd { margin-bottom: .6rem; }
-  .project { grid-template-columns: 1fr; }
-  .job-row { flex-wrap: wrap; gap: 0 1rem; }
-}
-</style>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kushaj Agarwal | Product Manager, Agentic AI &amp; Data Platforms</title>
+<meta name="description" content="Product manager in Bangalore. 0→1 in agentic AI and data integration. I build B2B products where AI and data have to be trustworthy.">
+<link rel="canonical" href="https://kushajjee-tech.github.io/">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8F4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101214">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kushaj Agarwal">
+<meta property="og:title" content="Kushaj Agarwal | Product Manager, Agentic AI &amp; Data Platforms">
+<meta property="og:description" content="Product manager in Bangalore. 0→1 in agentic AI and data integration. I build B2B products where AI and data have to be trustworthy.">
+<meta property="og:url" content="https://kushajjee-tech.github.io/">
+<meta property="og:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kushaj Agarwal. I build B2B products where AI and data have to be trustworthy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kushaj Agarwal | Product Manager, Agentic AI &amp; Data Platforms">
+<meta name="twitter:description" content="Product manager in Bangalore. 0→1 in agentic AI and data integration. I build B2B products where AI and data have to be trustworthy.">
+<meta name="twitter:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
+<meta name="twitter:image:alt" content="Kushaj Agarwal. I build B2B products where AI and data have to be trustworthy.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>(function(){var m={'axiamatic-aim':'/work/ai-insights-platform/','ai-onboarding':'/work/ai-insights-platform/#onboarding','rest-connectors':'/work/rest-api-connector/','projects':'/#work'};var h=location.hash.slice(1);if(h&&Object.prototype.hasOwnProperty.call(m,h))location.replace(m[h]);})();</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Kushaj Agarwal", "jobTitle": "Product Manager", "url": "https://kushajjee-tech.github.io/", "sameAs": ["https://www.linkedin.com/in/kushaj-agarwal", "https://github.com/kushajjee-tech"], "address": {"@type": "PostalAddress", "addressLocality": "Bangalore", "addressCountry": "IN"}}</script>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
 </head>
 <body>
-<div class="wrap">
-
-<header class="site-head">
-  <a class="home-link" href="#">Kushaj Agarwal</a>
-  <nav>
-    <button type="button" data-scroll-to="projects">Projects</button>
-    <button type="button" data-scroll-to="contact">Contact</button>
-    <a href="https://www.linkedin.com/in/kushaj-agarwal" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://tinyurl.com/KushajAgarwal1" target="_blank" rel="noopener">Resume</a>
-    <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch to dark mode"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="bulb-glass" d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5Z"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></button>
-  </nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap site-head">
+<a class="brand" href="/">Kushaj Agarwal</a>
+<nav class="nav" aria-label="Primary">
+<a href="#work">Work</a><a href="#trail">Trail</a><a href="#contact">Contact</a>
+<button type="button" class="theme-btn" aria-label="Switch to dark mode">Dark</button>
+</nav>
 </header>
-
-<!-- ================================================================
-     HOME
-     ================================================================ -->
-<main data-view="home" data-title="Kushaj Agarwal, AI Product Manager">
-
-  <section class="hero">
-    <div>
-      <h1>Kushaj Agarwal</h1>
-      <p class="tagline">AI Product Manager, 0-to-1 Products, B2B SaaS, Data Platforms</p>
-      <p class="summary">Product manager with 7+ years in tech, including 4+ in product across AI, B2B SaaS and data platforms. First product hire at Axiamatic, leading its pivot to an AI-first platform and managing its largest enterprise account ($250K/yr). Previously owned integrations at Hevo Data through its growth from ~100 to 1,000+ paying customers.</p>
-    </div>
-    <img class="portrait" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUEBAQEAwUEBAQGBQUGCA0ICAcHCBALDAkNExAUExIQEhIUFx0ZFBYcFhISGiMaHB4fISEhFBkkJyQgJh0gISD/2wBDAQUGBggHCA8ICA8gFRIVICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCAGkAaQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6CooorUxCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoopKAForOvNb0iwt2uLzUYIYVxudnGAT0H19qxJfiD4ZWYwwXjXDqu9yF2Kg9SWxjOe+K55YmlHeRtGhUltE6yiuZt/GukXChwZEiJAEpQlP++unr37VrjV9ONqLk3aLEf4ieKUcVRltIJUKkd4l+io0mikGUkU9DjPIqSuhNPVGLTW4UUUUwCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiue8WeKdO8LaQbm9uUillysKk8k4Jzj0H9RUykoq7KjFyfKi9rGtWOi2T3N5MsapjJY7VGTgZPbnj3r518afGe+v5prbTbvybEqVC2+QZOerN1A9OueuK5rxx4u1bxXNNJbiaO1jyWLMwXpyoHIHHJ9M8nJxXmhQS3KrKXO453Ivy/gBXmzlOrrLRdj1KdOFLzZ3P/CZ61dj7RbzfvrcbY9yljCeilG6Bj1yeaS11S+uJfsc93KiqTKVcmXc/HzbVPzdTyfU+uDy1rdK908MQciPlFg4BOcEk+mM8/8A162tMtxbXKOLaQZfcGjkVmI5yOhx6Z7duaz9lFKyRupybu2dWDrEsqzaTqF0Lbc0DXk7Hy3ZcDZFED7kAHPIx6kdXptrrl75ky3E80sSYNxezBYYV7NgLt39DtU/Lxk9BXEyazcxTy6bp8kkQZArsrEpbLgDYFxhgFGMnkk5rJ1a/svskdrBfXs8ZJ+V7p2GOv3RwDkDPJH1rP6vNroivbxR7dBrLWN0mfES6vMiYKgeWyAdd0Ywox/eJJ+vNdtovjrRruEfatVsoZUUNKiyDYgOQPm6ckH8q+PLWztVvXOsMXGQYoFl2O57kq3I4x97171mCCBb9nhk85TkDYzIkJOf4+CcDGSMD61UcLKGsZ2MZ1Iz0lE/QC11PT722+0Wt3FLDjdvDggj14PSmrq2muflvYSN2zcG+Xd/dz0J9hzXwZbaz/ZDbLCRfLIwxDsokPfHOT9T29M101r8VNftb9J7jX7yN7ZNlukUasqD+6ueE+uCRk4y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" alt="Kushaj Agarwal" width="200" height="236">
-  </section>
-
-  <!-- EXPERIENCE: newest first. Copy a <div class="job"> block to add a role. -->
-  <section class="r-section">
-    <h2>Experience</h2>
-
-    <div class="job">
-      <div class="job-row"><h3>Nexla <span>Product Management Consultant</span></h3><span class="right">Dec 2025 – Feb 2026</span></div>
-      <p class="about">Enterprise data integration platform. Cut new data-source launches from ~3 weeks to under 2 days.</p>
-    </div>
-
-    <div class="job">
-      <div class="job-row"><h3>Axiamatic <span>Product Manager</span></h3><span class="right">Jul 2023 – Oct 2025</span></div>
-      <p class="about">AI platform that flags risks in large ERP and transformation programs and recommends next steps.</p>
-      <ul>
-        <li><strong>First product hire:</strong> owned discovery, roadmap and delivery end to end</li>
-        <li>Led the pivot from a CISO dashboard to AIM, now the core product</li>
-        <li>Managed 3 of 5 paying accounts, including the largest ($250K/yr)</li>
-        <li>Built Customer Success from scratch</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <div class="job-row"><h3>Hevo Data <span>Associate Product Manager</span></h3><span class="right">Sep 2021 – Jun 2023</span></div>
-      <p class="about">No-code data integration (ETL/ELT) platform.</p>
-      <ul>
-        <li>Owned integrations as customers grew from ~100 to 1,000+</li>
-        <li>Launched 9 sources powering 236M+ events a month</li>
-        <li>Raised source connection rate from 25% to 65%+</li>
-      </ul>
-    </div>
-
-    <div class="job">
-      <div class="job-row"><h3>Cadence Design Systems <span>Software Engineer</span></h3><span class="right">Jan 2019 – Mar 2021</span></div>
-    </div>
-
-  </section>
-
-  <section class="r-section">
-    <h2>Education</h2>
-    <div class="job">
-      <div class="job-row"><h3>Nirma University <span>B.Tech, Electronics &amp; Communication Engineering</span></h3><span class="right">2015 – 2019</span></div>
-    </div>
-  </section>
-
-  <!-- PROJECTS: each <a class="project"> opens a case study.
-       To add one, copy a block and point href at the new data-view name. -->
-  <section class="r-section" id="projects">
-    <h2>Projects</h2>
-
-    <a class="project" href="#axiamatic-aim">
-      <h3>AIM: Automated Insights Monitoring</h3>
-      <span class="meta">Axiamatic</span>
-      <p>Repositioned Axiamatic from a niche CISO dashboard into an AI-first platform for enterprise programs, anchoring accounts worth up to $250K a year.</p>
-    </a>
-
-    <a class="project" href="#rest-connectors">
-      <h3>Universal REST Connector Framework</h3>
-      <span class="meta">Nexla</span>
-      <p>Turned every new data source from a three-week engineering project into a two-day configuration task, unlocking 10+ sources in a single quarter.</p>
-    </a>
-
-    <a class="project" href="#ai-onboarding">
-      <h3>AI Onboarding Assistant</h3>
-      <span class="meta">Axiamatic</span>
-      <p>Compressed customer setup from weeks to hours and turned onboarding into a sales asset, letting prospects see AIM on their own programs before signing.</p>
-    </a>
-
-    <p class="subhead">Other builds</p>
-    <ul class="builds">
-      <li><a href="https://github.com/kushajjee-tech/TaskForDT" target="_blank" rel="noopener">Finance data platform</a>: QuickBooks to consolidated P&amp;L, with AI account mapping</li>
-      <li><a href="https://kushajjee-tech.github.io/hireloop-prototype/" target="_blank" rel="noopener">HireLoop</a>: AI hiring platform prototype and fundraise deck</li>
-      <li><a href="https://github.com/kushajjee-tech/ema-ops" target="_blank" rel="noopener">Ema Ops</a>: monitoring dashboard for AI employees</li>
-      <li><a href="https://github.com/kushajjee-tech/needletail-automation-health" target="_blank" rel="noopener">Needletail</a>: where verification AI hands off to humans</li>
-    </ul>
-  </section>
-
-  <section class="r-section" id="contact">
-    <h2>Contact</h2>
-    <ul class="contact-row">
-      <li><a href="mailto:kushajagarwal1997@gmail.com">kushajagarwal1997@gmail.com</a></li>
-      <li><a href="tel:+919913156907">+91 99131 56907</a></li>
-      <li><a href="https://www.linkedin.com/in/kushaj-agarwal" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/kushajjee-tech" target="_blank" rel="noopener">GitHub</a></li>
-      <li><a href="https://tinyurl.com/KushajAgarwal1" target="_blank" rel="noopener">Resume</a></li>
-    </ul>
-  </section>
-</main>
-
-
-
-
-<!-- ================================================================
-     CASE STUDY 1: AXIAMATIC AIM
-     To add a case study: copy one <article data-view="..."> block,
-     give it a new data-view name (letters, numbers, hyphens), and
-     add a matching <li> under "Selected work".
-     ================================================================ -->
-<article class="case" data-view="axiamatic-aim" data-title="AIM: Automated Insights Monitoring, Kushaj Agarwal" hidden>
-  <a class="back" href="#">All work</a>
-  <p class="where">Axiamatic, product manager, 2023–2025</p>
-  <h1>AIM: Automated Insights Monitoring</h1>
-  <p class="lede">Repositioned Axiamatic from a niche CISO dashboard into an AI-first platform for enterprise programs, anchoring accounts worth up to $250K a year.</p>
-
-  <dl class="glance">
-    <div><dt>Problem</dt><dd>Program leaders found out about risks too late. Their data sat in many tools.</dd></div>
-    <div><dt>What I did</dt><dd>Led the pivot to AIM. Built the platform layers and Ask AX.</dd></div>
-    <div><dt>Outcome</dt><dd>AIM became the core product. Largest account: $250K/yr.</dd></div>
-  </dl>
-
-  <figure class="figure">
-    <div class="scroll">
-      <svg viewBox="0 0 900 340" role="img" aria-labelledby="d1-title">
-        <title id="d1-title">How AIM works: customer tools feed source integrations, a normalized store and a metrics library. An AI insights engine then powers dashboards, Ask AX and in-platform actions.</title>
-        <defs>
-          <marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker>
-        </defs>
-        <!-- Row 1 -->
-        <rect class="d-box" x="20" y="40" width="170" height="70" rx="6"/>
-        <text class="d-title" x="35" y="66">Customer tools</text>
-        <text class="d-sub" x="35" y="85">Trackers, tickets, ERP,</text>
-        <text class="d-sub" x="35" y="100">spreadsheets</text>
-
-        <rect class="d-box" x="250" y="40" width="170" height="70" rx="6"/>
-        <text class="d-title" x="265" y="70">Source integrations</text>
-        <text class="d-sub" x="265" y="90">Connect and pull data</text>
-
-        <rect class="d-box" x="480" y="40" width="170" height="70" rx="6"/>
-        <text class="d-title" x="495" y="70">Normalized store</text>
-        <text class="d-sub" x="495" y="90">One model across tools</text>
-
-        <rect class="d-box" x="710" y="40" width="170" height="70" rx="6"/>
-        <text class="d-title" x="725" y="70">Metrics library</text>
-        <text class="d-sub" x="725" y="90">Standard program KPIs</text>
-
-        <line class="d-line" x1="190" y1="75" x2="248" y2="75" marker-end="url(#ah1)"/>
-        <line class="d-line" x1="420" y1="75" x2="478" y2="75" marker-end="url(#ah1)"/>
-        <line class="d-line" x1="650" y1="75" x2="708" y2="75" marker-end="url(#ah1)"/>
-        <text class="d-sub" x="250" y="132">Re-syncs on a schedule, so insights stay fresh</text>
-
-        <!-- Down to engine -->
-        <line class="d-line" x1="795" y1="110" x2="795" y2="188" marker-end="url(#ah1)"/>
-
-        <!-- Row 2 -->
-        <rect class="d-box-accent" x="640" y="190" width="240" height="96" rx="6"/>
-        <text class="d-title" x="656" y="218">AI insights engine</text>
-        <text class="d-sub" x="656" y="240">Detects risk, finds the cause,</text>
-        <text class="d-sub" x="656" y="256">recommends the next action,</text>
-        <text class="d-sub" x="656" y="272">links each insight to its data</text>
-
-        <line class="d-line" x1="640" y1="238" x2="592" y2="238" marker-end="url(#ah1)"/>
-
-        <rect class="d-group" x="20" y="190" width="570" height="96" rx="8"/>
-        <rect class="d-box" x="35" y="208" width="170" height="60" rx="6"/>
-        <text class="d-title" x="50" y="234">Dashboards</text>
-        <text class="d-sub" x="50" y="252">Risks and alerts</text>
-        <rect class="d-box" x="215" y="208" width="170" height="60" rx="6"/>
-        <text class="d-title" x="230" y="234">Ask AX</text>
-        <text class="d-sub" x="230" y="252">Chat and voice assistant</text>
-        <rect class="d-box" x="395" y="208" width="180" height="60" rx="6"/>
-        <text class="d-title" x="410" y="234">Act in the platform</text>
-        <text class="d-sub" x="410" y="252">Take the next step</text>
-        <text class="d-sub" x="20" y="312">What program leaders get</text>
-      </svg>
-    </div>
-    <figcaption>The AIM platform, layer by layer. Each layer only had to do one job well.</figcaption>
-  </figure>
-
-  <div class="essay">
-    <h2>The problem</h2>
-    <p>Large ERP and transformation programs run on data spread across trackers, tickets, ERP systems and spreadsheets. Status reports were built by hand, so risks showed up weeks late.</p>
-    <h2>What we built</h2>
-    <p>AIM watches the program, flags risks early, explains why, and recommends the next step, which leaders can take inside the platform. We built it in layers: integrations, a normalized store, a metrics library and the AI insights engine.</p>
-    <h2>Ask AX</h2>
-    <p>A chat and voice assistant for executives to diagnose issues. I tested visual, text and voice prototypes with customers before choosing, and tracked whether answers led to action.</p>
-    <h2>The key decision</h2>
-    <p>Every insight links back to its data and metric. Executives act on what they can verify.</p>
-    <h2>Outcome</h2>
-    <p>AIM became the core product. I managed 3 of 5 paying accounts, including the largest at $250K/yr, and built a two-person customer success team.</p>
-    <h2>Lesson</h2>
-    <p>The AI was rarely the bottleneck. Clean data and trust were.</p>
-  </div>
-
-  <div class="next">
-    <p>Next case study</p>
-    <a href="#rest-connectors">Universal REST Connector Framework</a>
-  </div>
-</article>
-
-
-<!-- ================================================================
-     CASE STUDY 2: REST CONNECTOR + CONFIG LAYER
-     ================================================================ -->
-<article class="case" data-view="rest-connectors" data-title="Universal REST Connector Framework, Kushaj Agarwal" hidden>
-  <a class="back" href="#">All work</a>
-  <p class="where">Nexla, product management consultant, 2025–2026</p>
-  <h1>Universal REST Connector Framework</h1>
-  <p class="lede">Turned every new data source from a three-week engineering project into a two-day configuration task, unlocking 10+ sources in a single quarter.</p>
-
-  <dl class="glance">
-    <div><dt>Problem</dt><dd>Each new source took ~3 weeks of custom code. The backlog never shrank.</dd></div>
-    <div><dt>What I did</dt><dd>Shipped a generic REST connector with a config-driven layer on top.</dd></div>
-    <div><dt>Outcome</dt><dd>Launches in under 2 days. 10+ sources shipped in 3 months.</dd></div>
-  </dl>
-
-  <figure class="figure">
-    <div class="scroll">
-      <svg viewBox="0 0 900 270" role="img" aria-labelledby="d2-title">
-        <title id="d2-title">Before: each new source needed custom code, test and release, about three weeks. After: a config file goes through a config layer into one generic REST engine, under two days.</title>
-        <defs>
-          <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker>
-        </defs>
-        <text class="d-lane" x="20" y="72">Before</text>
-        <rect class="d-box" x="110" y="40" width="160" height="60" rx="6"/>
-        <text class="d-title" x="125" y="66">New source request</text>
-        <text class="d-sub" x="125" y="84">A customer needs a tool</text>
-        <rect class="d-box" x="320" y="40" width="180" height="60" rx="6"/>
-        <text class="d-title" x="335" y="66">Custom code</text>
-        <text class="d-sub" x="335" y="84">Auth, paging, schema, by hand</text>
-        <rect class="d-box" x="550" y="40" width="160" height="60" rx="6"/>
-        <text class="d-title" x="565" y="66">Test and release</text>
-        <text class="d-sub" x="565" y="84">One source at a time</text>
-        <line class="d-line" x1="270" y1="70" x2="318" y2="70" marker-end="url(#ah2)"/>
-        <line class="d-line" x1="500" y1="70" x2="548" y2="70" marker-end="url(#ah2)"/>
-        <text class="d-time" x="735" y="75">About 3 weeks</text>
-
-        <line class="d-sep" x1="20" y1="135" x2="880" y2="135"/>
-
-        <text class="d-lane" x="20" y="202">After</text>
-        <rect class="d-box" x="110" y="165" width="160" height="70" rx="6"/>
-        <text class="d-title" x="125" y="193">Source config file</text>
-        <text class="d-sub" x="125" y="212">Auth, endpoints, paging</text>
-        <rect class="d-box-accent" x="320" y="165" width="180" height="70" rx="6"/>
-        <text class="d-title" x="335" y="193">Config layer</text>
-        <text class="d-sub" x="335" y="212">Turns config into a connector</text>
-        <rect class="d-box" x="550" y="165" width="160" height="70" rx="6"/>
-        <text class="d-title" x="565" y="193">Generic REST engine</text>
-        <text class="d-sub" x="565" y="212">One tested codebase</text>
-        <line class="d-line" x1="270" y1="200" x2="318" y2="200" marker-end="url(#ah2)"/>
-        <line class="d-line" x1="500" y1="200" x2="548" y2="200" marker-end="url(#ah2)"/>
-        <text class="d-time-accent" x="735" y="205">Under 2 days</text>
-      </svg>
-    </div>
-    <figcaption>The work moved from writing code per source to writing a short description of each source.</figcaption>
-  </figure>
-
-  <div class="essay">
-    <h2>The problem</h2>
-    <p>Customers keep asking for niche tools. Each one meant a sprint of engineering.</p>
-    <h2>The insight</h2>
-    <p>Most of these tools speak REST and differ in a few patterns: login, pagination, where the records sit, and how to fetch only new data. Like a universal remote: one engine, a different code list for each TV.</p>
-    <h2>What I built</h2>
-    <p>A generic REST connector, plus a config layer on top. We write a short config once, and it ships as a ready, named connector in the catalog.</p>
-<pre>source: acme_desk_tickets
-endpoint: https://api.acmedesk.com/v2/tickets
-auth: api_key
-pagination: cursor
-records_path: data.tickets
-incremental: updated_at</pre>
-    <h2>The key decision</h2>
-    <p>What goes in config and what stays in code. Common patterns in config, rare edge cases in code.</p>
-    <h2>Outcome</h2>
-    <p>Launches dropped from ~3 weeks to under 2 days, with 10+ sources shipped during the engagement.</p>
-  </div>
-
-  <div class="next">
-    <p>Next case study</p>
-    <a href="#ai-onboarding">AI Onboarding Assistant</a>
-  </div>
-</article>
-
-
-<!-- ================================================================
-     CASE STUDY 3: AI ONBOARDING
-     ================================================================ -->
-<article class="case" data-view="ai-onboarding" data-title="AI Onboarding Assistant, Kushaj Agarwal" hidden>
-  <a class="back" href="#">All work</a>
-  <p class="where">Axiamatic, product manager, 2023–2025</p>
-  <h1>AI Onboarding Assistant</h1>
-  <p class="lede">Compressed customer setup from weeks to hours and turned onboarding into a sales asset, letting prospects see AIM on their own programs before signing.</p>
-
-  <dl class="glance">
-    <div><dt>Problem</dt><dd>Weeks of manual setup before a customer saw any value.</dd></div>
-    <div><dt>What I did</dt><dd>An AI assistant that sets up sources, initiatives and dashboards, with real or sample data.</dd></div>
-    <div><dt>Outcome</dt><dd>Weeks to hours. Helped close deals.</dd></div>
-  </dl>
-
-  <figure class="figure">
-    <div class="scroll">
-      <svg viewBox="0 0 900 290" role="img" aria-labelledby="d3-title">
-        <title id="d3-title">Before: the PM set up every customer by hand, taking weeks. After: five steps with the AI assistant, from connecting sources to a live workspace in a few hours.</title>
-        <defs>
-          <marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="d-arrowhead"/></marker>
-        </defs>
-        <text class="d-lane" x="20" y="72">Before</text>
-        <rect class="d-box" x="110" y="40" width="150" height="60" rx="6"/>
-        <text class="d-title" x="125" y="66">Customer signs</text>
-        <text class="d-sub" x="125" y="84">Then waits</text>
-        <rect class="d-box" x="300" y="40" width="270" height="60" rx="6"/>
-        <text class="d-title" x="315" y="66">PM sets up everything by hand</text>
-        <text class="d-sub" x="315" y="84">Sources, initiatives, dashboards</text>
-        <rect class="d-box" x="610" y="40" width="150" height="60" rx="6"/>
-        <text class="d-title" x="625" y="66">First value</text>
-        <text class="d-sub" x="625" y="84">Finally sees insights</text>
-        <line class="d-line" x1="260" y1="70" x2="298" y2="70" marker-end="url(#ah3)"/>
-        <line class="d-line" x1="570" y1="70" x2="608" y2="70" marker-end="url(#ah3)"/>
-        <text class="d-time" x="785" y="75">Weeks</text>
-
-        <line class="d-sep" x1="20" y1="135" x2="880" y2="135"/>
-
-        <text class="d-lane" x="20" y="207">After</text>
-        <rect class="d-box" x="90" y="170" width="140" height="74" rx="6"/>
-        <text class="d-title" x="103" y="196">1. Connect</text>
-        <text class="d-sub" x="103" y="215">AI suggests the</text>
-        <text class="d-sub" x="103" y="230">right sources</text>
-        <rect class="d-box" x="250" y="170" width="140" height="74" rx="6"/>
-        <text class="d-title" x="263" y="196">2. Initiatives</text>
-        <text class="d-sub" x="263" y="215">AI proposes what</text>
-        <text class="d-sub" x="263" y="230">to track</text>
-        <rect class="d-box" x="410" y="170" width="140" height="74" rx="6"/>
-        <text class="d-title" x="423" y="196">3. Dashboards</text>
-        <text class="d-sub" x="423" y="215">AI recommends a</text>
-        <text class="d-sub" x="423" y="230">starting set</text>
-        <rect class="d-box" x="570" y="170" width="140" height="74" rx="6"/>
-        <text class="d-title" x="583" y="196">4. Engine runs</text>
-        <text class="d-sub" x="583" y="215">On real data or</text>
-        <text class="d-sub" x="583" y="230">sample data</text>
-        <rect class="d-box-accent" x="730" y="170" width="150" height="74" rx="6"/>
-        <text class="d-title" x="743" y="196">5. Go live</text>
-        <text class="d-time-accent" x="743" y="222">In a few hours</text>
-        <line class="d-line" x1="230" y1="207" x2="248" y2="207" marker-end="url(#ah3)"/>
-        <line class="d-line" x1="390" y1="207" x2="408" y2="207" marker-end="url(#ah3)"/>
-        <line class="d-line" x1="550" y1="207" x2="568" y2="207" marker-end="url(#ah3)"/>
-        <line class="d-line" x1="710" y1="207" x2="728" y2="207" marker-end="url(#ah3)"/>
-      </svg>
-    </div>
-    <figcaption>The AI makes the first guess at every step. The customer only confirms or edits.</figcaption>
-  </figure>
-
-  <div class="essay">
-    <h2>The problem</h2>
-    <p>AIM shows value only once it’s connected to a customer’s programs. I did every setup by hand: initiatives, projects, sources and dashboards. Weeks each.</p>
-    <h2>The insight</h2>
-    <p>The setups looked alike. AI can make the first guess, and the customer just confirms.</p>
-    <h2>How it works</h2>
-    <ul>
-      <li>AI suggests the right sources to connect</li>
-      <li>It proposes initiatives and projects to track</li>
-      <li>It recommends starting dashboards</li>
-      <li>The engine pulls data and fills everything in</li>
-    </ul>
-    <h2>Sample data</h2>
-    <p>Buyers not ready to connect real systems get realistic sample data shaped like their setup, so they see AIM working before any security review.</p>
-    <h2>Outcome</h2>
-    <p>Setup in hours, with no help from us. Prospects saw value before buying, which helped close deals. Customers now add initiatives on their own.</p>
-  </div>
-
-  <div class="next">
-    <p>Next case study</p>
-    <a href="#axiamatic-aim">AIM: Automated Insights Monitoring</a>
-  </div>
-</article>
-
-
-<footer class="site-foot">
-  <p class="aside"><a href="https://kushajjee-tech.github.io/retreats/" target="_blank" rel="noopener">Outside work, I host retreats →</a></p>
-  <p>© 2026 Kushaj Agarwal. All rights reserved.</p>
-</footer>
+<main id="main">
+<div class="wrap">
+<section class="hero" aria-labelledby="h1">
+<img class="portrait" src="/assets/img/portrait.webp" width="360" height="360" alt="Portrait of Kushaj Agarwal">
+<div>
+<p class="eyebrow">Product Manager · Agentic AI &amp; Data Platforms · Bangalore</p>
+<h1 id="h1">I build B2B products where AI and data have to be trustworthy.</h1>
+<p class="sub">Product manager. 7+ years in tech, 4+ in product, engineer by training. 0→1 in agentic AI and data integration. First PM at Axiamatic; before that, Hevo Data.</p>
+<div class="cta-row">
+<a class="btn btn-primary" href="#work">See the work</a>
+<a class="btn btn-ghost" href="https://tinyurl.com/KushajAgarwal1" target="_blank" rel="noopener">Resume &#8599;</a>
+<a class="btn btn-ghost" href="mailto:kushajagarwal1997@gmail.com">kushajagarwal1997@gmail.com</a>
 </div>
+<div class="link-row"><a href="https://www.linkedin.com/in/kushaj-agarwal" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/kushajjee-tech" target="_blank" rel="noopener">GitHub ↗</a></div>
+</div>
+</section>
 
-<script>
-(function () {
-  var views = Array.prototype.slice.call(document.querySelectorAll('[data-view]'));
-  var pendingScroll = null;
+<section class="section" id="work" aria-labelledby="work-h">
+<div class="section-head"><h2 id="work-h">Selected work</h2><p>Four pieces of work, each with the decisions behind it.</p></div>
+<ol class="work-list">
+<li class="work-item">
+<span class="work-num" aria-hidden="true">01</span>
+<div>
+<p class="work-cat">Axiamatic · First PM · AI platform</p>
+<h3 class="work-title"><a href="/work/ai-insights-platform/">From a CISO dashboard to an AI-first platform</a></h3>
+<p class="work-teaser">I led the pivot to Automated Insights Monitoring. The platform flags what needs a leader’s intervention and lets them take the next step from inside it.</p>
+<p class="metric">3 of 5 paying accounts, incl. the $250K/yr largest</p>
+<ul class="tags"><li>Product strategy</li><li>0→1</li><li>Enterprise B2B</li><li>Customer Success</li></ul>
+<span class="work-cta" aria-hidden="true">Read the case study &rarr;</span>
+</div>
+</li>
+<li class="work-item">
+<span class="work-num" aria-hidden="true">02</span>
+<div>
+<p class="work-cat">Axiamatic · Agentic AI</p>
+<h3 class="work-title"><a href="/work/ask-ax/">Ask AX, and why executives didn’t trust AI recommendations</a></h3>
+<p class="work-teaser">A chat and voice assistant for diagnosing issues. Leaders began acting on its recommendations once each one showed where it came from.</p>
+<p class="metric">Root cause in minutes</p>
+<ul class="tags"><li>Conversational AI</li><li>Voice</li><li>Prototyping</li><li>Citations</li></ul>
+<span class="work-cta" aria-hidden="true">Read the case study &rarr;</span>
+</div>
+</li>
+<li class="work-item">
+<span class="work-num" aria-hidden="true">03</span>
+<div>
+<p class="work-cat">Hevo Data → Nexla · Data integration</p>
+<h3 class="work-title"><a href="/work/rest-api-connector/">One connector for any REST API</a></h3>
+<p class="work-teaser">Customers could pull from any REST API without engineering work. I then raised the source connection rate and took the idea further at Nexla.</p>
+<p class="metric">35+ sources in under 3 months · 200+ live pipelines</p>
+<ul class="tags"><li>ETL/ELT</li><li>REST APIs</li><li>Platform</li><li>Reliability</li></ul>
+<span class="work-cta" aria-hidden="true">Read the case study &rarr;</span>
+</div>
+</li>
+<li class="work-item">
+<span class="work-num" aria-hidden="true">04</span>
+<div>
+<p class="work-cat">Independent build · Agentic AI<span class="badge">● Live</span></p>
+<h3 class="work-title"><a href="/work/handoff/">Handoff: explain a job once, and an agent learns it</a></h3>
+<p class="work-teaser">Describe a job in messy words. Handoff builds a playbook, proves it with a dry run you can teach, and never lets a taught answer override a fraud or security stop.</p>
+<p class="metric">Hard stops enforced in code, not by the model</p>
+<ul class="tags"><li>Next.js</li><li>TypeScript</li><li>Anthropic API</li><li>Agent safety</li></ul>
+<span class="work-cta" aria-hidden="true">Read the case study &rarr;</span><a class="work-extra" href="https://handoff-kushaj.vercel.app/" target="_blank" rel="noopener">Try it ↗</a>
+</div>
+</li>
+</ol>
+</section>
 
-  var root = document.documentElement;
-  var toggle = document.querySelector('.theme-toggle');
-  function isDark() {
-    var t = root.getAttribute('data-theme');
-    if (t) return t === 'dark';
-    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-  }
-  function label() {
-    if (!toggle) return;
-    var t = isDark() ? 'Switch to light mode' : 'Switch to dark mode';
-    toggle.setAttribute('aria-label', t); toggle.setAttribute('title', t);
-    toggle.classList.toggle('on', isDark());
-  }
-  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
-  label();
-  if (toggle) toggle.addEventListener('click', function () {
-    var next = isDark() ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('theme', next); } catch (e) {}
-    label();
-  });
+<section class="section" id="builds" aria-labelledby="builds-h">
+<div class="section-head"><h2 id="builds-h">Also built</h2><p>Smaller projects, no case study page.</p></div>
+<ul class="card-grid">
+<li class="card">
+<h3>HireLoop</h3>
+<p>Consulting for an executive at HireLoop: designed and built an end-to-end prototype of an AI hiring platform (sourcing, screening, interviews, offer, day-one joining) and the fundraise pitch deck.</p>
+<ul class="tags"><li>Prototype</li><li>AI hiring</li><li>Pitch deck</li></ul>
+<div class="links"><a href="/hireloop-prototype/">Prototype ↗</a><a href="https://tinyurl.com/BluElement" target="_blank" rel="noopener">Pitch deck ↗</a></div>
+</li>
+<li class="card">
+<h3>Finance data platform</h3>
+<p>QuickBooks to consolidated P&amp;L with an AI chart-of-accounts mapper. 27 reconciliation checks, 60-account gold set, 52 of 52 auto-approved mappings correct. An eval showed the model’s own confidence was unreliable, so I moved to logprob confidence and a risk-based review policy for revenue accounts.</p>
+<ul class="tags"><li>Python</li><li>dbt</li><li>DuckDB</li><li>LLM evals</li></ul>
+<div class="links"><a href="/TaskForDT/">Results report ↗</a></div>
+</li>
+</ul>
+</section>
 
-  function show() {
-    var id = location.hash.replace('#', '');
-    var target = views.filter(function (v) { return v.getAttribute('data-view') === id; })[0]
-              || views.filter(function (v) { return v.getAttribute('data-view') === 'home'; })[0];
-    views.forEach(function (v) { v.hidden = (v !== target); });
-    document.title = target.getAttribute('data-title') || document.title;
-    if (pendingScroll && target.getAttribute('data-view') === 'home') {
-      var el = document.getElementById(pendingScroll);
-      pendingScroll = null;
-      if (el) { el.scrollIntoView(); return; }
-    }
-    window.scrollTo(0, 0);
-  }
+<section class="section" id="trail" aria-labelledby="trail-h">
+<div class="section-head"><h2 id="trail-h">The trail</h2><p>Newest first.</p></div>
+<ol class="trail">
+<li class="role">
+<p class="role-when">Dec 2025 – Feb 2026</p>
+<div>
+<h3>Nexla</h3>
+<p class="role-title">Product Management Consultant</p>
+<p class="role-sum">Cut new data-source launches from ~3 weeks to under 2 days.</p>
+<details><summary>More</summary><ul><li>Shipped a generic REST API connector plus a config-driven wrapper that bundles REST pipelines into ready connectors for long-tail sources, such as Pendo. It handles API chaining and child calls.</li><li>Defined an embedded integrations offering for SaaS platforms (PRD and prototype).</li></ul><a class="role-link" href="/work/rest-api-connector/#nexla">The REST connector story →</a></details>
+</div>
+</li>
+<li class="role">
+<p class="role-when">Jul 2023 – Oct 2025</p>
+<div>
+<h3>Axiamatic</h3>
+<p class="role-title">Product Manager, first and only PM</p>
+<p class="role-sum">Led the pivot to an AI-first platform and managed 3 of 5 paying accounts, including the largest at $250K/yr.</p>
+<details><summary>More</summary><ul><li>Built the platform in layers, from source integrations to AI insights to Ask AX. Owned implementation end to end.</li><li>Owned Ask AX from scratch, and the citations fix that got leaders acting on recommendations.</li><li>Built AI-driven onboarding, so prospects see the product on their own data, or on sample data, before they buy.</li><li>Built Customer Success from scratch, a two-person team.</li></ul><a class="role-link" href="/work/ai-insights-platform/">The platform story →</a></details>
+</div>
+</li>
+<li class="role">
+<p class="role-when">Sep 2021 – Jun 2023</p>
+<div>
+<h3>Hevo Data</h3>
+<p class="role-title">Associate Product Manager</p>
+<p class="role-sum">Owned source integrations as customers grew from ~100 to 1,000+, and raised source connection rate from 25% to 65%+.</p>
+<details><summary>More</summary><ul><li>Owned the roadmap and ran sprint grooming, user stories and business cases for a 16-person cross-functional team, 8 of them engineers.</li><li>Launched 9 source integrations (SaaS, databases, analytics, finance) powering 290+ pipelines and 236M+ events a month.</li><li>Shipped 7+ capabilities adopted by 35+ of the top 70 paying customers, including Data Spike Alerts, the generic REST API connector, pipeline recovery from checkpoints, a lookback window for Google Analytics, and the pre-flight config test.</li></ul><a class="role-link" href="/work/rest-api-connector/">The REST connector story →</a></details>
+</div>
+</li>
+<li class="role">
+<p class="role-when">Jan 2019 – Mar 2021</p>
+<div>
+<h3>Cadence Design Systems</h3>
+<p class="role-title">Software Engineer</p>
+<p class="role-sum">Owned a hardware verification suite, with test cases and coverage models, from spec to release.</p>
+<details><summary>More</summary><ul><li>Worked with teams across 3 countries.</li></ul></details>
+</div>
+</li>
+<li class="role">
+<p class="role-when">2019</p>
+<div>
+<h3>Education</h3>
+<p class="role-title">Nirma University</p>
+<p class="role-sum">B.Tech, Electronics &amp; Communication, with a Minor in Computer Science.</p>
 
-  document.querySelectorAll('[data-scroll-to]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var id = btn.getAttribute('data-scroll-to');
-      var onHome = !location.hash || location.hash === '#';
-      if (onHome) {
-        var el = document.getElementById(id);
-        if (el) el.scrollIntoView();
-      } else {
-        pendingScroll = id;
-        location.hash = '';
-      }
-    });
-  });
+</div>
+</li>
+</ol>
+</section>
 
-  window.addEventListener('hashchange', show);
-  show();
-})();
-</script>
+<section class="section" id="how" aria-labelledby="how-h">
+<div class="section-head"><h2 id="how-h">How I work</h2><p>Three habits, each from a story on this page.</p></div>
+<ul class="principles" style="list-style:none;margin:0;padding:0">
+<li class="principle">
+<h3>Trust is part of the product.</h3>
+<p>Executives weren’t acting on the AI’s recommendations. I assumed they were too granular. In conversations I learned the real reason: they couldn’t see where a recommendation came from. Citations fixed that.</p>
+<a href="/work/ask-ax/#trust">Read the Ask AX story →</a>
+</li>
+<li class="principle">
+<h3>Prototype with customers before engineering commits.</h3>
+<p>Before I chose an output format for Ask AX, I tested visual, text and voice prototypes with customers.</p>
+<a href="/work/ask-ax/#decisions">See how I decided →</a>
+</li>
+<li class="principle">
+<h3>Fix the first step first.</h3>
+<p>If a source can’t connect, there’s no pipeline and no usage. So I owned the connection rate and took it from 25% to 65%+ in two quarters.</p>
+<a href="/work/rest-api-connector/#connections">Read the connection-rate story →</a>
+</li>
+</ul>
+</section>
+
+<section class="section" id="currently" aria-labelledby="cur-h">
+<div class="section-head"><h2 id="cur-h">Currently</h2></div>
+<div class="note"><p>Building Handoff, an agentic AI prototype that turns a job described in messy words into a playbook an agent can follow. It is live and the code is public.</p><div class="links"><a href="https://handoff-kushaj.vercel.app/" target="_blank" rel="noopener">Try Handoff ↗</a><a href="https://github.com/kushajjee-tech/handoff" target="_blank" rel="noopener">Code ↗</a></div></div>
+</section>
+
+<section class="section" id="contact" aria-labelledby="contact-h">
+<div class="section-head"><h2 id="contact-h">Contact</h2></div>
+<p style="margin:0"><a class="contact-mail" href="mailto:kushajagarwal1997@gmail.com">kushajagarwal1997@gmail.com</a></p>
+<div class="link-row"><a href="https://tinyurl.com/KushajAgarwal1" target="_blank" rel="noopener">Resume ↗</a><a href="https://www.linkedin.com/in/kushaj-agarwal" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/kushajjee-tech" target="_blank" rel="noopener">GitHub ↗</a></div>
+</section>
+</div>
+</main>
+<footer class="wrap site-foot">
+<p><a href="/mystic-trinity-retreat/">I host meditation retreats.</a></p>
+<p>&copy; 2026 Kushaj Agarwal &middot; Bangalore</p>
+</footer>
 </body>
 </html>

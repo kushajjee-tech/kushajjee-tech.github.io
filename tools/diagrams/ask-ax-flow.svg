@@ -1,0 +1,29 @@
+<svg viewBox="0 0 420 529" role="img" aria-labelledby="t-ask-ax-flow d-ask-ax-flow" focusable="false">
+<title id="t-ask-ax-flow">How Ask AX works</title>
+<desc id="d-ask-ax-flow">An executive asks in chat or voice. Ask AX answers from AIM&#x27;s insights and the data beneath them. Each recommendation carries a citation linking it to the underlying data. The executive checks the source and acts. Thumbs up or down and next action taken are the quality signals.</desc>
+<defs><marker id="ah-ask-ax-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-ext" x="30" y="14" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="39">Executive asks</text>
+<text class="dg-s" x="46" y="59">In chat or by voice</text>
+<line class="dg-line" x1="210" y1="75" x2="210" y2="96" marker-end="url(#ah-ask-ax-flow)"/>
+<rect class="dg-core" x="30" y="99" width="360" height="75" rx="6"/>
+<text class="dg-t" x="46" y="124">Ask AX</text>
+<text class="dg-s" x="46" y="144">Diagnoses the issue from AIM&#x27;s insights</text>
+<text class="dg-s" x="46" y="160">and the data beneath them</text>
+<line class="dg-line" x1="210" y1="176" x2="210" y2="197" marker-end="url(#ah-ask-ax-flow)"/>
+<rect class="dg-box" x="30" y="200" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="225">Answer and recommended next step</text>
+<text class="dg-s" x="46" y="245">Each recommendation carries a citation</text>
+<line class="dg-line" x1="210" y1="261" x2="210" y2="282" marker-end="url(#ah-ask-ax-flow)"/>
+<rect class="dg-box" x="30" y="285" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="310">Citation</text>
+<text class="dg-s" x="46" y="330">Links the recommendation to the underlying data</text>
+<line class="dg-line" x1="210" y1="346" x2="210" y2="367" marker-end="url(#ah-ask-ax-flow)"/>
+<rect class="dg-ext" x="30" y="370" width="360" height="44" rx="6"/>
+<text class="dg-t" x="46" y="395">Executive checks the source, then acts</text>
+<line class="dg-line" x1="210" y1="416" x2="210" y2="437" marker-end="url(#ah-ask-ax-flow)"/>
+<rect class="dg-box" x="30" y="440" width="360" height="75" rx="6"/>
+<text class="dg-t" x="46" y="465">Quality signals</text>
+<text class="dg-s" x="46" y="485">Thumbs up or down</text>
+<text class="dg-s" x="46" y="501">Whether the user took a next action</text>
+</svg>

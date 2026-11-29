@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /content-drafts/
+Disallow: /tools/
+
+Sitemap: https://kushajjee-tech.github.io/sitemap.xml

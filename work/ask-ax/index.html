@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ask AX: why executives didn’t trust AI recommendations | Kushaj Agarwal</title>
+<meta name="description" content="I owned Ask AX, a chat and voice assistant for executives, from scratch. Leaders weren&#x27;t acting on its recommendations until we showed where each one came from.">
+<link rel="canonical" href="https://kushajjee-tech.github.io/work/ask-ax/">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8F4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101214">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kushaj Agarwal">
+<meta property="og:title" content="Ask AX: why executives didn&#x27;t trust AI recommendations | Kushaj Agarwal">
+<meta property="og:description" content="I owned Ask AX, a chat and voice assistant for executives, from scratch. Leaders weren&#x27;t acting on its recommendations until we showed where each one came from.">
+<meta property="og:url" content="https://kushajjee-tech.github.io/work/ask-ax/">
+<meta property="og:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kushaj Agarwal. I build B2B products where AI and data have to be trustworthy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ask AX: why executives didn&#x27;t trust AI recommendations | Kushaj Agarwal">
+<meta name="twitter:description" content="I owned Ask AX, a chat and voice assistant for executives, from scratch. Leaders weren&#x27;t acting on its recommendations until we showed where each one came from.">
+<meta name="twitter:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
+<meta name="twitter:image:alt" content="Kushaj Agarwal. I build B2B products where AI and data have to be trustworthy.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ask AX, and why executives didn't trust AI recommendations", "description": "I owned Ask AX, a chat and voice assistant for executives, from scratch. Leaders weren't acting on its recommendations until we showed where each one came from.", "author": {"@type": "Person", "name": "Kushaj Agarwal", "url": "https://kushajjee-tech.github.io/"}, "mainEntityOfPage": "https://kushajjee-tech.github.io/work/ask-ax/"}</script>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap site-head">
+<a class="brand" href="/">Kushaj Agarwal</a>
+<nav class="nav" aria-label="Primary">
+<a href="/#work">Work</a><a href="/#trail">Trail</a><a href="/#contact">Contact</a>
+<button type="button" class="theme-btn" aria-label="Switch to dark mode">Dark</button>
+</nav>
+</header>
+<main id="main" class="wrap case">
+<a class="back" href="/#work">&larr; All work</a>
+<header class="case-head col">
+<p class="eyebrow">Axiamatic · Product Manager · Agentic AI</p>
+<h1>Ask AX, and why executives didn’t trust AI recommendations</h1>
+
+<p class="lede">Executives weren’t acting on the AI’s recommendations. I assumed I knew why. Talking to users showed I was wrong.</p>
+</header>
+<article class="col prose">
+<aside class="tldr" aria-label="Summary"><h2>TL;DR</h2><dl><div><dt>Problem</dt><dd>Executives weren&rsquo;t acting on AI recommendations.</dd></div><div><dt>My role</dt><dd>I owned Ask AX from scratch: prototyping, the output format, the quality signals and the fix.</dd></div><div><dt>What shipped</dt><dd>A chat and voice assistant for diagnosing issues, with a citation on each recommendation linking it to the underlying data.</dd></div><div><dt>Result</dt><dd>Executives reach the root cause of an issue in minutes. Once citations were added, leaders began acting on recommendations. The result is qualitative.</dd></div></dl></aside>
+<h2>Business context</h2>
+<p>Ask AX is the top layer of AIM, <a href="/work/ai-insights-platform/">Axiamatic&rsquo;s AI platform</a> for executives running large programs. Executives at Axiamatic&rsquo;s paying enterprise accounts use it.</p>
+<p>It is not a generic chatbot. Executives use it to dig into an issue and diagnose it, and get to the root cause in minutes.</p>
+<h2 id="trust">The problem</h2>
+<p>The platform recommended next actions. Executives weren&rsquo;t acting on them.</p>
+<p>I assumed the recommendations were too granular. That was my hypothesis, not a finding.</p>
+<p>So I talked to users. They didn&rsquo;t trust the recommendations, because they couldn&rsquo;t see where they came from.</p>
+<h2>My role</h2>
+<p>I owned Ask AX from scratch. That covered the prototypes, the choice of output format, the quality signals and the citations fix.</p>
+<ul>
+<li><strong>Customers</strong> tested the prototypes before engineering committed.</li>
+<li><strong>Engineering</strong> built what we chose.</li>
+<li><strong>Executives</strong> told me why they weren&rsquo;t acting.</li>
+</ul>
+<h2 id="decisions">Key decisions</h2>
+<h3>1. Test the format with customers before choosing it</h3>
+<p><strong>Options.</strong> Visual, text or voice.</p>
+<p><strong>The call.</strong> I tested visual, text and voice prototypes with customers before deciding the output format.</p>
+<p><strong>What it changed.</strong> Engineering committed to a format only after customers had used the options. Ask AX shipped as a chat and voice assistant.</p>
+<h3>2. Build for diagnosis, not for conversation</h3>
+<p><strong>The call.</strong> Ask AX exists to help an executive dig into an issue and reach its root cause. It is not a general-purpose chatbot.</p>
+<p><strong>What it changed.</strong> The job was clear: from a question to a root cause, in minutes.</p>
+<h3>3. Fix the reason, not my hypothesis</h3>
+<p><strong>Options.</strong> Rework the recommendations to be less granular, which is what I first assumed. Or show where each recommendation comes from.</p>
+<p><strong>The call.</strong> Citations. Each recommendation links to the underlying data.</p>
+<p><strong>What it changed.</strong> Leaders began acting on the recommendations.</p>
+<h3>4. Measure whether people act, not only whether they like it</h3>
+<p><strong>The call.</strong> Two quality signals: thumbs up or down on answers, and whether the user took a next action from the chat.</p>
+<p><strong>What it changed.</strong> I could see both how an answer was received and whether it led anywhere.</p>
+<h2>How it works</h2>
+<p>An executive asks in chat or by voice. Ask AX answers from the platform&rsquo;s insights and the data beneath them, and every recommendation carries a citation. The executive can check the source, then act.</p>
+<figure class="figure"><div class="figure-box"><svg viewBox="0 0 420 529" role="img" aria-labelledby="t-ask-ax-flow d-ask-ax-flow" focusable="false">
+<title id="t-ask-ax-flow">How Ask AX works</title>
+<desc id="d-ask-ax-flow">An executive asks in chat or voice. Ask AX answers from AIM&#x27;s insights and the data beneath them. Each recommendation carries a citation linking it to the underlying data. The executive checks the source and acts. Thumbs up or down and next action taken are the quality signals.</desc>
+<defs><marker id="ah-ask-ax-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-ext" x="30" y="14" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="39">Executive asks</text>
+<text class="dg-s" x="46" y="59">In chat or by voice</text>
+<line class="dg-line" x1="210" y1="75" x2="210" y2="96" marker-end="url(#ah-ask-ax-flow)"/>
+<rect class="dg-core" x="30" y="99" width="360" height="75" rx="6"/>
+<text class="dg-t" x="46" y="124">Ask AX</text>
+<text class="dg-s" x="46" y="144">Diagnoses the issue from AIM&#x27;s insights</text>
+<text class="dg-s" x="46" y="160">and the data beneath them</text>
+<line class="dg-line" x1="210" y1="176" x2="210" y2="197" marker-end="url(#ah-ask-ax-flow)"/>
+<rect class="dg-box" x="30" y="200" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="225">Answer and recommended next step</text>
+<text class="dg-s" x="46" y="245">Each recommendation carries a citation</text>
+<line class="dg-line" x1="210" y1="261" x2="210" y2="282" marker-end="url(#ah-ask-ax-flow)"/>
+<rect class="dg-box" x="30" y="285" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="310">Citation</text>
+<text class="dg-s" x="46" y="330">Links the recommendation to the underlying data</text>
+<line class="dg-line" x1="210" y1="346" x2="210" y2="367" marker-end="url(#ah-ask-ax-flow)"/>
+<rect class="dg-ext" x="30" y="370" width="360" height="44" rx="6"/>
+<text class="dg-t" x="46" y="395">Executive checks the source, then acts</text>
+<line class="dg-line" x1="210" y1="416" x2="210" y2="437" marker-end="url(#ah-ask-ax-flow)"/>
+<rect class="dg-box" x="30" y="440" width="360" height="75" rx="6"/>
+<text class="dg-t" x="46" y="465">Quality signals</text>
+<text class="dg-s" x="46" y="485">Thumbs up or down</text>
+<text class="dg-s" x="46" y="501">Whether the user took a next action</text>
+</svg></div><figcaption>A schematic of the Ask AX flow, not a product screenshot.</figcaption></figure>
+<h2>What shipped and results</h2>
+<ul>
+<li><strong>A chat and voice assistant</strong> for diagnosing issues.</li>
+<li><strong>Citations</strong> on each recommendation, linking to the underlying data.</li>
+<li><strong>Two quality signals</strong>: thumbs up or down, and whether users took a next action.</li>
+</ul>
+<p>Results are qualitative. Executives get to the root cause of an issue in minutes. After citations, leaders began acting on recommendations they had been ignoring.</p>
+<h2>What I&rsquo;d do differently</h2>
+<p>I&rsquo;d close three gaps I knew about.</p>
+<ul>
+<li><strong>Formal evals.</strong> I judged quality with thumbs and actions taken. I&rsquo;d build a formal eval set up front, so a change to the model or the prompts can be tested before customers see it.</li>
+<li><strong>Outcome measurement.</strong> I measured whether users acted. I didn&rsquo;t measure whether acting led to a better outcome for the program. I&rsquo;d close that loop.</li>
+<li><strong>Human-in-the-loop design.</strong> I&rsquo;d design explicitly where a person reviews or overrides what the AI recommends.</li>
+</ul>
+</article>
+<nav class="next col" aria-label="Next case study">
+<p>Next case study</p>
+<a href="/work/rest-api-connector/">One connector for any REST API &rarr;</a>
+</nav>
+</main>
+<footer class="wrap site-foot">
+<p><a href="/mystic-trinity-retreat/">I host meditation retreats.</a></p>
+<p>&copy; 2026 Kushaj Agarwal &middot; Bangalore</p>
+</footer>
+</body>
+</html>

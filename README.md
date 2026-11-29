@@ -1,29 +1,23 @@
-# kushaj.com portfolio: how to update
+# kushajjee-tech.github.io
 
-Everything lives in one file: `index.html`. No build step.
+Personal portfolio, served as static files by GitHub Pages (`main`, root). Plain HTML, CSS and a little vanilla JS: nothing runs on deploy.
 
-## Add a new job
-Find `EXPERIENCE` in index.html. Copy one `<div class="job">...</div>` block, paste it at the top, and edit the company, dates and bullets.
+## Layout
+- `index.html`, `work/<slug>/index.html`, `404.html`, `sitemap.xml`, `robots.txt`: generated, committed.
+- `content-drafts/`: the copy. `home.md` plus one Markdown file per case study. Edit these.
+- `tools/build.py`: renders the copy to HTML. `tools/diagrams.py`: generates the inline SVG diagrams.
+- `assets/`: CSS, JS, self-hosted fonts (Newsreader, Inter, JetBrains Mono), images.
 
-## Add a new case study
-1. Find `CASE STUDY 1`. Copy the whole `<article ...> ... </article>` block and paste it after the last case study.
-2. Give it a new `data-view` name, e.g. `data-view="new-project"` (letters, numbers, hyphens only).
-3. Replace the text, the 3 "at a glance" boxes and the diagram.
-4. Under `PROJECTS`, copy an `<a class="project">` block and set its link to `href="#new-project"`.
-5. Update the "Next case study" links so they still loop.
+## Change something
+```bash
+pip install markdown        # once
+python3 tools/diagrams.py   # only if a diagram changed
+python3 tools/build.py
+python3 -m http.server 8000 # preview at http://localhost:8000
+```
+Commit the generated files with the copy.
 
-## Add a small build
-Under "Other builds" in the Projects section, copy an `<li>` and edit it.
-
-## Update the intro
-Search for `class="summary"` and edit the paragraph.
-
-## Easiest option
-Send the details to Claude with this file and ask for the update.
-
-## Publish (GitHub Pages)
-Live at https://kushajjee-tech.github.io from the repo `kushajjee-tech.github.io`.
-To update: edit index.html, then commit and push (or ask Claude Code to "commit and push").
-
-## Adding a domain later
-Buy the domain, then in the repo go to Settings > Pages > Custom domain and follow GitHub's DNS steps.
+## Rules
+- Old v1 links (`/#axiamatic-aim`, `/#ai-onboarding`, `/#rest-connectors`) are redirected by a small inline script in `index.html`.
+- Other repos own these paths: `/hireloop-prototype/`, `/mystic-trinity-retreat/`, `/TaskForDT/`. Don't create folders with those names here.
+- The previous site is tagged `v1-final`.

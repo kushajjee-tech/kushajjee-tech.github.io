@@ -1,0 +1,23 @@
+<svg viewBox="0 0 420 426" role="img" aria-labelledby="t-nexla-before-after d-nexla-before-after" focusable="false">
+<title id="t-nexla-before-after">Launching a long-tail source at Nexla</title>
+<desc id="d-nexla-before-after">Before: a new data-source launch took about three weeks. After: a config feeds a config-driven wrapper that bundles REST pipelines, including API chaining and child calls, into a ready connector. Launches took under two days.</desc>
+<defs><marker id="ah-nexla-before-after" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-ext" x="30" y="14" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="39">Before</text>
+<text class="dg-s" x="46" y="59">A new data-source launch: about 3 weeks</text>
+<rect class="dg-box" x="30" y="97" width="360" height="75" rx="6"/>
+<text class="dg-t" x="46" y="122">After: config</text>
+<text class="dg-s" x="46" y="142">REST pipelines, including API chaining</text>
+<text class="dg-s" x="46" y="158">and child calls</text>
+<line class="dg-line" x1="210" y1="174" x2="210" y2="195" marker-end="url(#ah-nexla-before-after)"/>
+<rect class="dg-core" x="30" y="198" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="223">Config-driven wrapper</text>
+<text class="dg-s" x="46" y="243">Bundles the pipelines into a ready connector</text>
+<line class="dg-line" x1="210" y1="259" x2="210" y2="280" marker-end="url(#ah-nexla-before-after)"/>
+<rect class="dg-box" x="30" y="283" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="308">Ready connector</text>
+<text class="dg-s" x="46" y="328">For a long-tail source, such as Pendo</text>
+<line class="dg-line" x1="210" y1="344" x2="210" y2="365" marker-end="url(#ah-nexla-before-after)"/>
+<rect class="dg-ext" x="30" y="368" width="360" height="44" rx="6"/>
+<text class="dg-t" x="46" y="393">New launch: under 2 days</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg viewBox="0 0 420 629" role="img" aria-labelledby="t-platform-layers d-platform-layers" focusable="false">
+<title id="t-platform-layers">The AIM platform layers</title>
+<desc id="d-platform-layers">Five layers from the customer&#x27;s tools to the leader: Source Integrations, Metrics Library, Automated Pulsing, AI insights with recommended actions, and Ask AX.</desc>
+<defs><marker id="ah-platform-layers" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-ext" x="30" y="14" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="39">Customer&#x27;s enterprise tools</text>
+<text class="dg-s" x="46" y="59">Where the program&#x27;s data lives</text>
+<line class="dg-line" x1="210" y1="75" x2="210" y2="96" marker-end="url(#ah-platform-layers)"/>
+<rect class="dg-box" x="30" y="99" width="360" height="59" rx="6"/>
+<text class="dg-n" x="46" y="124">1</text>
+<text class="dg-t" x="68" y="124">Source Integrations</text>
+<text class="dg-s" x="46" y="144">Connect to the tools and pull data in</text>
+<line class="dg-line" x1="210" y1="160" x2="210" y2="181" marker-end="url(#ah-platform-layers)"/>
+<rect class="dg-box" x="30" y="184" width="360" height="59" rx="6"/>
+<text class="dg-n" x="46" y="209">2</text>
+<text class="dg-t" x="68" y="209">Metrics Library</text>
+<text class="dg-s" x="46" y="229">Standardise the data into metrics</text>
+<line class="dg-line" x1="210" y1="245" x2="210" y2="266" marker-end="url(#ah-platform-layers)"/>
+<rect class="dg-box" x="30" y="269" width="360" height="59" rx="6"/>
+<text class="dg-n" x="46" y="294">3</text>
+<text class="dg-t" x="68" y="294">Automated Pulsing</text>
+<text class="dg-s" x="46" y="314">Sits between the metrics and the insights</text>
+<line class="dg-line" x1="210" y1="330" x2="210" y2="351" marker-end="url(#ah-platform-layers)"/>
+<rect class="dg-core" x="30" y="354" width="360" height="91" rx="6"/>
+<text class="dg-n" x="46" y="379">4</text>
+<text class="dg-t" x="68" y="379">AI insights</text>
+<text class="dg-s" x="46" y="399">Flag what needs intervention</text>
+<text class="dg-s" x="46" y="415">Recommend next actions</text>
+<text class="dg-s" x="46" y="431">Let leaders take them in the platform</text>
+<line class="dg-line" x1="210" y1="447" x2="210" y2="468" marker-end="url(#ah-platform-layers)"/>
+<rect class="dg-box" x="30" y="471" width="360" height="59" rx="6"/>
+<text class="dg-n" x="46" y="496">5</text>
+<text class="dg-t" x="68" y="496">Ask AX</text>
+<text class="dg-s" x="46" y="516">Chat and voice assistant for diagnosing issues</text>
+<line class="dg-line" x1="210" y1="532" x2="210" y2="553" marker-end="url(#ah-platform-layers)"/>
+<rect class="dg-ext" x="30" y="556" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="581">Program leader</text>
+<text class="dg-s" x="46" y="601">Sees what needs intervention, acts on it</text>
+</svg>

@@ -1,0 +1,40 @@
+<svg viewBox="0 0 420 665" role="img" aria-labelledby="t-handoff-flow d-handoff-flow" focusable="false">
+<title id="t-handoff-flow">How Handoff works</title>
+<desc id="d-handoff-flow">Notes go to a model build that returns a playbook with questions ranked conflicts first. The model plans a dry run on each case. Code applies a hard-stop guard, which forces waiting and a handoff to the named person. Each case ends as done, draft, waiting or needs you. A taught answer becomes a patch to the playbook, and code refuses a patch that skips a hard stop.</desc>
+<defs><marker id="ah-handoff-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-ext" x="30" y="14" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="39">Your notes</text>
+<text class="dg-s" x="46" y="59">A job in your own messy words</text>
+<line class="dg-line" x1="210" y1="75" x2="210" y2="96" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-model" x="30" y="99" width="360" height="75" rx="6"/>
+<text class="dg-t" x="46" y="124">Build</text>
+<text class="dg-s" x="46" y="144">Three parallel model calls, one typed playbook</text>
+<text class="dg-s" x="46" y="160">Questions ranked conflicts first</text>
+<line class="dg-line" x1="210" y1="176" x2="210" y2="197" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-model" x="30" y="200" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="225">Dry run</text>
+<text class="dg-s" x="46" y="245">The model plans each of 8 test cases</text>
+<line class="dg-line" x1="210" y1="261" x2="210" y2="282" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-core" x="30" y="285" width="360" height="75" rx="6"/>
+<text class="dg-t" x="46" y="310">Hard-stop guard</text>
+<text class="dg-s" x="46" y="330">Forces “waiting” and a handoff</text>
+<text class="dg-s" x="46" y="346">to the person the stop names</text>
+<line class="dg-line" x1="210" y1="362" x2="210" y2="383" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-box" x="30" y="386" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="411">Result</text>
+<text class="dg-s" x="46" y="431">Done · Draft for you · Waiting · Needs you</text>
+<line class="dg-line" x1="210" y1="447" x2="210" y2="468" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-model" x="30" y="471" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="496">Teach</text>
+<text class="dg-s" x="46" y="516">Your answer becomes a rule in the playbook</text>
+<line class="dg-line" x1="210" y1="532" x2="210" y2="553" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-core" x="30" y="556" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="581">Safety check</text>
+<text class="dg-s" x="46" y="601">Refuses a patch that skips a hard stop</text>
+<rect class="dg-model" x="30" y="627" width="14" height="14" rx="3"/>
+<text class="dg-k" x="50" y="638">Model</text>
+<rect class="dg-core" x="111" y="627" width="14" height="14" rx="3"/>
+<text class="dg-k" x="131" y="638">Code</text>
+<rect class="dg-ext" x="185" y="627" width="14" height="14" rx="3"/>
+<text class="dg-k" x="205" y="638">You</text>
+</svg>

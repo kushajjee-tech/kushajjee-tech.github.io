@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handoff: an agentic AI build with hard stops | Kushaj Agarwal</title>
+<meta name="description" content="Handoff turns a job described in messy words into a playbook an AI agent can follow. It proves it with a dry run you can teach, and a taught answer can never override a fraud or security stop.">
+<link rel="canonical" href="https://kushajjee-tech.github.io/work/handoff/">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8F4">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101214">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Kushaj Agarwal">
+<meta property="og:title" content="Handoff: an agentic AI build with hard stops | Kushaj Agarwal">
+<meta property="og:description" content="Handoff turns a job described in messy words into a playbook an AI agent can follow. It proves it with a dry run you can teach, and a taught answer can never override a fraud or security stop.">
+<meta property="og:url" content="https://kushajjee-tech.github.io/work/handoff/">
+<meta property="og:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kushaj Agarwal. I build B2B products where AI and data have to be trustworthy.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Handoff: an agentic AI build with hard stops | Kushaj Agarwal">
+<meta name="twitter:description" content="Handoff turns a job described in messy words into a playbook an AI agent can follow. It proves it with a dry run you can teach, and a taught answer can never override a fraud or security stop.">
+<meta name="twitter:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
+<meta name="twitter:image:alt" content="Kushaj Agarwal. I build B2B products where AI and data have to be trustworthy.">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Handoff: explain a job once, and an agent learns it", "description": "Handoff turns a job described in messy words into a playbook an AI agent can follow. It proves it with a dry run you can teach, and a taught answer can never override a fraud or security stop.", "author": {"@type": "Person", "name": "Kushaj Agarwal", "url": "https://kushajjee-tech.github.io/"}, "mainEntityOfPage": "https://kushajjee-tech.github.io/work/handoff/"}</script>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap site-head">
+<a class="brand" href="/">Kushaj Agarwal</a>
+<nav class="nav" aria-label="Primary">
+<a href="/#work">Work</a><a href="/#trail">Trail</a><a href="/#contact">Contact</a>
+<button type="button" class="theme-btn" aria-label="Switch to dark mode">Dark</button>
+</nav>
+</header>
+<main id="main" class="wrap case">
+<a class="back" href="/#work">&larr; All work</a>
+<header class="case-head col">
+<p class="eyebrow">Independent build · Agentic AI</p>
+<h1>Handoff: explain a job once, and an agent learns it</h1>
+<p class="status"><span>● Live</span><a href="https://handoff-kushaj.vercel.app/" target="_blank" rel="noopener">Try it ↗</a><a href="https://github.com/kushajjee-tech/handoff" target="_blank" rel="noopener">Code ↗</a></p>
+<p class="lede">You describe a job in your own messy words. Handoff turns it into a playbook with rules, hard stops and what the agent may do on its own, then proves it with a dry run you can teach.</p>
+</header>
+<article class="col prose">
+<aside class="tldr" aria-label="Summary"><h2>TL;DR</h2><dl><div><dt>Problem</dt><dd>A job like refund requests lives in notes that disagree with each other. An agent can&rsquo;t be trusted with it until someone has resolved the conflicts and marked what it must never do alone.</dd></div><div><dt>My role</dt><dd>Solo. I defined the product, wrote the specs (V1 to V3) and shipped the prototype.</dd></div><div><dt>What shipped</dt><dd>A playbook builder, a question flow that asks about conflicts first, a dry run on test cases, a way to teach the agent, and trust levels it earns step by step.</dd></div><div><dt>Result</dt><dd>A public, working prototype with two sample jobs. A taught answer can never turn a fraud or security stop into &ldquo;done&rdquo;.</dd></div></dl></aside>
+<h2>Business context</h2>
+<p>Handoff is aimed at a founder or operations owner with a back-office job, such as vendor invoices or refund requests, who wants an AI employee to take it on.</p>
+<p>It is an independent build, at prototype stage. The two sample jobs run on recorded real runs, so anyone can click through at no cost to me.</p>
+<h2>The problem</h2>
+<p>Explaining a job is messy. There are steps, exceptions, people who approve, and instructions from different people that contradict each other.</p>
+<p>The refund sample shows it. Finance says refunds only within 30 days, no exceptions. The Head of CS says don&rsquo;t block a refund for an enterprise account at churn risk. Both are stated as firm rules, and the outcome flips depending on which one applies.</p>
+<figure class="shot"><img src="/assets/img/handoff-playbook.webp" width="1200" height="844" alt="Handoff&#x27;s Refund desk playbook. A conflict card puts Finance&#x27;s 30-day rule next to the Head of CS&#x27;s churn-risk exception and asks which one wins." loading="lazy" decoding="async"><figcaption>A real screenshot of the live prototype. The conflict is shown first, before anything runs.</figcaption></figure>
+<h2>My role</h2>
+<p>I defined the product and wrote the three spec versions that drive it. I shipped the prototype, including a script that re-runs both samples live and compares every case with its expected status.</p>
+<h2 id="decisions">Key decisions</h2>
+<h3>1. Ask about conflicts first, and never merge them</h3>
+<p><strong>The call.</strong> When two instructions contradict, the playbook keeps both as separate rules, each with who said it. Questions are ordered conflicts first, then gaps, then unsure, at most five.</p>
+<p><strong>What it changed.</strong> The owner decides who wins before the agent runs. Each suggested answer is flagged as a guess if it uses anything that isn&rsquo;t in the notes.</p>
+<h3>2. Put safety in code, not in the prompt</h3>
+<p><strong>The call.</strong> A hard stop is a risk the notes name, such as changed bank details, a legal threat or a fraud signal. When one triggers, code forces the case to &ldquo;waiting&rdquo; and hands it to the named person. It is never &ldquo;done&rdquo; and never a draft.</p>
+<p><strong>What it changed.</strong> A taught answer can never turn a fraud or security stop into &ldquo;done&rdquo;. If a teach asks the agent to skip or weaken a hard stop, it is refused and the playbook is left as it was.</p>
+<h3>3. Prove it before you trust it</h3>
+<p><strong>The call.</strong> Before any handoff, the agent does a dry run on eight test cases per sample, including two curveballs the playbook never mentions. Nothing touches real systems.</p>
+<p><strong>What it changed.</strong> Each case ends as done, draft for you, waiting, or needs you. When it needs you, the answer you give becomes a rule. A readiness label, computed in code and never by the model, says whether the playbook is ready for a supervised run or to hand off.</p>
+<h3>4. Make autonomy earned</h3>
+<p><strong>The call.</strong> Each kind of action has a level: Ask first, Draft, or Do. After 20 correct cases in a row, Handoff suggests moving it up one level. One mistake moves it back. Actions tied to a hard stop never move.</p>
+<p><strong>What it changed.</strong> Trust is a record, not a setting. In the prototype that history is simulated.</p>
+<h2>How it works</h2>
+<p>The model proposes. Code decides the parts that must not be wrong.</p>
+<figure class="figure"><div class="figure-box"><svg viewBox="0 0 420 665" role="img" aria-labelledby="t-handoff-flow d-handoff-flow" focusable="false">
+<title id="t-handoff-flow">How Handoff works</title>
+<desc id="d-handoff-flow">Notes go to a model build that returns a playbook with questions ranked conflicts first. The model plans a dry run on each case. Code applies a hard-stop guard, which forces waiting and a handoff to the named person. Each case ends as done, draft, waiting or needs you. A taught answer becomes a patch to the playbook, and code refuses a patch that skips a hard stop.</desc>
+<defs><marker id="ah-handoff-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-ext" x="30" y="14" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="39">Your notes</text>
+<text class="dg-s" x="46" y="59">A job in your own messy words</text>
+<line class="dg-line" x1="210" y1="75" x2="210" y2="96" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-model" x="30" y="99" width="360" height="75" rx="6"/>
+<text class="dg-t" x="46" y="124">Build</text>
+<text class="dg-s" x="46" y="144">Three parallel model calls, one typed playbook</text>
+<text class="dg-s" x="46" y="160">Questions ranked conflicts first</text>
+<line class="dg-line" x1="210" y1="176" x2="210" y2="197" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-model" x="30" y="200" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="225">Dry run</text>
+<text class="dg-s" x="46" y="245">The model plans each of 8 test cases</text>
+<line class="dg-line" x1="210" y1="261" x2="210" y2="282" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-core" x="30" y="285" width="360" height="75" rx="6"/>
+<text class="dg-t" x="46" y="310">Hard-stop guard</text>
+<text class="dg-s" x="46" y="330">Forces “waiting” and a handoff</text>
+<text class="dg-s" x="46" y="346">to the person the stop names</text>
+<line class="dg-line" x1="210" y1="362" x2="210" y2="383" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-box" x="30" y="386" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="411">Result</text>
+<text class="dg-s" x="46" y="431">Done · Draft for you · Waiting · Needs you</text>
+<line class="dg-line" x1="210" y1="447" x2="210" y2="468" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-model" x="30" y="471" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="496">Teach</text>
+<text class="dg-s" x="46" y="516">Your answer becomes a rule in the playbook</text>
+<line class="dg-line" x1="210" y1="532" x2="210" y2="553" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-core" x="30" y="556" width="360" height="59" rx="6"/>
+<text class="dg-t" x="46" y="581">Safety check</text>
+<text class="dg-s" x="46" y="601">Refuses a patch that skips a hard stop</text>
+<rect class="dg-model" x="30" y="627" width="14" height="14" rx="3"/>
+<text class="dg-k" x="50" y="638">Model</text>
+<rect class="dg-core" x="111" y="627" width="14" height="14" rx="3"/>
+<text class="dg-k" x="131" y="638">Code</text>
+<rect class="dg-ext" x="185" y="627" width="14" height="14" rx="3"/>
+<text class="dg-k" x="205" y="638">You</text>
+</svg></div><figcaption>A schematic of the Handoff flow. Teal outline: a model call. Dark outline: code.</figcaption></figure>
+<ul>
+<li><strong>Build.</strong> The notes go to three model calls in parallel: the path and goal, the rules and hard stops and people and trust levels, and the questions. Each returns a typed result, merged into one playbook.</li>
+<li><strong>Dry run.</strong> The model plans each case from the playbook. Code then applies the hard-stop guard to the result.</li>
+<li><strong>Teach.</strong> An answer becomes a patch to the playbook. A patch that skips a safety check is refused.</li>
+<li><strong>Replay.</strong> The samples replay recorded real runs by default. Your own notes run live, with a 25-second budget per call, a per-visitor limit and a daily cap. The API key stays on the server.</li>
+</ul>
+<p>The stack is Next.js, TypeScript and the Anthropic API, with typed outputs validated by Zod.</p>
+<h2>What shipped and results</h2>
+<figure class="shot"><img src="/assets/img/handoff-practice.webp" width="1200" height="844" alt="Handoff&#x27;s Practice tab for the Refund desk, showing counts of cases done, waiting, drafted for review and needing an answer." loading="lazy" decoding="async"><figcaption>A real screenshot of the live prototype. Eight cases, each ending in a status.</figcaption></figure>
+<ul>
+<li><strong>Two sample jobs.</strong> Vendor invoices, which is tidy, and refund requests, which is messy and contains a conflict.</li>
+<li><strong>Eight test cases per sample,</strong> including curveballs, with recorded runs.</li>
+<li><strong>A conflict-first question flow,</strong> a dry run, teaching, readiness and trust levels.</li>
+<li><strong>A public, working prototype</strong> you can try now, and public code.</li>
+</ul>
+</article>
+<nav class="next col" aria-label="Next case study">
+<p>Next case study</p>
+<a href="/work/ai-insights-platform/">From a CISO dashboard to an AI-first platform &rarr;</a>
+</nav>
+</main>
+<footer class="wrap site-foot">
+<p><a href="/mystic-trinity-retreat/">I host meditation retreats.</a></p>
+<p>&copy; 2026 Kushaj Agarwal &middot; Bangalore</p>
+</footer>
+</body>
+</html>
