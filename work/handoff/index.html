@@ -76,39 +76,70 @@
 <h3>2. Put safety in code, not in the prompt</h3>
 <p><strong>The call.</strong> A hard stop is a risk the notes name, such as changed bank details, a legal threat or a fraud signal. When one triggers, code forces the case to &ldquo;waiting&rdquo; and hands it to the named person. It is never &ldquo;done&rdquo; and never a draft.</p>
 <p><strong>What it changed.</strong> A taught answer can never turn a fraud or security stop into &ldquo;done&rdquo;. If a teach asks the agent to skip or weaken a hard stop, it is refused and the playbook is left as it was.</p>
-<figure class="figure v"><svg viewBox="0 0 440 292" role="img" aria-labelledby="t-v-handoff d-v-handoff" focusable="false">
+<figure class="figure v"><svg class="svg-d" viewBox="0 0 440 312" role="img" aria-labelledby="t-v-handoff d-v-handoff" focusable="false">
 <title id="t-v-handoff">What the model proposes versus what code lets through</title>
 <desc id="d-v-handoff">The model proposes an outcome for each case. The policy layer is code. A routine case passes through and ends as done, draft or needs you. A fraud or security stop is forced to waiting and handed to the person the stop names. A teach that skips a hard stop is refused and the playbook is left as it was.</desc>
 <defs><marker id="ah-v-handoff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
-<rect class="v-card-acc" x="0" y="24" width="92" height="218" rx="8"/>
-<text class="v-ma" x="12" y="50">MODEL</text>
-<text class="v-t" x="12" y="80">Proposes</text>
-<text class="v-s" x="12" y="100">an outcome</text>
-<text class="v-s" x="12" y="118">for each</text>
-<text class="v-s" x="12" y="136">case</text>
-<rect class="v-card-ink" x="160" y="24" width="30" height="218" rx="6"/>
-<text class="v-m" transform="rotate(-90 175 133)" x="175" y="137" text-anchor="middle">POLICY LAYER · CODE</text>
-<line class="v-line" x1="94" y1="57" x2="158" y2="57" marker-end="url(#ah-v-handoff)"/>
-<line class="v-line" x1="192" y1="57" x2="214" y2="57" marker-end="url(#ah-v-handoff)"/>
-<rect class="v-card" x="216" y="24" width="224" height="66" rx="8"/>
-<text class="v-m" x="230" y="46">ROUTINE CASE</text>
-<text class="v-t" x="230" y="68">Done, draft, or needs you</text>
-<line class="v-line" x1="94" y1="133" x2="158" y2="133" marker-end="url(#ah-v-handoff)"/>
-<line class="v-line-d" x1="192" y1="133" x2="214" y2="133" marker-end="url(#ah-v-handoff)"/>
-<rect class="v-card-ink" x="216" y="100" width="224" height="66" rx="8"/>
-<text class="v-m" x="230" y="122">FRAUD OR SECURITY STOP</text>
-<text class="v-t" x="230" y="144">Waiting</text>
-<text class="v-s" x="230" y="160">Handed to the named person</text>
-<line class="v-line" x1="94" y1="209" x2="158" y2="209" marker-end="url(#ah-v-handoff)"/>
-<line class="v-line-d" x1="192" y1="209" x2="214" y2="209" marker-end="url(#ah-v-handoff)"/>
-<rect class="v-card-ink" x="216" y="176" width="224" height="66" rx="8"/>
-<text class="v-m" x="230" y="198">A TEACH THAT SKIPS A STOP</text>
-<text class="v-t" x="230" y="220">Refused</text>
-<text class="v-s" x="230" y="236">Playbook left as it was</text>
-<line class="v-line" x1="0" y1="274" x2="28" y2="274"/>
-<text class="v-m" x="36" y="278">Passes through</text>
-<line class="v-line-d" x1="180" y1="274" x2="208" y2="274"/>
-<text class="v-m" x="216" y="278">Rerouted by code</text>
+<rect class="v-card-acc" x="0" y="24" width="100" height="244" rx="8"/>
+<text class="v-ma" x="14" y="50">MODEL</text>
+<text class="v-t" x="14" y="82">Proposes</text>
+<text class="v-s" x="14" y="102">an outcome</text>
+<text class="v-s" x="14" y="120">for each</text>
+<text class="v-s" x="14" y="138">case</text>
+<rect class="v-card-ink" x="166" y="24" width="30" height="244" rx="6"/>
+<text class="v-m" transform="rotate(-90 181 146)" x="181" y="150" text-anchor="middle">POLICY LAYER · CODE</text>
+<line class="v-line" x1="102" y1="62" x2="164" y2="62" marker-end="url(#ah-v-handoff)"/>
+<line class="v-line" x1="198" y1="62" x2="218" y2="62" marker-end="url(#ah-v-handoff)"/>
+<rect class="v-card" x="220" y="24" width="220" height="76" rx="8"/>
+<text class="v-m" x="234" y="48">ROUTINE CASE</text>
+<text class="v-t" x="234" y="70">Done, draft,</text>
+<text class="v-t" x="234" y="90">or needs you</text>
+<line class="v-line" x1="102" y1="146" x2="164" y2="146" marker-end="url(#ah-v-handoff)"/>
+<line class="v-line-d" x1="198" y1="146" x2="218" y2="146" marker-end="url(#ah-v-handoff)"/>
+<rect class="v-card-ink" x="220" y="108" width="220" height="76" rx="8"/>
+<text class="v-m" x="234" y="132">FRAUD OR SECURITY STOP</text>
+<text class="v-t" x="234" y="154">Waiting</text>
+<text class="v-s" x="234" y="174">Handed to the named person</text>
+<line class="v-line" x1="102" y1="230" x2="164" y2="230" marker-end="url(#ah-v-handoff)"/>
+<line class="v-line-d" x1="198" y1="230" x2="218" y2="230" marker-end="url(#ah-v-handoff)"/>
+<rect class="v-card-ink" x="220" y="192" width="220" height="76" rx="8"/>
+<text class="v-m" x="234" y="216">A TEACH THAT SKIPS A STOP</text>
+<text class="v-t" x="234" y="238">Refused</text>
+<text class="v-s" x="234" y="258">Playbook left as it was</text>
+<line class="v-line" x1="0" y1="294" x2="28" y2="294"/>
+<text class="v-m" x="36" y="299">Passes through</text>
+<line class="v-line-d" x1="190" y1="294" x2="218" y2="294"/>
+<text class="v-m" x="226" y="299">Rerouted by code</text>
+</svg><svg class="svg-m" viewBox="0 0 350 528" role="img" aria-labelledby="t-v-handoff-m d-v-handoff-m" focusable="false">
+<title id="t-v-handoff-m">What the model proposes versus what code lets through</title>
+<desc id="d-v-handoff-m">The model proposes an outcome for each case. The policy layer is code. A routine case passes through and ends as done, draft or needs you. A fraud or security stop is forced to waiting and handed to the person the stop names. A teach that skips a hard stop is refused and the playbook is left as it was.</desc>
+<defs><marker id="ah-v-handoff-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
+<rect class="v-card-acc" x="0" y="0" width="350" height="92" rx="8"/>
+<text class="v-ma" x="16" y="28">MODEL</text>
+<text class="v-t" x="16" y="56">Proposes an outcome</text>
+<text class="v-s" x="16" y="78">for each case</text>
+<line class="v-line" x1="175" y1="95" x2="175" y2="115" marker-end="url(#ah-v-handoff-m)"/>
+<rect class="v-card-ink" x="0" y="118" width="350" height="44" rx="8"/>
+<text class="v-m" x="175" y="146" text-anchor="middle">POLICY LAYER · CODE</text>
+<line class="v-line" x1="12" y1="164" x2="12" y2="402"/>
+<line class="v-line" x1="12" y1="212" x2="34" y2="212" marker-end="url(#ah-v-handoff-m)"/>
+<rect class="v-card" x="36" y="178" width="314" height="68" rx="8"/>
+<text class="v-m" x="50" y="205">ROUTINE CASE</text>
+<text class="v-t" x="50" y="230">Done, draft, or needs you</text>
+<line class="v-line-d" x1="12" y1="302" x2="34" y2="302" marker-end="url(#ah-v-handoff-m)"/>
+<rect class="v-card-ink" x="36" y="258" width="314" height="88" rx="8"/>
+<text class="v-m" x="50" y="285">FRAUD OR SECURITY STOP</text>
+<text class="v-t" x="50" y="310">Waiting</text>
+<text class="v-s" x="50" y="334">Handed to the named person</text>
+<line class="v-line-d" x1="12" y1="402" x2="34" y2="402" marker-end="url(#ah-v-handoff-m)"/>
+<rect class="v-card-ink" x="36" y="358" width="314" height="88" rx="8"/>
+<text class="v-m" x="50" y="385">A TEACH THAT SKIPS A STOP</text>
+<text class="v-t" x="50" y="410">Refused</text>
+<text class="v-s" x="50" y="434">Playbook left as it was</text>
+<line class="v-line" x1="0" y1="482" x2="28" y2="482"/>
+<text class="v-m" x="38" y="487">Passes through</text>
+<line class="v-line-d" x1="0" y1="510" x2="28" y2="510"/>
+<text class="v-m" x="38" y="515">Rerouted by code</text>
 </svg><figcaption>Notice: only the routine case passes straight through. The other two are rerouted by code. A schematic of the architecture.</figcaption></figure>
 <h3>3. Prove it before you trust it</h3>
 <p><strong>The call.</strong> Before any handoff, the agent does a dry run on eight test cases per sample, including two curveballs the playbook never mentions. Nothing touches real systems.</p>
@@ -119,45 +150,89 @@
 <p><strong>What it changed.</strong> Trust is a record, not a setting. In the prototype that history is simulated.</p>
 <h3>How it works</h3>
 <p>The model proposes. Code decides the parts that must not be wrong.</p>
-<figure class="figure"><svg viewBox="0 0 420 665" role="img" aria-labelledby="t-handoff-flow d-handoff-flow" focusable="false">
+<figure class="figure"><svg class="svg-d" viewBox="0 0 420 652" role="img" aria-labelledby="t-handoff-flow d-handoff-flow" focusable="false">
 <title id="t-handoff-flow">How Handoff works</title>
 <desc id="d-handoff-flow">Notes go to a model build that returns a playbook with questions ranked conflicts first. The model plans a dry run on each case. Code applies a hard-stop guard, which forces waiting and a handoff to the named person. Each case ends as done, draft, waiting or needs you. A taught answer becomes a patch to the playbook, and code refuses a patch that skips a hard stop.</desc>
 <defs><marker id="ah-handoff-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
-<rect class="dg-ext" x="30" y="14" width="360" height="59" rx="6"/>
+<rect class="dg-ext" x="30" y="14" width="360" height="56" rx="6"/>
 <text class="dg-t" x="46" y="39">Your notes</text>
-<text class="dg-s" x="46" y="59">A job in your own messy words</text>
-<line class="dg-line" x1="210" y1="75" x2="210" y2="96" marker-end="url(#ah-handoff-flow)"/>
-<rect class="dg-model" x="30" y="99" width="360" height="75" rx="6"/>
-<text class="dg-t" x="46" y="124">Build</text>
-<text class="dg-s" x="46" y="144">Three parallel model calls, one typed playbook</text>
-<text class="dg-s" x="46" y="160">Questions ranked conflicts first</text>
-<line class="dg-line" x1="210" y1="176" x2="210" y2="197" marker-end="url(#ah-handoff-flow)"/>
-<rect class="dg-model" x="30" y="200" width="360" height="59" rx="6"/>
-<text class="dg-t" x="46" y="225">Dry run</text>
-<text class="dg-s" x="46" y="245">The model plans each of 8 test cases</text>
-<line class="dg-line" x1="210" y1="261" x2="210" y2="282" marker-end="url(#ah-handoff-flow)"/>
-<rect class="dg-core" x="30" y="285" width="360" height="75" rx="6"/>
-<text class="dg-t" x="46" y="310">Hard-stop guard</text>
-<text class="dg-s" x="46" y="330">Forces “waiting” and a handoff</text>
-<text class="dg-s" x="46" y="346">to the person the stop names</text>
-<line class="dg-line" x1="210" y1="362" x2="210" y2="383" marker-end="url(#ah-handoff-flow)"/>
-<rect class="dg-box" x="30" y="386" width="360" height="59" rx="6"/>
-<text class="dg-t" x="46" y="411">Result</text>
-<text class="dg-s" x="46" y="431">Done · Draft for you · Waiting · Needs you</text>
-<line class="dg-line" x1="210" y1="447" x2="210" y2="468" marker-end="url(#ah-handoff-flow)"/>
-<rect class="dg-model" x="30" y="471" width="360" height="59" rx="6"/>
-<text class="dg-t" x="46" y="496">Teach</text>
-<text class="dg-s" x="46" y="516">Your answer becomes a rule in the playbook</text>
-<line class="dg-line" x1="210" y1="532" x2="210" y2="553" marker-end="url(#ah-handoff-flow)"/>
-<rect class="dg-core" x="30" y="556" width="360" height="59" rx="6"/>
-<text class="dg-t" x="46" y="581">Safety check</text>
-<text class="dg-s" x="46" y="601">Refuses a patch that skips a hard stop</text>
-<rect class="dg-model" x="30" y="627" width="14" height="14" rx="3"/>
-<text class="dg-k" x="50" y="638">Model</text>
-<rect class="dg-core" x="111" y="627" width="14" height="14" rx="3"/>
-<text class="dg-k" x="131" y="638">Code</text>
-<rect class="dg-ext" x="185" y="627" width="14" height="14" rx="3"/>
-<text class="dg-k" x="205" y="638">You</text>
+<text class="dg-s" x="46" y="57">A job in your own messy words</text>
+<line class="dg-line" x1="210" y1="72" x2="210" y2="93" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-model" x="30" y="96" width="360" height="73" rx="6"/>
+<text class="dg-t" x="46" y="121">Build</text>
+<text class="dg-s" x="46" y="139">Three parallel model calls, one typed playbook</text>
+<text class="dg-s" x="46" y="156">Questions ranked conflicts first</text>
+<line class="dg-line" x1="210" y1="171" x2="210" y2="192" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-model" x="30" y="195" width="360" height="56" rx="6"/>
+<text class="dg-t" x="46" y="220">Dry run</text>
+<text class="dg-s" x="46" y="238">The model plans each of 8 test cases</text>
+<line class="dg-line" x1="210" y1="253" x2="210" y2="274" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-core" x="30" y="277" width="360" height="73" rx="6"/>
+<text class="dg-t" x="46" y="302">Hard-stop guard</text>
+<text class="dg-s" x="46" y="320">Forces “waiting” and a handoff</text>
+<text class="dg-s" x="46" y="337">to the person the stop names</text>
+<line class="dg-line" x1="210" y1="352" x2="210" y2="373" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-box" x="30" y="376" width="360" height="56" rx="6"/>
+<text class="dg-t" x="46" y="401">Result</text>
+<text class="dg-s" x="46" y="419">Done · Draft for you · Waiting · Needs you</text>
+<line class="dg-line" x1="210" y1="434" x2="210" y2="455" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-model" x="30" y="458" width="360" height="56" rx="6"/>
+<text class="dg-t" x="46" y="483">Teach</text>
+<text class="dg-s" x="46" y="501">Your answer becomes a rule in the playbook</text>
+<line class="dg-line" x1="210" y1="516" x2="210" y2="537" marker-end="url(#ah-handoff-flow)"/>
+<rect class="dg-core" x="30" y="540" width="360" height="56" rx="6"/>
+<text class="dg-t" x="46" y="565">Safety check</text>
+<text class="dg-s" x="46" y="583">Refuses a patch that skips a hard stop</text>
+<rect class="dg-model" x="30" y="610" width="16" height="16" rx="3"/>
+<text class="dg-k" x="54" y="623">Model</text>
+<rect class="dg-core" x="118" y="610" width="16" height="16" rx="3"/>
+<text class="dg-k" x="142" y="623">Code</text>
+<rect class="dg-ext" x="198" y="610" width="16" height="16" rx="3"/>
+<text class="dg-k" x="222" y="623">You</text>
+</svg><svg class="svg-m" viewBox="0 0 350 816" role="img" aria-labelledby="t-handoff-flow-m d-handoff-flow-m" focusable="false">
+<title id="t-handoff-flow-m">How Handoff works</title>
+<desc id="d-handoff-flow-m">Notes go to a model build that returns a playbook with questions ranked conflicts first. The model plans a dry run on each case. Code applies a hard-stop guard, which forces waiting and a handoff to the named person. Each case ends as done, draft, waiting or needs you. A taught answer becomes a patch to the playbook, and code refuses a patch that skips a hard stop.</desc>
+<defs><marker id="ah-handoff-flow-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
+<rect class="dg-ext" x="14" y="14" width="322" height="65" rx="6"/>
+<text class="dg-t" x="30" y="42">Your notes</text>
+<text class="dg-s" x="30" y="64">A job in your own messy words</text>
+<line class="dg-line" x1="175" y1="81" x2="175" y2="100" marker-end="url(#ah-handoff-flow-m)"/>
+<rect class="dg-model" x="14" y="103" width="322" height="107" rx="6"/>
+<text class="dg-t" x="30" y="131">Build</text>
+<text class="dg-s" x="30" y="153">Three parallel model calls, one</text>
+<text class="dg-s" x="30" y="174">typed playbook Questions ranked</text>
+<text class="dg-s" x="30" y="195">conflicts first</text>
+<line class="dg-line" x1="175" y1="212" x2="175" y2="231" marker-end="url(#ah-handoff-flow-m)"/>
+<rect class="dg-model" x="14" y="234" width="322" height="86" rx="6"/>
+<text class="dg-t" x="30" y="262">Dry run</text>
+<text class="dg-s" x="30" y="284">The model plans each of 8 test</text>
+<text class="dg-s" x="30" y="305">cases</text>
+<line class="dg-line" x1="175" y1="322" x2="175" y2="341" marker-end="url(#ah-handoff-flow-m)"/>
+<rect class="dg-core" x="14" y="344" width="322" height="86" rx="6"/>
+<text class="dg-t" x="30" y="372">Hard-stop guard</text>
+<text class="dg-s" x="30" y="394">Forces “waiting” and a handoff to</text>
+<text class="dg-s" x="30" y="415">the person the stop names</text>
+<line class="dg-line" x1="175" y1="432" x2="175" y2="451" marker-end="url(#ah-handoff-flow-m)"/>
+<rect class="dg-box" x="14" y="454" width="322" height="86" rx="6"/>
+<text class="dg-t" x="30" y="482">Result</text>
+<text class="dg-s" x="30" y="504">Done · Draft for you · Waiting ·</text>
+<text class="dg-s" x="30" y="525">Needs you</text>
+<line class="dg-line" x1="175" y1="542" x2="175" y2="561" marker-end="url(#ah-handoff-flow-m)"/>
+<rect class="dg-model" x="14" y="564" width="322" height="86" rx="6"/>
+<text class="dg-t" x="30" y="592">Teach</text>
+<text class="dg-s" x="30" y="614">Your answer becomes a rule in the</text>
+<text class="dg-s" x="30" y="635">playbook</text>
+<line class="dg-line" x1="175" y1="652" x2="175" y2="671" marker-end="url(#ah-handoff-flow-m)"/>
+<rect class="dg-core" x="14" y="674" width="322" height="86" rx="6"/>
+<text class="dg-t" x="30" y="702">Safety check</text>
+<text class="dg-s" x="30" y="724">Refuses a patch that skips a hard</text>
+<text class="dg-s" x="30" y="745">stop</text>
+<rect class="dg-model" x="14" y="774" width="16" height="16" rx="3"/>
+<text class="dg-k" x="38" y="787">Model</text>
+<rect class="dg-core" x="107" y="774" width="16" height="16" rx="3"/>
+<text class="dg-k" x="131" y="787">Code</text>
+<rect class="dg-ext" x="191" y="774" width="16" height="16" rx="3"/>
+<text class="dg-k" x="215" y="787">You</text>
 </svg><figcaption>Notice: dark outline is code, cobalt outline is a model call. A schematic of the Handoff flow.</figcaption></figure>
 <ul>
 <li><strong>Build.</strong> The notes go to three model calls in parallel: the path and goal, the rules and hard stops and people and trust levels, and the questions. Each returns a typed result, merged into one playbook.</li>

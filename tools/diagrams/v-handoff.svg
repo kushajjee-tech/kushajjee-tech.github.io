@@ -1,34 +1,35 @@
-<svg viewBox="0 0 440 292" role="img" aria-labelledby="t-v-handoff d-v-handoff" focusable="false">
+<svg viewBox="0 0 440 312" role="img" aria-labelledby="t-v-handoff d-v-handoff" focusable="false">
 <title id="t-v-handoff">What the model proposes versus what code lets through</title>
 <desc id="d-v-handoff">The model proposes an outcome for each case. The policy layer is code. A routine case passes through and ends as done, draft or needs you. A fraud or security stop is forced to waiting and handed to the person the stop names. A teach that skips a hard stop is refused and the playbook is left as it was.</desc>
 <defs><marker id="ah-v-handoff" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
-<rect class="v-card-acc" x="0" y="24" width="92" height="218" rx="8"/>
-<text class="v-ma" x="12" y="50">MODEL</text>
-<text class="v-t" x="12" y="80">Proposes</text>
-<text class="v-s" x="12" y="100">an outcome</text>
-<text class="v-s" x="12" y="118">for each</text>
-<text class="v-s" x="12" y="136">case</text>
-<rect class="v-card-ink" x="160" y="24" width="30" height="218" rx="6"/>
-<text class="v-m" transform="rotate(-90 175 133)" x="175" y="137" text-anchor="middle">POLICY LAYER · CODE</text>
-<line class="v-line" x1="94" y1="57" x2="158" y2="57" marker-end="url(#ah-v-handoff)"/>
-<line class="v-line" x1="192" y1="57" x2="214" y2="57" marker-end="url(#ah-v-handoff)"/>
-<rect class="v-card" x="216" y="24" width="224" height="66" rx="8"/>
-<text class="v-m" x="230" y="46">ROUTINE CASE</text>
-<text class="v-t" x="230" y="68">Done, draft, or needs you</text>
-<line class="v-line" x1="94" y1="133" x2="158" y2="133" marker-end="url(#ah-v-handoff)"/>
-<line class="v-line-d" x1="192" y1="133" x2="214" y2="133" marker-end="url(#ah-v-handoff)"/>
-<rect class="v-card-ink" x="216" y="100" width="224" height="66" rx="8"/>
-<text class="v-m" x="230" y="122">FRAUD OR SECURITY STOP</text>
-<text class="v-t" x="230" y="144">Waiting</text>
-<text class="v-s" x="230" y="160">Handed to the named person</text>
-<line class="v-line" x1="94" y1="209" x2="158" y2="209" marker-end="url(#ah-v-handoff)"/>
-<line class="v-line-d" x1="192" y1="209" x2="214" y2="209" marker-end="url(#ah-v-handoff)"/>
-<rect class="v-card-ink" x="216" y="176" width="224" height="66" rx="8"/>
-<text class="v-m" x="230" y="198">A TEACH THAT SKIPS A STOP</text>
-<text class="v-t" x="230" y="220">Refused</text>
-<text class="v-s" x="230" y="236">Playbook left as it was</text>
-<line class="v-line" x1="0" y1="274" x2="28" y2="274"/>
-<text class="v-m" x="36" y="278">Passes through</text>
-<line class="v-line-d" x1="180" y1="274" x2="208" y2="274"/>
-<text class="v-m" x="216" y="278">Rerouted by code</text>
+<rect class="v-card-acc" x="0" y="24" width="100" height="244" rx="8"/>
+<text class="v-ma" x="14" y="50">MODEL</text>
+<text class="v-t" x="14" y="82">Proposes</text>
+<text class="v-s" x="14" y="102">an outcome</text>
+<text class="v-s" x="14" y="120">for each</text>
+<text class="v-s" x="14" y="138">case</text>
+<rect class="v-card-ink" x="166" y="24" width="30" height="244" rx="6"/>
+<text class="v-m" transform="rotate(-90 181 146)" x="181" y="150" text-anchor="middle">POLICY LAYER · CODE</text>
+<line class="v-line" x1="102" y1="62" x2="164" y2="62" marker-end="url(#ah-v-handoff)"/>
+<line class="v-line" x1="198" y1="62" x2="218" y2="62" marker-end="url(#ah-v-handoff)"/>
+<rect class="v-card" x="220" y="24" width="220" height="76" rx="8"/>
+<text class="v-m" x="234" y="48">ROUTINE CASE</text>
+<text class="v-t" x="234" y="70">Done, draft,</text>
+<text class="v-t" x="234" y="90">or needs you</text>
+<line class="v-line" x1="102" y1="146" x2="164" y2="146" marker-end="url(#ah-v-handoff)"/>
+<line class="v-line-d" x1="198" y1="146" x2="218" y2="146" marker-end="url(#ah-v-handoff)"/>
+<rect class="v-card-ink" x="220" y="108" width="220" height="76" rx="8"/>
+<text class="v-m" x="234" y="132">FRAUD OR SECURITY STOP</text>
+<text class="v-t" x="234" y="154">Waiting</text>
+<text class="v-s" x="234" y="174">Handed to the named person</text>
+<line class="v-line" x1="102" y1="230" x2="164" y2="230" marker-end="url(#ah-v-handoff)"/>
+<line class="v-line-d" x1="198" y1="230" x2="218" y2="230" marker-end="url(#ah-v-handoff)"/>
+<rect class="v-card-ink" x="220" y="192" width="220" height="76" rx="8"/>
+<text class="v-m" x="234" y="216">A TEACH THAT SKIPS A STOP</text>
+<text class="v-t" x="234" y="238">Refused</text>
+<text class="v-s" x="234" y="258">Playbook left as it was</text>
+<line class="v-line" x1="0" y1="294" x2="28" y2="294"/>
+<text class="v-m" x="36" y="299">Passes through</text>
+<line class="v-line-d" x1="190" y1="294" x2="218" y2="294"/>
+<text class="v-m" x="226" y="299">Rerouted by code</text>
 </svg>

@@ -84,7 +84,10 @@ def inline_md(s):
 
 
 def svg(name):
-    return (DIAGRAMS / f"{name}.svg").read_text(encoding="utf-8").strip()
+    """Both drawings of a diagram: the wide one and the phone one. CSS shows one of them."""
+    wide = (DIAGRAMS / f"{name}.svg").read_text(encoding="utf-8").strip().replace("<svg ", '<svg class="svg-d" ', 1)
+    phone = (DIAGRAMS / f"{name}.m.svg").read_text(encoding="utf-8").strip().replace("<svg ", '<svg class="svg-m" ', 1)
+    return wide + phone
 
 
 # ---------------------------------------------------------------- page chrome
@@ -208,12 +211,13 @@ def build_home(d):
 
     xp_rows = []
     for it in xp["items"]:
-        more = f'<a class="lnk" href="{esc(it["href"])}">Case study &rarr;</a>' if it.get("href") else ""
+        more = f'<p class="xp-more"><a class="lnk" href="{esc(it["href"])}">Case study &rarr;</a></p>' if it.get("href") else ""
         xp_rows.append(f"""<li class="xp-row reveal">
 <p class="xp-when">{txt(it["name"])}</p>
 <div>
 <p class="xp-who">{txt(it["company"])} <span>&middot; {txt(it["role"])}</span></p>
-<p class="xp-res">{txt(it["result"])}{more}</p>
+<p class="xp-res">{txt(it["result"])}</p>
+{more}
 </div>
 </li>""")
 

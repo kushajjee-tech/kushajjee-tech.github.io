@@ -1,26 +1,26 @@
-<svg viewBox="0 0 440 356" role="img" aria-labelledby="t-v-ask-ax d-v-ask-ax" focusable="false">
+<svg viewBox="0 0 440 366" role="img" aria-labelledby="t-v-ask-ax d-v-ask-ax" focusable="false">
 <title id="t-v-ask-ax">The same recommendation, before and after citations</title>
 <desc id="d-v-ask-ax">Before: a recommendation with no visible source, and executives don&#x27;t act. After: the same recommendation with a citation to the underlying data, and leaders act. My assumption was that recommendations were too granular. Users showed they couldn&#x27;t see where each one came from.</desc>
 <defs><marker id="ah-v-ask-ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
 <text class="v-m" x="0" y="14">BEFORE</text>
-<text class="v-ma" x="240" y="14">AFTER</text>
-<rect class="v-card" x="0" y="26" width="200" height="122" rx="8"/>
+<text class="v-ma" x="235" y="14">AFTER</text>
+<rect class="v-card" x="0" y="26" width="205" height="122" rx="8"/>
 <text class="v-t" x="16" y="54">Recommendation</text>
-<rect class="v-ext" x="16" y="70" width="168" height="44" rx="8"/>
-<text class="v-s" x="100" y="97" text-anchor="middle">No visible source</text>
-<rect class="v-card-acc" x="240" y="26" width="200" height="122" rx="8"/>
-<text class="v-t" x="256" y="54">Recommendation</text>
-<rect class="v-chip" x="252" y="70" width="176" height="44" rx="22"/>
-<text class="v-chip-t" x="340" y="97" text-anchor="middle">Cited: underlying data ↗</text>
-<line class="v-line" x1="100" y1="152" x2="100" y2="180" marker-end="url(#ah-v-ask-ax)"/>
-<line class="v-line" x1="340" y1="152" x2="340" y2="180" marker-end="url(#ah-v-ask-ax)"/>
-<rect class="v-row" x="0" y="184" width="200" height="40" rx="20"/>
-<text class="v-s" x="100" y="209" text-anchor="middle">Executives don&#x27;t act</text>
-<rect class="v-btn" x="240" y="184" width="200" height="40" rx="20"/>
-<text class="v-on" x="340" y="209" text-anchor="middle">Leaders act</text>
+<rect class="v-ext" x="14" y="70" width="177" height="44" rx="8"/>
+<text class="v-s" x="102" y="97" text-anchor="middle">No visible source</text>
+<rect class="v-card-acc" x="235" y="26" width="205" height="122" rx="8"/>
+<text class="v-t" x="251" y="54">Recommendation</text>
+<rect class="v-chip" x="247" y="70" width="181" height="44" rx="22"/>
+<text class="v-chip-t" x="337" y="97" text-anchor="middle">Cited: underlying data ↗</text>
+<line class="v-line" x1="102" y1="152" x2="102" y2="180" marker-end="url(#ah-v-ask-ax)"/>
+<line class="v-line" x1="337" y1="152" x2="337" y2="180" marker-end="url(#ah-v-ask-ax)"/>
+<rect class="v-row" x="0" y="184" width="205" height="40" rx="20"/>
+<text class="v-s" x="102" y="209" text-anchor="middle">Executives don&#x27;t act</text>
+<rect class="v-btn" x="235" y="184" width="205" height="40" rx="20"/>
+<text class="v-on" x="337" y="209" text-anchor="middle">Leaders act</text>
 <line class="v-grid" x1="0" y1="250" x2="440" y2="250"/>
-<text class="v-m" x="0" y="274">MY ASSUMPTION</text>
-<text class="v-s v-strike" x="0" y="294">The recommendations were too granular.</text>
-<text class="v-ma" x="0" y="324">WHAT USERS SHOWED</text>
-<text class="v-t" x="0" y="344">They couldn&#x27;t see where each one came from.</text>
+<text class="v-m" x="0" y="276">MY ASSUMPTION</text>
+<text class="v-s v-strike" x="0" y="298">The recommendations were too granular.</text>
+<text class="v-ma" x="0" y="330">WHAT USERS SHOWED</text>
+<text class="v-t" x="0" y="352">They couldn&#x27;t see where each one came from.</text>
 </svg>

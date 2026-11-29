@@ -1,62 +1,80 @@
 #!/usr/bin/env python3
-"""Generates the inline SVG diagrams in tools/diagrams/. Run: python3 tools/diagrams.py
+"""Generates the stepwise flow diagrams on the case pages: tools/diagrams/<name>.svg (wide) and <name>.m.svg (phones).
 
-Every diagram is a vertical flow, 420 units wide, so it stays legible at 375px.
-Colours are CSS classes defined in assets/css/site.css, so one file works in light and dark.
+    python3 tools/diagrams.py
+
+Each diagram is a vertical flow. The wide version is 420 units across (rendered about 1.3x on desktop).
+The phone version is 350 units across with 14.5px+ labels and wrapped text, so it renders about 1:1 on a 390px screen
+and nothing is smaller than 14px. Colours and font sizes are CSS classes in assets/css/site.css.
 Only describe what the case-study copy states: these are schematics, not screenshots.
 """
 from html import escape
 from pathlib import Path
 
 OUT = Path(__file__).parent / "diagrams"
-W, BX, BW, GAP = 420, 30, 360, 26
 
 
-def box_h(sub):
-    return 44 if not sub else 43 + 16 * len(sub)
+def wrap_words(text, width):
+    lines, cur = [], ""
+    for w in text.split():
+        if cur and len(cur) + 1 + len(w) > width:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = f"{cur} {w}".strip()
+    if cur:
+        lines.append(cur)
+    return lines
 
 
 def flow(name, title, desc, items, legend=None):
-    """items: dicts with label, sub (list[str]), kind in box|model|core|ext, num (optional), note (optional right-aligned mono)."""
-    y = 14
-    parts, tops = [], []
-    for i, it in enumerate(items):
-        sub = it.get("sub", [])
-        h = box_h(sub)
-        tops.append((y, h))
-        cls = {"box": "dg-box", "model": "dg-model", "core": "dg-core", "ext": "dg-ext"}[it.get("kind", "box")]
-        parts.append(f'<rect class="{cls}" x="{BX}" y="{y}" width="{BW}" height="{h}" rx="6"/>')
-        tx = BX + 16
-        if it.get("num"):
-            parts.append(f'<text class="dg-n" x="{tx}" y="{y + 25}">{escape(str(it["num"]))}</text>')
-            tx += 22
-        parts.append(f'<text class="dg-t" x="{tx}" y="{y + 25}">{escape(it["label"])}</text>')
-        for j, line in enumerate(sub):
-            parts.append(f'<text class="dg-s" x="{BX + 16}" y="{y + 45 + 16 * j}">{escape(line)}</text>')
-        y += h
-        if i < len(items) - 1:
-            sep = it.get("gap", GAP)
-            if not it.get("no_arrow"):
-                parts.append(f'<line class="dg-line" x1="{W // 2}" y1="{y + 2}" x2="{W // 2}" y2="{y + sep - 3}" marker-end="url(#ah-{name})"/>')
-            if it.get("arrow_note"):
-                parts.append(f'<text class="dg-k" x="{W // 2 + 10}" y="{y + sep - 8}">{escape(it["arrow_note"])}</text>')
-            y += sep
-    if legend:
-        y += 22
-        lx = BX
-        for cls, text in legend:
-            parts.append(f'<rect class="{cls}" x="{lx}" y="{y - 10}" width="14" height="14" rx="3"/>')
-            parts.append(f'<text class="dg-k" x="{lx + 20}" y="{y + 1}">{escape(text)}</text>')
-            lx += 20 + 7 * len(text) + 26
-        y += 14
-    h_total = y + 14
-    svg = (
-        f'<svg viewBox="0 0 {W} {h_total}" role="img" aria-labelledby="t-{name} d-{name}" focusable="false">\n'
-        f'<title id="t-{name}">{escape(title)}</title>\n<desc id="d-{name}">{escape(desc)}</desc>\n'
-        f'<defs><marker id="ah-{name}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>\n'
-        + "\n".join(parts) + "\n</svg>\n"
-    )
-    (OUT / f"{name}.svg").write_text(svg, encoding="utf-8")
+    for mobile in (False, True):
+        W, BX, BW = (350, 14, 322) if mobile else (420, 30, 360)
+        ty, sub0, step, pad, gap = (28, 25, 21, 16, 24) if mobile else (25, 21, 17, 14, 26)
+        nm = f"{name}-m" if mobile else name
+        y = 14
+        parts = []
+        for i, it in enumerate(items):
+            num = it.get("num")
+            if mobile:
+                tl = wrap_words(it["label"], 25 if num else 29)
+                sub = wrap_words(" ".join(it.get("sub", [])), 34) if it.get("sub") else []
+            else:
+                tl = [it["label"]]
+                sub = it.get("sub", [])
+            h = ty + step * (len(tl) - 1) + (sub0 - 4 + step * (len(sub) - 1) + pad if sub else 18)
+            cls = {"box": "dg-box", "model": "dg-model", "core": "dg-core", "ext": "dg-ext"}[it.get("kind", "box")]
+            parts.append(f'<rect class="{cls}" x="{BX}" y="{y}" width="{BW}" height="{h}" rx="6"/>')
+            tx = BX + 16
+            if num:
+                parts.append(f'<text class="dg-n" x="{tx}" y="{y + ty}">{escape(str(num))}</text>')
+                tx += 26 if mobile else 22
+            for j, line in enumerate(tl):
+                parts.append(f'<text class="dg-t" x="{tx}" y="{y + ty + step * j}">{escape(line)}</text>')
+            base = y + ty + step * (len(tl) - 1) + sub0 - 3
+            for j, line in enumerate(sub):
+                parts.append(f'<text class="dg-s" x="{BX + 16}" y="{base + step * j}">{escape(line)}</text>')
+            y += h
+            if i < len(items) - 1:
+                sep = it.get("gap", gap)
+                if not it.get("no_arrow"):
+                    parts.append(f'<line class="dg-line" x1="{W // 2}" y1="{y + 2}" x2="{W // 2}" y2="{y + sep - 3}" marker-end="url(#ah-{nm})"/>')
+                y += sep
+        if legend:
+            y += 26
+            lx = BX
+            for cls, text in legend:
+                parts.append(f'<rect class="{cls}" x="{lx}" y="{y - 12}" width="16" height="16" rx="3"/>')
+                parts.append(f'<text class="dg-k" x="{lx + 24}" y="{y + 1}">{escape(text)}</text>')
+                lx += 24 + int(len(text) * (9 if mobile else 8)) + 24
+            y += 16
+        svg = (
+            f'<svg viewBox="0 0 {W} {y + 14}" role="img" aria-labelledby="t-{nm} d-{nm}" focusable="false">\n'
+            f'<title id="t-{nm}">{escape(title)}</title>\n<desc id="d-{nm}">{escape(desc)}</desc>\n'
+            f'<defs><marker id="ah-{nm}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>\n'
+            + "\n".join(parts) + "\n</svg>\n"
+        )
+        (OUT / (f"{name}.m.svg" if mobile else f"{name}.svg")).write_text(svg, encoding="utf-8")
 
 
 def main():

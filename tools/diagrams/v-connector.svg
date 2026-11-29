@@ -1,4 +1,4 @@
-<svg viewBox="0 0 440 330" role="img" aria-labelledby="t-v-connector d-v-connector" focusable="false">
+<svg viewBox="0 0 440 340" role="img" aria-labelledby="t-v-connector d-v-connector" focusable="false">
 <title id="t-v-connector">Many sources, one generic REST connector</title>
 <desc id="d-v-connector">At Hevo, one generic REST connector took in 35+ new sources in under 3 months and fed 200+ live customer pipelines. The user supplies a URL, auth, pagination and a records path. At Nexla, a config layer on top cut new source launches from about 3 weeks to under 2 days.</desc>
 <defs><marker id="ah-v-connector" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
@@ -10,41 +10,41 @@
 <rect class="v-pill" x="0" y="128" width="92" height="18" rx="9"/>
 <rect class="v-pill" x="0" y="152" width="92" height="18" rx="9"/>
 <rect class="v-pill" x="0" y="176" width="92" height="18" rx="9"/>
-<line class="v-fan" x1="92" y1="17" x2="192" y2="28.0"/>
-<line class="v-fan" x1="92" y1="41" x2="192" y2="47.4"/>
-<line class="v-fan" x1="92" y1="65" x2="192" y2="66.9"/>
-<line class="v-fan" x1="92" y1="89" x2="192" y2="86.3"/>
-<line class="v-fan" x1="92" y1="113" x2="192" y2="105.7"/>
-<line class="v-fan" x1="92" y1="137" x2="192" y2="125.1"/>
-<line class="v-fan" x1="92" y1="161" x2="192" y2="144.6"/>
-<line class="v-fan" x1="92" y1="185" x2="192" y2="164.0"/>
-<text class="v-t" x="0" y="214">35+ new sources</text>
-<text class="v-s" x="0" y="232">in under 3 months</text>
-<rect class="v-card-acc" x="192" y="20" width="120" height="152" rx="10"/>
-<text class="v-ma" x="252" y="70" text-anchor="middle">ONE GENERIC</text>
-<text class="v-t" x="252" y="94" text-anchor="middle">REST</text>
-<text class="v-t" x="252" y="114" text-anchor="middle">connector</text>
-<text class="v-s" x="252" y="146" text-anchor="middle">URL · Auth</text>
-<text class="v-s" x="252" y="162" text-anchor="middle">Pagination · Path</text>
-<line class="v-fan" x1="312" y1="28.0" x2="392" y2="17"/>
+<line class="v-fan" x1="92" y1="17" x2="184" y2="28.0"/>
+<line class="v-fan" x1="332" y1="28.0" x2="392" y2="17"/>
 <rect class="v-bar-acc" x="392" y="8" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="312" y1="47.4" x2="392" y2="41"/>
+<line class="v-fan" x1="92" y1="41" x2="184" y2="47.4"/>
+<line class="v-fan" x1="332" y1="47.4" x2="392" y2="41"/>
 <rect class="v-bar-acc" x="392" y="32" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="312" y1="66.9" x2="392" y2="65"/>
+<line class="v-fan" x1="92" y1="65" x2="184" y2="66.9"/>
+<line class="v-fan" x1="332" y1="66.9" x2="392" y2="65"/>
 <rect class="v-bar-acc" x="392" y="56" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="312" y1="86.3" x2="392" y2="89"/>
+<line class="v-fan" x1="92" y1="89" x2="184" y2="86.3"/>
+<line class="v-fan" x1="332" y1="86.3" x2="392" y2="89"/>
 <rect class="v-bar-acc" x="392" y="80" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="312" y1="105.7" x2="392" y2="113"/>
+<line class="v-fan" x1="92" y1="113" x2="184" y2="105.7"/>
+<line class="v-fan" x1="332" y1="105.7" x2="392" y2="113"/>
 <rect class="v-bar-acc" x="392" y="104" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="312" y1="125.1" x2="392" y2="137"/>
+<line class="v-fan" x1="92" y1="137" x2="184" y2="125.1"/>
+<line class="v-fan" x1="332" y1="125.1" x2="392" y2="137"/>
 <rect class="v-bar-acc" x="392" y="128" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="312" y1="144.6" x2="392" y2="161"/>
+<line class="v-fan" x1="92" y1="161" x2="184" y2="144.6"/>
+<line class="v-fan" x1="332" y1="144.6" x2="392" y2="161"/>
 <rect class="v-bar-acc" x="392" y="152" width="48" height="18" rx="9"/>
-<line class="v-fan" x1="312" y1="164.0" x2="392" y2="185"/>
+<line class="v-fan" x1="92" y1="185" x2="184" y2="164.0"/>
+<line class="v-fan" x1="332" y1="164.0" x2="392" y2="185"/>
 <rect class="v-bar-acc" x="392" y="176" width="48" height="18" rx="9"/>
-<text class="v-t" x="440" y="214" text-anchor="end">200+ live</text>
-<text class="v-s" x="440" y="232" text-anchor="end">customer pipelines</text>
-<rect class="v-card" x="0" y="258" width="440" height="62" rx="8"/>
-<text class="v-m" x="16" y="282">AT NEXLA</text>
-<text class="v-s" x="16" y="306">A config layer on top: ~3 weeks to under 2 days</text>
+<rect class="v-card-acc" x="184" y="20" width="148" height="152" rx="10"/>
+<text class="v-ma" x="258" y="62" text-anchor="middle">ONE GENERIC</text>
+<text class="v-t" x="258" y="88" text-anchor="middle">REST</text>
+<text class="v-t" x="258" y="108" text-anchor="middle">connector</text>
+<text class="v-s" x="258" y="140" text-anchor="middle">URL · Auth</text>
+<text class="v-s" x="258" y="160" text-anchor="middle">Pagination · Path</text>
+<text class="v-t" x="0" y="216">35+ new sources</text>
+<text class="v-s" x="0" y="236">in under 3 months</text>
+<text class="v-t" x="440" y="216" text-anchor="end">200+ live</text>
+<text class="v-s" x="440" y="236" text-anchor="end">customer pipelines</text>
+<rect class="v-card" x="0" y="262" width="440" height="66" rx="8"/>
+<text class="v-m" x="16" y="286">AT NEXLA</text>
+<text class="v-s" x="16" y="312">A config layer on top: ~3 weeks to under 2 days</text>
 </svg>

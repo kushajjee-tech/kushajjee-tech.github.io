@@ -11,7 +11,7 @@ Personal portfolio, served as static files by GitHub Pages (`main`, root). Plain
 ## Change something
 ```bash
 pip install markdown        # once
-python3 tools/diagrams.py   # only if a diagram changed
+python3 tools/diagrams.py && python3 tools/visuals.py   # only if a diagram changed (each draws a wide and a phone version)
 python3 tools/build.py
 python3 -m http.server 8000 # preview at http://localhost:8000
 ```
