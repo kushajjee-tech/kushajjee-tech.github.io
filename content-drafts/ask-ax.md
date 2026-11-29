@@ -1,7 +1,7 @@
 ---
 slug: ask-ax
-title: Ask AX, and why executives didn't trust AI recommendations
-meta_title: Ask AX: why executives didn't trust AI recommendations | Kushaj Agarwal
+title: Why executives ignored AI recommendations, and the fix
+meta_title: Why executives ignored AI recommendations, and the fix | Kushaj Agarwal
 description: I owned Ask AX, a chat and voice assistant for executives, from scratch. Leaders weren't acting on its recommendations until we showed where each one came from.
 eyebrow: Axiamatic · Product Manager · Agentic AI
 lede: Executives weren't acting on the AI's recommendations. I assumed I knew why. Talking to users showed I was wrong.
@@ -14,13 +14,13 @@ next: rest-api-connector
 - **Result** Executives reach the root cause of an issue in minutes. Once citations were added, leaders began acting on recommendations. The result is qualitative.
 :::
 
-## Business context
+## Context {#context}
 
 Ask AX is the top layer of AIM, [Axiamatic's AI platform](/work/ai-insights-platform/) for executives running large programs. Executives at Axiamatic's paying enterprise accounts use it.
 
 It is not a generic chatbot. Executives use it to dig into an issue and diagnose it, and get to the root cause in minutes.
 
-## The problem {#trust}
+### The problem {#trust}
 
 The platform recommended next actions. Executives weren't acting on them.
 
@@ -28,15 +28,14 @@ I assumed the recommendations were too granular. That was my hypothesis, not a f
 
 So I talked to users. They didn't trust the recommendations, because they couldn't see where they came from.
 
-## My role
+## Constraints {#constraints}
 
-I owned Ask AX from scratch. That covered the prototypes, the choice of output format, the quality signals and the citations fix.
+- I owned Ask AX from scratch: the prototypes, the choice of output format, the quality signals and the citations fix.
+- Customers tested the prototypes before engineering committed. Engineering built what we chose.
+- Ask AX is scoped to diagnosis, not general conversation.
+- Quality was judged by two signals, thumbs up or down and whether a user took a next action. There was no formal eval set.
 
-- **Customers** tested the prototypes before engineering committed.
-- **Engineering** built what we chose.
-- **Executives** told me why they weren't acting.
-
-## Key decisions {#decisions}
+## Decisions {#decisions}
 
 ### 1. Test the format with customers before choosing it
 
@@ -52,6 +51,8 @@ I owned Ask AX from scratch. That covered the prototypes, the choice of output f
 
 **What it changed.** The job was clear: from a question to a root cause, in minutes.
 
+{{figure:ask-ax-flow|Notice: every recommendation passes through a citation before the executive acts. A schematic of the Ask AX flow.}}
+
 ### 3. Fix the reason, not my hypothesis
 
 **Options.** Rework the recommendations to be less granular, which is what I first assumed. Or show where each recommendation comes from.
@@ -60,19 +61,15 @@ I owned Ask AX from scratch. That covered the prototypes, the choice of output f
 
 **What it changed.** Leaders began acting on the recommendations.
 
+{{figure:v-ask-ax|Notice: the fix wasn't changing the recommendations. It was showing their source. A schematic, not a product screenshot.}}
+
 ### 4. Measure whether people act, not only whether they like it
 
 **The call.** Two quality signals: thumbs up or down on answers, and whether the user took a next action from the chat.
 
 **What it changed.** I could see both how an answer was received and whether it led anywhere.
 
-## How it works
-
-An executive asks in chat or by voice. Ask AX answers from the platform's insights and the data beneath them, and every recommendation carries a citation. The executive can check the source, then act.
-
-{{figure:ask-ax-flow|A schematic of the Ask AX flow, not a product screenshot.}}
-
-## What shipped and results
+## Result {#result}
 
 - **A chat and voice assistant** for diagnosing issues.
 - **Citations** on each recommendation, linking to the underlying data.
@@ -80,7 +77,7 @@ An executive asks in chat or by voice. Ask AX answers from the platform's insigh
 
 Results are qualitative. Executives get to the root cause of an issue in minutes. After citations, leaders began acting on recommendations they had been ignoring.
 
-## What I'd do differently
+## What I'd change {#change}
 
 I'd close three gaps I knew about.
 

@@ -1,127 +1,125 @@
 # hero
 eyebrow: Product Manager · Agentic AI & Data Platforms · Bangalore
-headline: I build B2B products where AI and data have to be trustworthy.
-subline: Product manager. 7+ years in tech, 4+ in product, engineer by training. 0→1 in agentic AI and data integration. First PM at Axiamatic; before that, Hevo Data.
-portrait_alt: Portrait of Kushaj Agarwal
+headline: I turn AI into products enterprises trust enough to act on.
+subline: Engineer by training, 4+ years in product. First PM at Axiamatic, where I led the pivot to an AI-first platform. Before that, Hevo Data, owning integrations from 100 to 1,000+ customers.
+cta: View selected work
+resume_label: Resume ↗
+
+# proof
+## 3 of 5
+caption: paying accounts managed, including the $250K/yr largest
+## 25% → 65%+
+caption: source connection rate, in two quarters
+## ~3 wks → <2 days
+caption: to launch a new data source (Nexla)
+## 52/52
+caption: auto-approved mappings correct, on a 60-account gold set
 
 # work
 heading: Selected work
-intro: Four pieces of work, each with the decisions behind it.
 
 ## 01
-category: Axiamatic · First PM · AI platform
-title: From a CISO dashboard to an AI-first platform
-teaser: I led the pivot to Automated Insights Monitoring. The platform flags what needs a leader's intervention and lets them take the next step from inside it.
-metric: 3 of 5 paying accounts, incl. the $250K/yr largest
-tags: Product strategy, 0→1, Enterprise B2B, Customer Success
+eyebrow: Axiamatic · Product Manager
+title: Pivoting a CISO dashboard into an AI-first platform
+summary: AIM flags what needs a leader's intervention and lets them take the next step from inside the platform. I led the pivot and owned implementation end to end.
+metric: 3 of 5 paying accounts managed, incl. the $250K/yr largest
 href: /work/ai-insights-platform/
+visual: v-axiamatic
+notice: Notice: the feed leads with what needs a leader, and ends in an action, not a report.
 
 ## 02
-category: Axiamatic · Agentic AI
-title: Ask AX, and why executives didn't trust AI recommendations
-teaser: A chat and voice assistant for diagnosing issues. Leaders began acting on its recommendations once each one showed where it came from.
+eyebrow: Axiamatic · Ask AX
+title: Why executives ignored AI recommendations, and the fix
+summary: I assumed the recommendations were too granular. They actually couldn't see where each one came from. Citations changed that.
 metric: Root cause in minutes
-tags: Conversational AI, Voice, Prototyping, Citations
 href: /work/ask-ax/
+visual: v-ask-ax
+notice: Notice: the fix wasn't changing the recommendations. It was showing their source.
 
 ## 03
-category: Hevo Data → Nexla · Data integration
+eyebrow: Hevo Data → Nexla · Product Manager
 title: One connector for any REST API
-teaser: Customers could pull from any REST API without engineering work. I then raised the source connection rate and took the idea further at Nexla.
-metric: 35+ sources in under 3 months · 200+ live pipelines
-tags: ETL/ELT, REST APIs, Platform, Reliability
+summary: One connector pulls from any REST API without engineering work per source: 35+ sources in under 3 months, 200+ live pipelines. I also owned the connection rate.
+metric: 25% → 65%+ source connection rate in two quarters
 href: /work/rest-api-connector/
+visual: v-hevo
+notice: Notice: two points only, the start and the end of two quarters.
 
 ## 04
-category: Independent build · Agentic AI
-title: Handoff: explain a job once, and an agent learns it
-teaser: Describe a job in messy words. Handoff builds a playbook, proves it with a dry run you can teach, and never lets a taught answer override a fraud or security stop.
-metric: Hard stops enforced in code, not by the model
-tags: Next.js, TypeScript, Anthropic API, Agent safety
+eyebrow: Independent build · Agentic AI
+title: Handoff: an agent that learns a job from messy instructions
+summary: You describe a job in your own words. Handoff builds a playbook, proves it with a dry run you can teach, and earns autonomy step by step. It is what I'm building now, live and with public code.
+metric: Hard stops are enforced in code, never left to the model.
 href: /work/handoff/
+visual: v-handoff
+notice: Notice: the model proposes, and the policy layer in code has the last word on hard stops.
 badge: ● Live
-extra_label: Try it ↗
-extra_href: https://handoff-kushaj.vercel.app/
+links: Try it ↗|https://handoff-kushaj.vercel.app/ ; Code ↗|https://github.com/kushajjee-tech/handoff
 
 # builds
-heading: Also built
-intro: Smaller projects, no case study page.
-
-## HireLoop
-text: Consulting for an executive at HireLoop: designed and built an end-to-end prototype of an AI hiring platform (sourcing, screening, interviews, offer, day-one joining) and the fundraise pitch deck.
-tags: Prototype, AI hiring, Pitch deck
-links: Prototype ↗|/hireloop-prototype/ ; Pitch deck ↗|https://tinyurl.com/BluElement
+heading: Builds
 
 ## Finance data platform
-text: QuickBooks to consolidated P&L with an AI chart-of-accounts mapper. 27 reconciliation checks, 60-account gold set, 52 of 52 auto-approved mappings correct. An eval showed the model's own confidence was unreliable, so I moved to logprob confidence and a risk-based review policy for revenue accounts.
-tags: Python, dbt, DuckDB, LLM evals
+lead: An eval showed the model's own confidence was unreliable, so I moved to logprob confidence and a risk-based review policy for revenue accounts.
+text: QuickBooks to consolidated P&L with an AI chart-of-accounts mapper. 27 reconciliation checks, a 60-account gold set, 52 of 52 auto-approved mappings correct.
 links: Results report ↗|/TaskForDT/
 
-# trail
-heading: The trail
-intro: Newest first.
+## HireLoop
+lead: An end-to-end prototype of an AI hiring platform, and the fundraise pitch deck.
+text: Consulting for an executive at HireLoop: designed and built the prototype (sourcing, screening, interviews, offer, day-one joining) and the deck.
+links: Prototype ↗|/hireloop-prototype/ ; Pitch deck ↗|https://tinyurl.com/BluElement
 
-## Nexla
+## Handoff
+lead: Live now. Describe a job in messy words and get a playbook with rules and hard stops.
+text: Two sample jobs you can click through, with recorded runs. Hard stops are enforced in code.
+links: Try it ↗|https://handoff-kushaj.vercel.app/ ; Code ↗|https://github.com/kushajjee-tech/handoff
+
+# experience
+heading: Experience
+avatar_alt: Portrait of Kushaj Agarwal
+
+## Dec 2025 – Feb 2026
 role: Product Management Consultant
-dates: Dec 2025 – Feb 2026
-summary: Cut new data-source launches from ~3 weeks to under 2 days.
-- Shipped a generic REST API connector plus a config-driven wrapper that bundles REST pipelines into ready connectors for long-tail sources, such as Pendo. It handles API chaining and child calls.
-- Defined an embedded integrations offering for SaaS platforms (PRD and prototype).
-link: The REST connector story →|/work/rest-api-connector/#nexla
+company: Nexla
+result: Cut new data-source launches from ~3 weeks to under 2 days with a config-driven connector layer.
+href: /work/rest-api-connector/#nexla
 
-## Axiamatic
+## Jul 2023 – Oct 2025
 role: Product Manager, first and only PM
-dates: Jul 2023 – Oct 2025
-summary: Led the pivot to an AI-first platform and managed 3 of 5 paying accounts, including the largest at $250K/yr.
-- Built the platform in layers, from source integrations to AI insights to Ask AX. Owned implementation end to end.
-- Owned Ask AX from scratch, and the citations fix that got leaders acting on recommendations.
-- Built AI-driven onboarding, so prospects see the product on their own data, or on sample data, before they buy.
-- Built Customer Success from scratch, a two-person team.
-link: The platform story →|/work/ai-insights-platform/
+company: Axiamatic
+result: Led the pivot to an AI-first platform. Managed 3 of 5 paying accounts, including the $250K/yr largest. Built Customer Success from scratch, a two-person team.
+href: /work/ai-insights-platform/
 
-## Hevo Data
+## Sep 2021 – Jun 2023
 role: Associate Product Manager
-dates: Sep 2021 – Jun 2023
-summary: Owned source integrations as customers grew from ~100 to 1,000+, and raised source connection rate from 25% to 65%+.
-- Owned the roadmap and ran sprint grooming, user stories and business cases for a 16-person cross-functional team, 8 of them engineers.
-- Launched 9 source integrations (SaaS, databases, analytics, finance) powering 290+ pipelines and 236M+ events a month.
-- Shipped 7+ capabilities adopted by 35+ of the top 70 paying customers, including Data Spike Alerts, the generic REST API connector, pipeline recovery from checkpoints, a lookback window for Google Analytics, and the pre-flight config test.
-link: The REST connector story →|/work/rest-api-connector/
+company: Hevo Data
+result: Owned source integrations from ~100 to 1,000+ customers. Raised source connection rate from 25% to 65%+.
+href: /work/rest-api-connector/
 
-## Cadence Design Systems
+## Jan 2019 – Mar 2021
 role: Software Engineer
-dates: Jan 2019 – Mar 2021
-summary: Owned a hardware verification suite, with test cases and coverage models, from spec to release.
-- Worked with teams across 3 countries.
+company: Cadence Design Systems
+result: Owned a hardware verification suite, with test cases and coverage models, from spec to release, with teams across 3 countries.
 
-## Education
-role: Nirma University
-dates: 2019
-summary: B.Tech, Electronics & Communication, with a Minor in Computer Science.
+## 2019
+role: B.Tech, Electronics & Communication
+company: Nirma University
+result: Minor in Computer Science.
 
 # principles
 heading: How I work
-intro: Three habits, each from a story on this page.
 
 ## Trust is part of the product.
-text: Executives weren't acting on the AI's recommendations. I assumed they were too granular. In conversations I learned the real reason: they couldn't see where a recommendation came from. Citations fixed that.
+text: Leaders began acting on recommendations once each one showed where it came from.
 link: Read the Ask AX story →|/work/ask-ax/#trust
 
-## Prototype with customers before engineering commits.
-text: Before I chose an output format for Ask AX, I tested visual, text and voice prototypes with customers.
+## Prototype before engineering commits.
+text: I tested visual, text and voice prototypes with customers before choosing Ask AX's format.
 link: See how I decided →|/work/ask-ax/#decisions
 
 ## Fix the first step first.
-text: If a source can't connect, there's no pipeline and no usage. So I owned the connection rate and took it from 25% to 65%+ in two quarters.
+text: If a source can't connect, there's no pipeline and no usage, so I owned the connection rate.
 link: Read the connection-rate story →|/work/rest-api-connector/#connections
-
-# currently
-heading: Currently
-text: Building Handoff, an agentic AI prototype that turns a job described in messy words into a playbook an agent can follow. It is live and the code is public.
-links: Try Handoff ↗|https://handoff-kushaj.vercel.app/ ; Code ↗|https://github.com/kushajjee-tech/handoff
-
-# contact
-heading: Contact
 
 # footer
 outside: I host meditation retreats.

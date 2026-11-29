@@ -6,8 +6,8 @@
 <title>One connector for any REST API: Hevo and Nexla | Kushaj Agarwal</title>
 <meta name="description" content="How I built a generic REST API connector at Hevo (35+ sources in under 3 months, 200+ live pipelines), raised the source connection rate from 25% to 65%+, and took the idea further at Nexla.">
 <link rel="canonical" href="https://kushajjee-tech.github.io/work/rest-api-connector/">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAF8F4">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101214">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101011">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kushaj Agarwal">
 <meta property="og:title" content="One connector for any REST API: Hevo and Nexla | Kushaj Agarwal">
@@ -16,45 +16,56 @@
 <meta property="og:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kushaj Agarwal. I build B2B products where AI and data have to be trustworthy.">
+<meta property="og:image:alt" content="Kushaj Agarwal. I turn AI into products enterprises trust enough to act on.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="One connector for any REST API: Hevo and Nexla | Kushaj Agarwal">
 <meta name="twitter:description" content="How I built a generic REST API connector at Hevo (35+ sources in under 3 months, 200+ live pipelines), raised the source connection rate from 25% to 65%+, and took the idea further at Nexla.">
 <meta name="twitter:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
-<meta name="twitter:image:alt" content="Kushaj Agarwal. I build B2B products where AI and data have to be trustworthy.">
+<meta name="twitter:image:alt" content="Kushaj Agarwal. I turn AI into products enterprises trust enough to act on.">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
-<link rel="preload" href="/assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "One connector for any REST API", "description": "How I built a generic REST API connector at Hevo (35+ sources in under 3 months, 200+ live pipelines), raised the source connection rate from 25% to 65%+, and took the idea further at Nexla.", "author": {"@type": "Person", "name": "Kushaj Agarwal", "url": "https://kushajjee-tech.github.io/"}, "mainEntityOfPage": "https://kushajjee-tech.github.io/work/rest-api-connector/"}</script>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="wrap site-head">
+<header class="nav">
+<div class="wrap nav-in">
 <a class="brand" href="/">Kushaj Agarwal</a>
-<nav class="nav" aria-label="Primary">
-<a href="/#work">Work</a><a href="/#trail">Trail</a><a href="/#contact">Contact</a>
-<button type="button" class="theme-btn" aria-label="Switch to dark mode">Dark</button>
+<nav class="nav-links" aria-label="Primary">
+<a href="/#work">Work</a><a href="/#experience">Experience</a><a href="/#contact">Contact</a><a href="https://tinyurl.com/KushajAgarwal1" target="_blank" rel="noopener">Resume &#8599;</a>
 </nav>
+<button type="button" class="theme-btn" aria-label="Switch to dark mode"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div>
 </header>
-<main id="main" class="wrap case">
-<a class="back" href="/#work">&larr; All work</a>
-<header class="case-head col">
+<main id="main" class="wrap">
+<div class="case-top"><a class="back" href="/#work">&larr; All work</a></div>
+<header class="case-head">
 <p class="eyebrow">Hevo Data → Nexla · Data integration</p>
 <h1>One connector for any REST API</h1>
 
 <p class="lede">At Hevo I built a connector that pulls from any REST API without engineering work per source. I then owned the connection rate, and at Nexla took the idea further with a config-driven layer.</p>
 </header>
-<article class="col prose">
-<aside class="tldr" aria-label="Summary"><h2>TL;DR</h2><dl><div><dt>Problem</dt><dd>Long-tail sources had no native connector and needed engineering work. And the source connection rate was 25%.</dd></div><div><dt>My role</dt><dd>At Hevo, I owned source integrations for a 16-person team, 8 of them engineers, and the source connection rate, a metric the CTO reviewed. At Nexla, I was a product management consultant.</dd></div><div><dt>What shipped</dt><dd>A generic REST API connector. A pre-flight config test, pipeline recovery and Data Spike Alerts. At Nexla, a config-driven layer that bundles REST pipelines into ready connectors.</dd></div><div><dt>Result</dt><dd>At Hevo, 35+ new sources in under 3 months and 200+ live customer pipelines. Connection rate from 25% to 65%+ in two quarters. At Nexla, new source launches from ~3 weeks to under 2 days.</dd></div></dl></aside>
-<h2>Business context</h2>
+<div class="case-grid">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#context">Context</a></li><li><a href="#constraints">Constraints</a></li><li><a href="#decisions">Decisions</a></li><li><a href="#result">Result</a></li></ol></nav>
+<article class="prose">
+<aside class="tldr" id="tldr" aria-label="Summary"><h2>TL;DR</h2><dl><div><dt>Problem</dt><dd>Long-tail sources had no native connector and needed engineering work. And the source connection rate was 25%.</dd></div><div><dt>My role</dt><dd>At Hevo, I owned source integrations for a 16-person team, 8 of them engineers, and the source connection rate, a metric the CTO reviewed. At Nexla, I was a product management consultant.</dd></div><div><dt>What shipped</dt><dd>A generic REST API connector. A pre-flight config test, pipeline recovery and Data Spike Alerts. At Nexla, a config-driven layer that bundles REST pipelines into ready connectors.</dd></div><div><dt>Result</dt><dd>At Hevo, 35+ new sources in under 3 months and 200+ live customer pipelines. Connection rate from 25% to 65%+ in two quarters. At Nexla, new source launches from ~3 weeks to under 2 days.</dd></div></dl></aside>
+<h2 id="context">Context</h2>
 <p>Hevo Data is a no-code ETL/ELT platform. While I owned source integrations, it grew from about 100 to more than 1,000 paying customers.</p>
-<p>I owned the roadmap and ran sprint grooming, user stories and business cases for a 16-person cross-functional team, 8 of them engineers. In that time I launched 9 source integrations, powering 290+ pipelines and 236M+ events a month, and shipped 7+ capabilities adopted by 35+ of the top 70 paying customers.</p>
-<h2 id="generic">One connector for any REST API</h2>
-<p>Long-tail sources had no native connector, and each one needed engineering work.</p>
+<p>In that time I launched 9 source integrations, powering 290+ pipelines and 236M+ events a month, and shipped 7+ capabilities adopted by 35+ of the top 70 paying customers.</p>
+<h2 id="constraints">Constraints</h2>
+<ul>
+<li>I owned the roadmap and ran sprint grooming, user stories and business cases for a 16-person cross-functional team, 8 of them engineers.</li>
+<li>Long-tail sources had no native connector, and each one needed engineering work.</li>
+<li>The source connection rate was 25%, and the CTO reviewed it.</li>
+<li>At Nexla I was a consultant, from December 2025 to February 2026, and new data-source launches took about 3 weeks.</li>
+</ul>
+<h2 id="decisions">Decisions</h2>
+<h3 id="generic">One connector for any REST API</h3>
 <p><strong>The call.</strong> Build one connector that works with any REST API, instead of a dedicated connector per source.</p>
 <p>The user supplies four things. The engine handles the rest.</p>
 <table>
@@ -83,7 +94,7 @@
 </tr>
 </tbody>
 </table>
-<figure class="figure"><div class="figure-box"><svg viewBox="0 0 420 548" role="img" aria-labelledby="t-rest-connector-flow d-rest-connector-flow" focusable="false">
+<figure class="figure"><svg viewBox="0 0 420 548" role="img" aria-labelledby="t-rest-connector-flow d-rest-connector-flow" focusable="false">
 <title id="t-rest-connector-flow">The generic REST API connector</title>
 <desc id="d-rest-connector-flow">A user supplies the URL, auth, pagination and records path. The engine authenticates, pages through results, finds the records, builds a schema, and feeds a live pipeline.</desc>
 <defs><marker id="ah-rest-connector-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
@@ -118,17 +129,42 @@
 <text class="dg-k" x="50" y="521">Handled by the engine</text>
 <rect class="dg-ext" x="223" y="510" width="14" height="14" rx="3"/>
 <text class="dg-k" x="243" y="521">User input</text>
-</svg></div><figcaption>A schematic of the generic connector flow, not a product screenshot.</figcaption></figure>
-<h3>What it changed</h3>
+</svg><figcaption>Notice: the user supplies four inputs and the engine does the rest. A schematic of the generic connector flow.</figcaption></figure>
+<p><strong>What it changed.</strong></p>
 <ul>
 <li><strong>Long-tail sources no longer needed engineering work.</strong> A customer could connect a source we had never built.</li>
 <li><strong>It showed which sources deserved native connectors.</strong> Usage of the generic connector told us where a dedicated connector was worth building.</li>
 </ul>
 <p><strong>Result:</strong> 35+ new sources in under 3 months, and 200+ live customer pipelines.</p>
-<h2 id="connections">Making connections succeed</h2>
-<p>I owned the source connection rate, a metric the CTO reviewed. The logic is simple: if a source can&rsquo;t connect, there is no pipeline and no usage. It is the first number that matters.</p>
+<h3 id="connections">Making connections succeed</h3>
+<p><strong>The call.</strong> Own the source connection rate, a metric the CTO reviewed. If a source can&rsquo;t connect, there is no pipeline and no usage. It is the first number that matters.</p>
 <p>I raised it from <strong>25% to 65%+ in two quarters.</strong></p>
-<figure class="figure"><div class="figure-box"><svg viewBox="0 0 420 443" role="img" aria-labelledby="t-connection-funnel d-connection-funnel" focusable="false">
+<figure class="figure v"><svg viewBox="0 0 440 306" role="img" aria-labelledby="t-v-hevo d-v-hevo" focusable="false">
+<title id="t-v-hevo">Source connection rate, 25% to 65%+</title>
+<desc id="d-v-hevo">A line from 25% at the start to 65%+ two quarters later. Only the two endpoints are plotted.</desc>
+<defs><marker id="ah-v-hevo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="v-head"/></marker></defs>
+<text class="v-m" x="0" y="12">SOURCE CONNECTION RATE</text>
+<line class="v-grid" x1="52" y1="220.0" x2="410" y2="220.0"/>
+<text class="v-m" x="44" y="224.0" text-anchor="end">0%</text>
+<line class="v-grid" x1="52" y1="172.0" x2="410" y2="172.0"/>
+<text class="v-m" x="44" y="176.0" text-anchor="end">20%</text>
+<line class="v-grid" x1="52" y1="124.0" x2="410" y2="124.0"/>
+<text class="v-m" x="44" y="128.0" text-anchor="end">40%</text>
+<line class="v-grid" x1="52" y1="76.0" x2="410" y2="76.0"/>
+<text class="v-m" x="44" y="80.0" text-anchor="end">60%</text>
+<line class="v-grid" x1="52" y1="28.0" x2="410" y2="28.0"/>
+<text class="v-m" x="44" y="32.0" text-anchor="end">80%</text>
+<line class="v-series" x1="84" y1="160.0" x2="380" y2="64.0"/>
+<circle class="v-pt" cx="84" cy="160.0" r="6"/>
+<circle class="v-pt-acc" cx="380" cy="64.0" r="7"/>
+<text class="v-t" x="84" y="146.0" text-anchor="middle">25%</text>
+<text class="v-big" x="380" y="48.0" text-anchor="middle">65%+</text>
+<text class="v-m" x="84" y="242" text-anchor="middle">Start</text>
+<text class="v-m" x="380" y="242" text-anchor="end">Two quarters later</text>
+<text class="v-s" x="52" y="270">Only the start and the end are plotted.</text>
+<text class="v-s" x="52" y="288">A metric the CTO reviewed.</text>
+</svg><figcaption>Notice: two points only, the start and the end of two quarters. A schematic, not a product screenshot.</figcaption></figure>
+<figure class="figure"><svg viewBox="0 0 420 443" role="img" aria-labelledby="t-connection-funnel d-connection-funnel" focusable="false">
 <title id="t-connection-funnel">Where connection rate sits</title>
 <desc id="d-connection-funnel">Setting up a source leads to a pre-flight config test, then a pipeline, then usage. If a source can&#x27;t connect, there is no pipeline and no usage. Connection rate rose from 25% to 65%+ in two quarters.</desc>
 <defs><marker id="ah-connection-funnel" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
@@ -153,7 +189,7 @@
 <rect class="dg-ext" x="30" y="370" width="360" height="59" rx="6"/>
 <text class="dg-t" x="46" y="395">Connection rate: 25% → 65%+</text>
 <text class="dg-s" x="46" y="415">In two quarters. A metric the CTO reviewed.</text>
-</svg></div><figcaption>A schematic of where connection rate sits, not a product screenshot.</figcaption></figure>
+</svg><figcaption>Notice: the pre-flight test sits before the pipeline exists. A schematic of where connection rate sits.</figcaption></figure>
 <p>The work behind that number, in four capabilities:</p>
 <ul>
 <li><strong>Pre-flight config test.</strong> During setup, it shows real rows before a pipeline is created. A wrong setting shows up while the user is still setting up.</li>
@@ -161,11 +197,10 @@
 <li><strong>Data Spike Alerts.</strong> They protect customers from surprise usage bills.</li>
 <li><strong>Lookback window for Google Analytics.</strong> For sources that revise past data.</li>
 </ul>
-<h2 id="nexla">Taking it further at Nexla</h2>
-<p>At Nexla I was a product management consultant from December 2025 to February 2026.</p>
+<h3 id="nexla">Taking it further at Nexla</h3>
 <p><strong>The call.</strong> Add a config layer on top of a generic REST API connector, and ship ready connectors for long-tail sources.</p>
 <p>I shipped the generic REST API connector and a config-driven wrapper. The wrapper bundles REST pipelines, including API chaining and child calls, into ready connectors. Pendo is one example.</p>
-<figure class="figure"><div class="figure-box"><svg viewBox="0 0 420 426" role="img" aria-labelledby="t-nexla-before-after d-nexla-before-after" focusable="false">
+<figure class="figure"><svg viewBox="0 0 420 426" role="img" aria-labelledby="t-nexla-before-after d-nexla-before-after" focusable="false">
 <title id="t-nexla-before-after">Launching a long-tail source at Nexla</title>
 <desc id="d-nexla-before-after">Before: a new data-source launch took about three weeks. After: a config feeds a config-driven wrapper that bundles REST pipelines, including API chaining and child calls, into a ready connector. Launches took under two days.</desc>
 <defs><marker id="ah-nexla-before-after" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="dg-head"/></marker></defs>
@@ -187,10 +222,10 @@
 <line class="dg-line" x1="210" y1="344" x2="210" y2="365" marker-end="url(#ah-nexla-before-after)"/>
 <rect class="dg-ext" x="30" y="368" width="360" height="44" rx="6"/>
 <text class="dg-t" x="46" y="393">New launch: under 2 days</text>
-</svg></div><figcaption>A schematic of the launch path before and after, not a product screenshot.</figcaption></figure>
+</svg><figcaption>Notice: the work moves from building a connector per source to writing a config. A schematic of the launch path before and after.</figcaption></figure>
 <p><strong>Result:</strong> new data-source launches dropped from about 3 weeks to under 2 days.</p>
 <p>I also defined an embedded integrations offering for SaaS platforms, with a PRD and a prototype.</p>
-<h2>What shipped and results</h2>
+<h2 id="result">Result</h2>
 <p><strong>At Hevo Data</strong></p>
 <ul>
 <li><strong>Shipped:</strong> the generic REST API connector, the pre-flight config test, pipeline recovery from checkpoints, Data Spike Alerts and the lookback window for Google Analytics.</li>
@@ -201,15 +236,23 @@
 <li><strong>Shipped:</strong> the generic REST API connector, a config-driven wrapper for long-tail sources, and an embedded integrations offering (PRD and prototype).</li>
 <li><strong>Result:</strong> new data-source launches from about 3 weeks to under 2 days.</li>
 </ul>
-</article>
-<nav class="next col" aria-label="Next case study">
+<nav class="next" aria-label="Next case study">
 <p>Next case study</p>
-<a href="/work/handoff/">Handoff: explain a job once, and an agent learns it &rarr;</a>
+<a href="/work/handoff/">Handoff: an agent that learns a job from messy instructions &rarr;</a>
 </nav>
+</article>
+</div>
 </main>
-<footer class="wrap site-foot">
+<footer class="foot" id="contact">
+<div class="wrap">
+<p class="eyebrow">Contact</p>
+<a class="foot-mail" href="mailto:kushajagarwal1997@gmail.com">kushajagarwal1997@gmail.com</a>
+<div class="foot-links"><a href="https://www.linkedin.com/in/kushaj-agarwal" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/kushajjee-tech" target="_blank" rel="noopener">GitHub ↗</a><a href="https://tinyurl.com/KushajAgarwal1" target="_blank" rel="noopener">Resume ↗</a></div>
+<div class="foot-base">
 <p><a href="/mystic-trinity-retreat/">I host meditation retreats.</a></p>
 <p>&copy; 2026 Kushaj Agarwal &middot; Bangalore</p>
+</div>
+</div>
 </footer>
 </body>
 </html>
