@@ -70,6 +70,17 @@ def link(label, href, cls="lnk"):
     return f'<a{c} href="{esc(href)}"{ext}>{txt(label)}</a>'
 
 
+COMPANIES = {"Axiamatic": "https://www.axiamatic.com/", "Hevo Data": "https://hevodata.com/"}
+
+
+def co_txt(s):
+    """txt(), with a company name turned into a link to the company's site."""
+    out = txt(s)
+    for name, url in COMPANIES.items():
+        out = out.replace(name, f'<a class="co" href="{url}" target="_blank" rel="noopener">{name}</a>', 1)
+    return out
+
+
 def parse_links(s):
     out = []
     for part in s.split(" ; "):
@@ -190,7 +201,7 @@ def build_home(d):
         extra = "".join(link(l, h) for l, h in parse_links(it["links"])) if it.get("links") else ""
         rows.append(f"""<li class="work-row grid reveal">
 <div class="work-text">
-<p class="eyebrow">{txt(it["eyebrow"])}{badge}</p>
+<p class="eyebrow">{co_txt(it["eyebrow"])}{badge}</p>
 <h3 class="work-title"><a href="{esc(it["href"])}">{txt(it["title"])}</a></h3>
 <p class="work-sum">{txt(it["summary"])}</p>
 <p class="work-metric">{txt(it["metric"])}</p>
@@ -215,7 +226,7 @@ def build_home(d):
         xp_rows.append(f"""<li class="xp-row reveal">
 <p class="xp-when">{txt(it["name"])}</p>
 <div>
-<p class="xp-who">{txt(it["company"])} <span>&middot; {txt(it["role"])}</span></p>
+<p class="xp-who">{co_txt(it["company"])} <span>&middot; {txt(it["role"])}</span></p>
 <p class="xp-res">{txt(it["result"])}</p>
 {more}
 </div>
@@ -368,7 +379,7 @@ def build_case(fm, cases, foot):
     page = head(fm["meta_title"], fm["description"], url, extra, og_type="article") + nav() + f"""<main id="main" class="wrap">
 <div class="case-top"><a class="back" href="/#work">&larr; All work</a></div>
 <header class="case-head">
-<p class="eyebrow">{txt(fm["eyebrow"])}</p>
+<p class="eyebrow">{co_txt(fm["eyebrow"])}</p>
 <h1>{txt(fm["title"])}</h1>
 {status}
 <p class="lede">{txt(fm["lede"])}</p>
