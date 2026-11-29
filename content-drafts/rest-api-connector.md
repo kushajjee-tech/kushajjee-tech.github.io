@@ -1,10 +1,10 @@
 ---
 slug: rest-api-connector
-title: One connector for any REST API
-meta_title: One connector for any REST API: Hevo and Nexla | Kushaj Agarwal
-description: How I built a generic REST API connector at Hevo (35+ sources in under 3 months, 200+ live pipelines) and took the idea further at Nexla, cutting new source launches from about 3 weeks to under 2 days.
+title: A REST API engine that builds connectors in hours, not weeks
+meta_title: A REST API engine that builds connectors in hours, not weeks | Kushaj Agarwal
+description: How I built a REST API engine at Hevo, where a config file turns REST endpoints into a source connector (35+ sources in under 3 months, 200+ live pipelines), and took it further at Nexla, cutting launches from about 3 weeks to under 2 days.
 eyebrow: Hevo Data → Nexla · Data integration
-lede: Instead of hand-coding a connector for every API, I built one generic REST connector driven by a config file. A new source became "write a config", not "write a connector".
+lede: Any connector is REST endpoints bundled into a pipeline with one auth. I built the engine, so a new source is a config file, not a new connector, and a launch takes hours instead of weeks.
 pn: yes
 ---
 ::: tldr
@@ -23,6 +23,8 @@ The two diagrams in [How it works](#how) are schematics, labelled as such. One s
 ## Context {#context}
 
 Hevo Data is a no-code ETL/ELT platform. ETL and ELT are the pipelines that move data from a source, such as a SaaS app, into a warehouse. While I owned source integrations, Hevo grew from about 100 to more than 1,000 paying customers.
+
+Any connector is a bundle of REST endpoints run as one pipeline, with one auth. Put a config file for a source on top of that, and it becomes a source connector. That is the engine I built.
 
 In that time I launched 9 source integrations, powering 290+ pipelines and 236M+ events a month. I also shipped 7+ capabilities that 35+ of the top 70 paying customers adopted.
 

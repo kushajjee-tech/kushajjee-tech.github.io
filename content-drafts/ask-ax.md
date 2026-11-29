@@ -1,10 +1,10 @@
 ---
 slug: ask-ax
-title: Why executives ignored AI recommendations, and the fix
-meta_title: Why executives ignored AI recommendations, and the fix | Kushaj Agarwal
-description: I owned Ask AX, a chat and voice agent that sits on top of Axiamatic's dashboard, from scratch. Leaders weren't acting on its answers until we showed where each one came from.
+title: "Ask AX: the chat and voice agent leaders trust enough to act on"
+meta_title: "Ask AX: the chat and voice agent leaders trust enough to act on | Kushaj Agarwal"
+description: I owned Ask AX, the chat and voice agent on top of Axiamatic's dashboard, from scratch. Leaders weren't acting on its answers until we showed where each one came from.
 eyebrow: Axiamatic · Product Manager · Agentic AI
-lede: Executives weren't acting on what the AI told them. I assumed I knew why. Talking to users showed I was wrong.
+lede: A chat and voice agent on top of the dashboard. Leaders didn't act on its answers until each one showed its source.
 pn: yes
 ---
 ::: tldr

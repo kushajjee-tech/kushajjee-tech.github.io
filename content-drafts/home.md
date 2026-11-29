@@ -20,21 +20,21 @@ notice: Notice: data enters at the bottom, and a leader acts on what comes out o
 
 ## 02
 eyebrow: Axiamatic · Ask AX
-title: Why executives ignored AI recommendations, and the fix
-summary: I assumed the recommendations were too granular. They actually couldn't see where each one came from. Citations changed that.
+title: Ask AX: the chat and voice agent leaders trust enough to act on
+summary: Ask AX sits on top of the dashboard. A leader asks about their programs in chat or by voice, and every answer shows where it comes from.
 metric: Root cause in minutes
 href: /work/ask-ax/
 visual: v-ask-ax
-notice: Notice: the only difference between the two cards is the source.
+notice: Notice: the question becomes a query on the knowledge graph, and the answer comes back with its source.
 
 ## 03
 eyebrow: Hevo Data → Nexla · Product Manager
-title: One connector for any REST API
-summary: One connector pulls from any REST API without engineering work per source. At Nexla, a config layer on top cut new source launches from ~3 weeks to under 2 days.
+title: A REST API engine that builds connectors in hours, not weeks
+summary: Any connector is REST endpoints bundled into a pipeline with one auth. Add a config file for a source, and it becomes a connector. At Nexla, a config layer cut launches from ~3 weeks to under 2 days.
 metric: 35+ sources in under 3 months · 200+ live pipelines
 href: /work/rest-api-connector/
 visual: v-connector
-notice: Notice: many sources fan in to one connector, and the user supplies only four inputs.
+notice: Notice: one config file per source, one engine underneath.
 
 ## 04
 eyebrow: Independent build · Agentic AI

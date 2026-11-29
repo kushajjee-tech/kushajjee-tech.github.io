@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One connector for any REST API: Hevo and Nexla | Kushaj Agarwal</title>
-<meta name="description" content="How I built a generic REST API connector at Hevo (35+ sources in under 3 months, 200+ live pipelines) and took the idea further at Nexla, cutting new source launches from about 3 weeks to under 2 days.">
+<title>A REST API engine that builds connectors in hours, not weeks | Kushaj Agarwal</title>
+<meta name="description" content="How I built a REST API engine at Hevo, where a config file turns REST endpoints into a source connector (35+ sources in under 3 months, 200+ live pipelines), and took it further at Nexla, cutting launches from about 3 weeks to under 2 days.">
 <link rel="canonical" href="https://kushajjee-tech.github.io/work/rest-api-connector/">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#FAFAF7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#101011">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Kushaj Agarwal">
-<meta property="og:title" content="One connector for any REST API: Hevo and Nexla | Kushaj Agarwal">
-<meta property="og:description" content="How I built a generic REST API connector at Hevo (35+ sources in under 3 months, 200+ live pipelines) and took the idea further at Nexla, cutting new source launches from about 3 weeks to under 2 days.">
+<meta property="og:title" content="A REST API engine that builds connectors in hours, not weeks | Kushaj Agarwal">
+<meta property="og:description" content="How I built a REST API engine at Hevo, where a config file turns REST endpoints into a source connector (35+ sources in under 3 months, 200+ live pipelines), and took it further at Nexla, cutting launches from about 3 weeks to under 2 days.">
 <meta property="og:url" content="https://kushajjee-tech.github.io/work/rest-api-connector/">
 <meta property="og:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Kushaj Agarwal. I turn AI into products enterprises trust enough to act on.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="One connector for any REST API: Hevo and Nexla | Kushaj Agarwal">
-<meta name="twitter:description" content="How I built a generic REST API connector at Hevo (35+ sources in under 3 months, 200+ live pipelines) and took the idea further at Nexla, cutting new source launches from about 3 weeks to under 2 days.">
+<meta name="twitter:title" content="A REST API engine that builds connectors in hours, not weeks | Kushaj Agarwal">
+<meta name="twitter:description" content="How I built a REST API engine at Hevo, where a config file turns REST endpoints into a source connector (35+ sources in under 3 months, 200+ live pipelines), and took it further at Nexla, cutting launches from about 3 weeks to under 2 days.">
 <meta name="twitter:image" content="https://kushajjee-tech.github.io/assets/img/og.png">
 <meta name="twitter:image:alt" content="Kushaj Agarwal. I turn AI into products enterprises trust enough to act on.">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -28,7 +28,7 @@
 <link rel="preload" href="/assets/fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "One connector for any REST API", "description": "How I built a generic REST API connector at Hevo (35+ sources in under 3 months, 200+ live pipelines) and took the idea further at Nexla, cutting new source launches from about 3 weeks to under 2 days.", "author": {"@type": "Person", "name": "Kushaj Agarwal", "url": "https://kushajjee-tech.github.io/"}, "mainEntityOfPage": "https://kushajjee-tech.github.io/work/rest-api-connector/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "A REST API engine that builds connectors in hours, not weeks", "description": "How I built a REST API engine at Hevo, where a config file turns REST endpoints into a source connector (35+ sources in under 3 months, 200+ live pipelines), and took it further at Nexla, cutting launches from about 3 weeks to under 2 days.", "author": {"@type": "Person", "name": "Kushaj Agarwal", "url": "https://kushajjee-tech.github.io/"}, "mainEntityOfPage": "https://kushajjee-tech.github.io/work/rest-api-connector/"}</script>
 <link rel="stylesheet" href="/assets/css/site.css">
 <script src="/assets/js/site.js" defer></script>
 </head>
@@ -47,9 +47,9 @@
 <div class="case-top"><a class="back" href="/#work">&larr; All work</a></div>
 <header class="case-head">
 <p class="eyebrow">Hevo Data → Nexla · Data integration</p>
-<h1>One connector for any REST API</h1>
+<h1>A REST API engine that builds connectors in hours, not weeks</h1>
 
-<p class="lede">Instead of hand-coding a connector for every API, I built one generic REST connector driven by a config file. A new source became "write a config", not "write a connector".</p>
+<p class="lede">Any connector is REST endpoints bundled into a pipeline with one auth. I built the engine, so a new source is a config file, not a new connector, and a launch takes hours instead of weeks.</p>
 </header>
 <div class="case-grid">
 <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#see">See it</a></li><li><a href="#context">Context</a></li><li><a href="#problem">The problem</a></li><li><a href="#role">My role</a></li><li><a href="#why">Why this problem</a></li><li><a href="#decisions">Key decisions</a></li><li><a href="#how">How it works</a></li><li><a href="#shipped">What shipped</a></li><li><a href="#result">Results</a></li><li><a href="#change">What I&rsquo;d do differently</a></li></ol></nav>
@@ -60,6 +60,7 @@
 <p>The two diagrams in <a href="#how">How it works</a> are schematics, labelled as such. One shows how a config becomes a pipeline. The other shows how Nexla&rsquo;s config layer shortened a launch.</p>
 <h2 id="context">Context</h2>
 <p>Hevo Data is a no-code ETL/ELT platform. ETL and ELT are the pipelines that move data from a source, such as a SaaS app, into a warehouse. While I owned source integrations, Hevo grew from about 100 to more than 1,000 paying customers.</p>
+<p>Any connector is a bundle of REST endpoints run as one pipeline, with one auth. Put a config file for a source on top of that, and it becomes a source connector. That is the engine I built.</p>
 <p>In that time I launched 9 source integrations, powering 290+ pipelines and 236M+ events a month. I also shipped 7+ capabilities that 35+ of the top 70 paying customers adopted.</p>
 <p>Later I worked at Nexla as a product management consultant, from December 2025 to February 2026, and took the idea further.</p>
 <h2 id="problem">The problem</h2>
@@ -337,7 +338,7 @@
 <li><strong>Instrument every setup step from day one.</strong> I&rsquo;d measure where setup fails from the first release, not after.</li>
 </ul>
 <nav class="pn" aria-label="More case studies">
-<div class="pn-prev"><p>Previous case study</p><a href="/work/ask-ax/">&larr; Why executives ignored AI recommendations, and the fix</a></div>
+<div class="pn-prev"><p>Previous case study</p><a href="/work/ask-ax/">&larr; Ask AX: the chat and voice agent leaders trust enough to act on</a></div>
 <div class="pn-next"><p>Next case study</p><a href="/work/handoff/">Handoff: an agent that learns a job from messy instructions &rarr;</a></div>
 </nav>
 </article>

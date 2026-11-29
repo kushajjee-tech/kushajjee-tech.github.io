@@ -65,14 +65,15 @@ LAYERS = [  # top to bottom: each layer reads from the one beneath it
     ("Ask AX", "Chat and voice, on top of the dashboard"),
     ("Dashboard", "What needs a leader, and the next step"),
     ("Knowledge graph", "One graph of the program, built from the tools"),
-    ("Source integrations", "ServiceNow, Jira, Slack, Teams, transcripts"),
+    ("Source integrations", "One integration per tool pulls its data in"),
 ]
+SOURCES = [["ServiceNow"], ["Jira"], ["Slack, Teams", "transcripts"]]
 
 
 def layers(mobile):
     W = 350 if mobile else 440
     s = Svg("v-layers", mobile, W)
-    top_w, bot_w = (310, 260) if mobile else (360, 240)
+    top_w = 310 if mobile else 360
     ty, sub0, step, pad = (27, 51, 21, 14) if mobile else (24, 44, 18, 12)
     GAP = 22
     y = 0
@@ -89,87 +90,88 @@ def layers(mobile):
             s.add(t(16, y + sub0 + step * i - 4, ln, "v-s"))
         prev_bottom = y + h
         y = prev_bottom + GAP
-    s.arrow(W // 2, y - 2, W // 2, prev_bottom + 3)
-    s.add(rect((W - bot_w) // 2, y, bot_w, 34, "v-ext", 17), t(W // 2, y + 23, "Customer's enterprise tools", "v-s", "middle"))
-    y += 34
+    # three tools, one arrow each into the source integrations layer
+    g = 8 if mobile else 12
+    cw = (W - 2 * g) / 3
+    ch = 56 if mobile else 48
+    lh = 21 if mobile else 17
+    for i, lines in enumerate(SOURCES):
+        x = i * (cw + g)
+        cx = round(x + cw / 2, 1)
+        s.arrow(cx, y - 2, cx, prev_bottom + 3)
+        s.add(rect(round(x, 1), y, round(cw, 1), ch, "v-ext", 8))
+        base = y + ch / 2 + 5 - lh * (len(lines) - 1) / 2
+        for j, ln in enumerate(lines):
+            s.add(t(cx, round(base + lh * j, 1), ln, "v-s", "middle"))
+    y += ch
     return s.render(y + 4, "The AIM stack",
-                    "Four layers, each reading from the one beneath it. Source integrations pull in data from ServiceNow, Jira, Slack, Teams and meeting transcripts. A knowledge graph is built from it. The dashboard reads the graph and shows a leader what needs them. Ask AX sits on top of the dashboard, in chat and voice.")
+                    "Three sets of tools, ServiceNow, Jira, and Slack, Teams and meeting transcripts, each feed source integrations with their own arrow. A knowledge graph is built from that data. The dashboard reads the graph and shows a leader what needs them. Ask AX sits on top of the dashboard, in chat and voice.")
 
 
 def ask_ax(mobile):
-    desc = ("Before: a recommendation with no visible source, and executives don't act. After: the same recommendation with a citation to the underlying data, "
-            "and leaders act. My assumption was that recommendations were too granular. Users showed they couldn't see where each one came from.")
-    title = "The same recommendation, before and after citations"
-    if mobile:
-        s = Svg("v-ask-ax", True, 350)
-        s.add(t(0, 16, "BEFORE", "v-m"), rect(0, 26, 350, 112, "v-card", 8), t(16, 54, "Recommendation", "v-t"),
-              rect(16, 70, 318, 48, "v-ext", 8), t(175, 100, "No visible source", "v-s", "middle"))
-        s.arrow(175, 142, 175, 166)
-        s.add(rect(0, 168, 350, 44, "v-row", 22), t(175, 196, "Executives don't act", "v-s", "middle"))
-        s.add(t(0, 246, "AFTER", "v-ma"), rect(0, 256, 350, 112, "v-card-acc", 8), t(16, 284, "Recommendation", "v-t"),
-              rect(16, 300, 318, 48, "v-chip", 24), t(175, 330, "Cited: underlying data ↗", "v-chip-t", "middle"))
-        s.arrow(175, 372, 175, 396)
-        s.add(rect(0, 398, 350, 44, "v-btn", 22), t(175, 426, "Leaders act", "v-on", "middle"))
-        s.add('<line class="v-grid" x1="0" y1="470" x2="350" y2="470"/>')
-        s.add(t(0, 500, "MY ASSUMPTION", "v-m"), t(0, 524, "The recommendations were too granular.", "v-s v-strike"),
-              t(0, 562, "WHAT USERS SHOWED", "v-ma"), t(0, 586, "They couldn't see where each one", "v-t"), t(0, 608, "came from.", "v-t"))
-        return s.render(622, title, desc)
-    s = Svg("v-ask-ax", False, 440)
-    s.add(t(0, 14, "BEFORE", "v-m"), t(235, 14, "AFTER", "v-ma"))
-    s.add(rect(0, 26, 205, 122, "v-card", 8), t(16, 54, "Recommendation", "v-t"),
-          rect(14, 70, 177, 44, "v-ext", 8), t(102, 97, "No visible source", "v-s", "middle"))
-    s.add(rect(235, 26, 205, 122, "v-card-acc", 8), t(251, 54, "Recommendation", "v-t"),
-          rect(247, 70, 181, 44, "v-chip", 22), t(337, 97, "Cited: underlying data ↗", "v-chip-t", "middle"))
-    s.arrow(102, 152, 102, 180)
-    s.arrow(337, 152, 337, 180)
-    s.add(rect(0, 184, 205, 40, "v-row", 20), t(102, 209, "Executives don't act", "v-s", "middle"))
-    s.add(rect(235, 184, 205, 40, "v-btn", 20), t(337, 209, "Leaders act", "v-on", "middle"))
-    s.add('<line class="v-grid" x1="0" y1="250" x2="440" y2="250"/>')
-    s.add(t(0, 276, "MY ASSUMPTION", "v-m"), t(0, 298, "The recommendations were too granular.", "v-s v-strike"),
-          t(0, 330, "WHAT USERS SHOWED", "v-ma"), t(0, 352, "They couldn't see where each one came from.", "v-t"))
-    return s.render(366, title, desc)
+    W = 350 if mobile else 440
+    title = "Ask AX at the center: a question in, a cited answer out"
+    desc = ("A leader asks Ask AX in chat or by voice. Ask AX runs a query directly on the knowledge graph and gets the results back. "
+            "It answers in chat or voice, and the answer carries a citation to the underlying data.")
+    s = Svg("v-ask-ax", mobile, W)
+    s.add(t(W // 2, 14, "THE LEADER ASKS IN", "v-m", "middle"))
+    pw, ph, pg = (96, 34, 12)
+    px = (W - 2 * pw - pg) // 2
+    for i, name in enumerate(["Chat", "Voice"]):
+        x = px + i * (pw + pg)
+        s.add(rect(x, 26, pw, ph, "v-pill", 17), t(x + pw // 2, 49, name, "v-s", "middle"))
+    s.arrow(W // 2, 64, W // 2, 90)
+    cy = 94
+    ch = 172 if mobile else 156
+    s.add(rect(0, cy, W, ch, "v-card-acc", 10), t(16, cy + 30, "Ask AX", "v-t"),
+          t(16, cy + 54, "Chat and voice agent on the dashboard", "v-s"))
+    ry = cy + 68
+    rh = 88 if mobile else 78
+    s.add(rect(14, ry, W - 28, rh, "v-row-acc", 8), t(28, ry + 26, "Answer, as chat or voice", "v-s"))
+    cw = 232 if mobile else 204
+    s.add(rect(28, ry + 38, cw, 32, "v-chip", 16), t(28 + cw // 2, ry + 59, "Cited: underlying data ↗", "v-chip-t", "middle"))
+    gy = cy + ch
+    s.arrow(W // 2 - 34, gy + 2, W // 2 - 34, gy + 50)
+    s.arrow(W // 2 + 34, gy + 50, W // 2 + 34, gy + 2)
+    s.add(t(W // 2 - 46, gy + 30, "query", "v-m", "end"), t(W // 2 + 46, gy + 30, "results", "v-m"))
+    ky = gy + 54
+    s.add(rect(0, ky, W, 66, "v-card-ink", 8), t(16, ky + 28, "Knowledge graph", "v-t"), t(16, ky + 52, "Queries run here, not on the dashboard", "v-s"))
+    return s.render(ky + 70, title, desc)
 
 
 def connector(mobile):
-    title = "Many sources, one generic REST connector"
-    desc = ("At Hevo, one generic REST connector took in 35+ new sources in under 3 months and fed 200+ live customer pipelines. The user supplies a URL, auth, "
-            "pagination and a records path. At Nexla, a config layer on top cut new source launches from about 3 weeks to under 2 days.")
-    if mobile:
-        W, pw, step, hx, hw, hy0, hy1, bx, bw = 350, 56, 26, 100, 164, 20, 200, 302, 48
-        s = Svg("v-connector", True, W)
-        ys = [8 + i * step for i in range(8)]
-        for y in ys:
-            s.add(rect(0, y, pw, 20, "v-pill", 10))
-        for i, y in enumerate(ys):
-            ty = hy0 + 10 + i * (hy1 - hy0 - 20) / 7
-            s.add(f'<line class="v-fan" x1="{pw}" y1="{y + 10}" x2="{hx}" y2="{round(ty, 1)}"/>')
-            s.add(f'<line class="v-fan" x1="{hx + hw}" y1="{round(ty, 1)}" x2="{bx}" y2="{y + 10}"/>')
-            s.add(rect(bx, y, bw, 20, "v-bar-acc", 10))
-        cx = hx + hw // 2
-        s.add(rect(hx, hy0, hw, hy1 - hy0, "v-card-acc", 10), t(cx, 76, "ONE GENERIC", "v-ma", "middle"), t(cx, 104, "REST", "v-t", "middle"),
-              t(cx, 126, "connector", "v-t", "middle"), t(cx, 160, "URL · Auth", "v-s", "middle"), t(cx, 184, "Pagination · Path", "v-s", "middle"))
-        s.add(t(0, 244, "35+ new sources", "v-t"), t(0, 267, "in under 3 months", "v-s"),
-              t(350, 244, "200+ live", "v-t", "end"), t(350, 267, "customer pipelines", "v-s", "end"))
-        s.add(rect(0, 294, 350, 104, "v-card", 8), t(16, 320, "AT NEXLA", "v-m"),
-              t(16, 348, "A config layer on top:", "v-s"), t(16, 372, "~3 weeks to under 2 days", "v-s"))
-        return s.render(410, title, desc)
-    W, pw, hx, hw, hy0, hy1, bx, bw = 440, 92, 184, 148, 20, 172, 392, 48
-    s = Svg("v-connector", False, W)
-    ys = [8 + i * 24 for i in range(8)]
-    for y in ys:
-        s.add(rect(0, y, pw, 18, "v-pill", 9))
-    for i, y in enumerate(ys):
-        ty = hy0 + 8 + i * (hy1 - hy0 - 16) / 7
-        s.add(f'<line class="v-fan" x1="{pw}" y1="{y + 9}" x2="{hx}" y2="{round(ty, 1)}"/>')
-        s.add(f'<line class="v-fan" x1="{hx + hw}" y1="{round(ty, 1)}" x2="{bx}" y2="{y + 9}"/>')
-        s.add(rect(bx, y, bw, 18, "v-bar-acc", 9))
-    cx = hx + hw // 2
-    s.add(rect(hx, hy0, hw, hy1 - hy0, "v-card-acc", 10), t(cx, 62, "ONE GENERIC", "v-ma", "middle"), t(cx, 88, "REST", "v-t", "middle"),
-          t(cx, 108, "connector", "v-t", "middle"), t(cx, 140, "URL · Auth", "v-s", "middle"), t(cx, 160, "Pagination · Path", "v-s", "middle"))
-    s.add(t(0, 216, "35+ new sources", "v-t"), t(0, 236, "in under 3 months", "v-s"),
-          t(440, 216, "200+ live", "v-t", "end"), t(440, 236, "customer pipelines", "v-s", "end"))
-    s.add(rect(0, 262, 440, 66, "v-card", 8), t(16, 286, "AT NEXLA", "v-m"), t(16, 312, "A config layer on top: ~3 weeks to under 2 days", "v-s"))
-    return s.render(340, title, desc)
+    W = 350 if mobile else 440
+    title = "A REST API engine: one config file per source"
+    desc = ("A config file per source feeds one REST API engine that handles auth, pagination, records path and schema. "
+            "The engine produces a ready connector and pipeline. Before, a custom connector per source took weeks. After, a config file per source takes hours.")
+    s = Svg("v-connector", mobile, W)
+    g = 8 if mobile else 12
+    cw = (W - 2 * g) / 3
+    for i, name in enumerate(["Source A", "Source B", "Source C"]):
+        x = i * (cw + g)
+        cx = round(x + cw / 2, 1)
+        s.add(rect(round(x, 1), 0, round(cw, 1), 54, "v-card", 8), t(cx, 24, name, "v-t", "middle"), t(cx, 45, "config file", "v-s", "middle"))
+        s.arrow(cx, 56, cx, 84)
+    ey = 88
+    sub = ["Auth · Pagination ·", "Records path · Schema"] if mobile else ["Auth · Pagination · Records path · Schema"]
+    eh = 52 + 21 * len(sub) if mobile else 52 + 20 * len(sub)
+    s.add(rect(0, ey, W, eh, "v-card-acc", 10), t(16, ey + 30, "REST API engine", "v-t"))
+    for i, ln in enumerate(sub):
+        s.add(t(16, ey + 54 + (21 if mobile else 20) * i, ln, "v-s"))
+    s.arrow(W // 2, ey + eh + 2, W // 2, ey + eh + 28)
+    ky = ey + eh + 32
+    s.add(rect(0, ky, W, 62, "v-card-ink", 8), t(16, ky + 28, "Ready connector and pipeline", "v-t"), t(16, ky + 51, "Records flow incrementally", "v-s"))
+    y = ky + 62 + 26
+    s.add(f'<line class="v-grid" x1="0" y1="{y}" x2="{W}" y2="{y}"/>')
+    y += 16
+    for tag, tcls, txt, big, row in [("BEFORE", "v-m", "A custom connector per source", "Weeks", "v-row"), ("AFTER", "v-ma", "A config file per source", "Hours", "v-row-acc")]:
+        if mobile:
+            s.add(rect(0, y, W, 66, row, 8), t(14, y + 26, tag, tcls), t(W - 14, y + 28, big, "v-big" if big == "Hours" else "v-t", "end"), t(14, y + 52, txt, "v-s"))
+            y += 76
+        else:
+            s.add(rect(0, y, W, 46, row, 8), t(14, y + 28, tag, tcls), t(84, y + 28, txt, "v-s"), t(W - 14, y + 30, big, "v-big" if big == "Hours" else "v-t", "end"))
+            y += 56
+    return s.render(y, title, desc)
 
 
 LANES = [
