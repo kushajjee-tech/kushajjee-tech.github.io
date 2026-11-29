@@ -11,7 +11,7 @@ pn: yes
 - **Problem** Every new source meant building another connector: auth, pagination, schema and errors, all done again. That was slow, and customers waited.
 - **My role** At Hevo, I owned source integrations for a 16-person team, 8 of them engineers. At Nexla, I was a product management consultant.
 - **What shipped** At Hevo, a generic REST API connector, plus a pre-flight config test, pipeline recovery from checkpoints, Data Spike Alerts and lookback windows. At Nexla, a config-driven layer that bundles chained and child calls into ready connectors.
-- **Result** At Hevo, 35+ new sources in under 3 months, 200+ live customer pipelines, and a source connection rate from 25% to 65%+. At Nexla, new source launches from about 3 weeks to under 2 days.
+- **Result** At Hevo, 35+ new sources in under 3 months and 200+ live customer pipelines. At Nexla, new source launches from about 3 weeks to under 2 days.
 :::
 
 ## See it {#see}
@@ -79,8 +79,6 @@ Most REST APIs follow the same few patterns. So the work of a new connector was 
 
 **What it changed.** A connector that doesn't connect is worth nothing, so four capabilities shipped alongside the connector. They are in [How it works](#connections).
 
-**Result:** source connection rate from 25% to 65%+. {{todo:how did you measure the 25% to 65%+?}}
-
 ## How it works {#how}
 
 ### One connector, any REST API (Hevo)
@@ -137,7 +135,6 @@ At Nexla I shipped the generic REST API connector and a config-driven wrapper on
 
 - 35+ new sources in under 3 months.
 - 200+ live customer pipelines.
-- Source connection rate from 25% to 65%+.
 - 7+ capabilities adopted by 35+ of the top 70 paying customers.
 - 9 source integrations launched, powering 290+ pipelines and 236M+ events a month.
 

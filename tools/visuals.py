@@ -61,39 +61,39 @@ def save(name, mobile, svg):
     (OUT / (f"{name}.m.svg" if mobile else f"{name}.svg")).write_text(svg, encoding="utf-8")
 
 
-LAYERS = [
-    ("1", "Source Integrations", "Pull data in from the customer's tools"),
-    ("2", "Metrics Library", "Standardise the data into metrics"),
-    ("3", "Automated Pulsing", "Sits between the metrics and the insights"),
-    ("4", "AI insights", "Flag what needs intervention, recommend next actions"),
-    ("5", "Ask AX", "Chat and voice assistant for diagnosing issues"),
+LAYERS = [  # top to bottom: each layer reads from the one beneath it
+    ("Ask AX", "Chat and voice, on top of the dashboard"),
+    ("Dashboard", "What needs a leader, and the next step"),
+    ("Knowledge graph", "One graph of the program, built from the tools"),
+    ("Source integrations", "ServiceNow, Jira, Slack, Teams, transcripts"),
 ]
 
 
 def layers(mobile):
     W = 350 if mobile else 440
     s = Svg("v-layers", mobile, W)
-    top_w, bot_w = (260, 310) if mobile else (240, 360)
+    top_w, bot_w = (310, 260) if mobile else (360, 240)
     ty, sub0, step, pad = (27, 51, 21, 14) if mobile else (24, 44, 18, 12)
+    GAP = 22
     y = 0
-    s.add(rect((W - top_w) // 2, y, top_w, 34, "v-ext", 17), t(W // 2, y + 23, "Customer's enterprise tools", "v-s", "middle"))
-    y += 34
-    for num, title, sub in LAYERS:
-        s.arrow(W // 2, y + 2, W // 2, y + 18)
-        y += 20
+    s.add(rect((W - top_w) // 2, y, top_w, 34, "v-ext", 17), t(W // 2, y + 23, "Leader sees what needs them, and acts", "v-s", "middle"))
+    prev_bottom = y + 34
+    y = prev_bottom + GAP
+    for title, sub in LAYERS:
+        s.arrow(W // 2, y - 2, W // 2, prev_bottom + 3)       # each layer feeds the one above it
         lines = wrap_words(sub, 34) if mobile else [sub]
         h = sub0 + step * (len(lines) - 1) + pad
-        cls = "v-card-ink" if num == "4" else "v-card"
-        s.add(rect(0, y, W, h, cls, 8), t(16, y + ty, num, "v-ma"), t(38, y + ty, title, "v-t"))
+        cls = "v-card-ink" if title == "Knowledge graph" else "v-card"
+        s.add(rect(0, y, W, h, cls, 8), t(16, y + ty, title, "v-t"))
         for i, ln in enumerate(lines):
-            s.add(t(38, y + sub0 + step * i - 4, ln, "v-s"))
-        y += h
-    s.arrow(W // 2, y + 2, W // 2, y + 18)
-    y += 20
-    s.add(rect((W - bot_w) // 2, y, bot_w, 34, "v-ext", 17), t(W // 2, y + 23, "Leader sees what needs them, and acts", "v-s", "middle"))
+            s.add(t(16, y + sub0 + step * i - 4, ln, "v-s"))
+        prev_bottom = y + h
+        y = prev_bottom + GAP
+    s.arrow(W // 2, y - 2, W // 2, prev_bottom + 3)
+    s.add(rect((W - bot_w) // 2, y, bot_w, 34, "v-ext", 17), t(W // 2, y + 23, "Customer's enterprise tools", "v-s", "middle"))
     y += 34
-    return s.render(y + 4, "The AIM platform layers",
-                    "Five layers from the customer's tools to the leader: Source Integrations, Metrics Library, Automated Pulsing, AI insights with recommended actions, and Ask AX.")
+    return s.render(y + 4, "The AIM stack",
+                    "Four layers, each reading from the one beneath it. Source integrations pull in data from ServiceNow, Jira, Slack, Teams and meeting transcripts. A knowledge graph is built from it. The dashboard reads the graph and shows a leader what needs them. Ask AX sits on top of the dashboard, in chat and voice.")
 
 
 def ask_ax(mobile):

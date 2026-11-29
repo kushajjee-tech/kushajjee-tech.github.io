@@ -54,7 +54,7 @@
 <div class="case-grid">
 <nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#tldr">TL;DR</a></li><li><a href="#see">See it</a></li><li><a href="#context">Context</a></li><li><a href="#problem">The problem</a></li><li><a href="#role">My role</a></li><li><a href="#why">Why this problem</a></li><li><a href="#decisions">Key decisions</a></li><li><a href="#how">How it works</a></li><li><a href="#shipped">What shipped</a></li><li><a href="#result">Results</a></li><li><a href="#change">What I&rsquo;d do differently</a></li></ol></nav>
 <article class="prose">
-<aside class="tldr" id="tldr" aria-label="Summary"><h2>TL;DR</h2><dl><div><dt>Problem</dt><dd>Every new source meant building another connector: auth, pagination, schema and errors, all done again. That was slow, and customers waited.</dd></div><div><dt>My role</dt><dd>At Hevo, I owned source integrations for a 16-person team, 8 of them engineers. At Nexla, I was a product management consultant.</dd></div><div><dt>What shipped</dt><dd>At Hevo, a generic REST API connector, plus a pre-flight config test, pipeline recovery from checkpoints, Data Spike Alerts and lookback windows. At Nexla, a config-driven layer that bundles chained and child calls into ready connectors.</dd></div><div><dt>Result</dt><dd>At Hevo, 35+ new sources in under 3 months, 200+ live customer pipelines, and a source connection rate from 25% to 65%+. At Nexla, new source launches from about 3 weeks to under 2 days.</dd></div></dl></aside>
+<aside class="tldr" id="tldr" aria-label="Summary"><h2>TL;DR</h2><dl><div><dt>Problem</dt><dd>Every new source meant building another connector: auth, pagination, schema and errors, all done again. That was slow, and customers waited.</dd></div><div><dt>My role</dt><dd>At Hevo, I owned source integrations for a 16-person team, 8 of them engineers. At Nexla, I was a product management consultant.</dd></div><div><dt>What shipped</dt><dd>At Hevo, a generic REST API connector, plus a pre-flight config test, pipeline recovery from checkpoints, Data Spike Alerts and lookback windows. At Nexla, a config-driven layer that bundles chained and child calls into ready connectors.</dd></div><div><dt>Result</dt><dd>At Hevo, 35+ new sources in under 3 months and 200+ live customer pipelines. At Nexla, new source launches from about 3 weeks to under 2 days.</dd></div></dl></aside>
 <h2 id="see">See it</h2>
 <p>There is no demo, repo or deck to link. The Hevo and Nexla work is proprietary, so I can&rsquo;t show the product, and I won&rsquo;t fake a screenshot.</p>
 <p>The two diagrams in <a href="#how">How it works</a> are schematics, labelled as such. One shows how a config becomes a pipeline. The other shows how Nexla&rsquo;s config layer shortened a launch.</p>
@@ -93,7 +93,6 @@
 <h3>3. Fix setup failures before adding more sources</h3>
 <p><strong>The decision.</strong> Work on getting customers connected, not only on adding sources. Setup was where customers dropped off.</p>
 <p><strong>What it changed.</strong> A connector that doesn&rsquo;t connect is worth nothing, so four capabilities shipped alongside the connector. They are in <a href="#connections">How it works</a>.</p>
-<p><strong>Result:</strong> source connection rate from 25% to 65%+. <mark class="todo">TODO(Kushaj): how did you measure the 25% to 65%+?</mark></p>
 <h2 id="how">How it works</h2>
 <h3>One connector, any REST API (Hevo)</h3>
 <p>A config file is the only thing that changes per source. Everything else is the same engine.</p>
@@ -326,7 +325,6 @@
 <ul>
 <li>35+ new sources in under 3 months.</li>
 <li>200+ live customer pipelines.</li>
-<li>Source connection rate from 25% to 65%+.</li>
 <li>7+ capabilities adopted by 35+ of the top 70 paying customers.</li>
 <li>9 source integrations launched, powering 290+ pipelines and 236M+ events a month.</li>
 </ul>

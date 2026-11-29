@@ -16,7 +16,7 @@ summary: AIM flags what needs a leader's intervention and lets them take the nex
 metric: 3 of 5 paying accounts managed, incl. the $250K/yr largest
 href: /work/ai-insights-platform/
 visual: v-layers
-notice: Notice: data enters at the first layer, and a leader acts on what comes out of the last.
+notice: Notice: data enters at the bottom, and a leader acts on what comes out of the top.
 
 ## 02
 eyebrow: Axiamatic · Ask AX
