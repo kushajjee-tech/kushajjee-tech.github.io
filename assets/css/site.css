@@ -180,7 +180,7 @@ a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness:
 .toc a { color: var(--ink); text-decoration: none; }
 .toc a:hover, .toc a[aria-current="true"] { color: var(--accent); text-decoration: underline; }
 .prose { min-width: 0; }
-@media (min-width: 900px) {
+@media (min-width: 960px) {
   .case-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
   .toc { grid-column: 1 / span 3; position: sticky; top: 96px; align-self: start; margin: 0; }
   .toc ol { display: block; }
