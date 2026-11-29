@@ -66,7 +66,6 @@
 <h2 id="problem">The problem</h2>
 <p>Leaders of big programs find out about blockers late, from status meetings.</p>
 <p>The signals already exist. They are in Jira tickets, ServiceNow records, Slack and Teams threads, and meeting transcripts. But nobody reads all of it.</p>
-<p><mark class="todo">TODO(Kushaj): add the evidence: one customer example or quote of a leader learning about a blocker late, and why the CISO dashboard didn’t solve it.</mark></p>
 <h2 id="role">My role</h2>
 <p><strong>What I owned</strong></p>
 <ul>
@@ -83,36 +82,34 @@
 <h2 id="why">Why this problem</h2>
 <p>A leader running a big program needs one thing from its data: what needs me, and what do I do about it? A dashboard of everything doesn&rsquo;t answer that. A system that reads everything and shows only what needs a leader does.</p>
 <p>That is why I moved the product from a CISO dashboard to AIM.</p>
-<p><mark class="todo">TODO(Kushaj): what else did you weigh before the pivot (other bets, other buyers)? Add 2 to 3 sentences, with a number or an example if you have one.</mark></p>
 <h2 id="decisions">Key decisions</h2>
 <h3>1. Make AI insights the core of the product</h3>
 <p><strong>The decision.</strong> Move from a CISO dashboard to AIM, where AI-driven risk detection and recommended next actions are the product.</p>
 <p><strong>What it changed.</strong> The dashboard stopped being the core. Leaders can take the suggested next step from inside the platform, so the product ends in an action, not a read.</p>
 <h3>2. Scrub personal information before any AI step</h3>
 <p><strong>The decision.</strong> PII is removed from the data before anything else happens to it.</p>
+<p><strong>How.</strong> Names and other identifiers are replaced with consistent placeholders, so the same person stays recognisable across records without the AI knowing who they are.</p>
 <p><strong>What it changed.</strong> The AI never sees personal data.</p>
-<p><mark class="todo">TODO(Kushaj): were names blanked out, or replaced with consistent placeholders so the same person stays recognisable across records? Say which.</mark></p>
 <h3>3. One isolated container per customer</h3>
 <p><strong>The decision.</strong> Each customer account&rsquo;s data goes into its own container.</p>
 <p><strong>What it changed.</strong> One customer&rsquo;s data never mixes with another&rsquo;s.</p>
 <h3>4. Let the AI infer missing fields</h3>
 <p><strong>The decision.</strong> Not every source carries every field. A Jira ticket has a filed date and an owner. A meeting transcript has neither. For sources that don&rsquo;t carry a field, the AI infers it from the text.</p>
+<p><strong>How.</strong> AI-inferred values are marked as inferred and tied to the passage they came from. When the AI isn&rsquo;t sure, it leaves the field empty instead of guessing.</p>
 <p><strong>What it changed.</strong> Transcripts and chats feed the same graph as Jira tickets.</p>
-<p><mark class="todo">TODO(Kushaj): are AI-inferred values marked as inferred and tied to the passage they came from? What happens when the AI isn’t sure?</mark></p>
 <h3>5. Keep extraction and graph building as separate steps</h3>
 <p><strong>The decision.</strong> The AI extraction step fills the gaps. Building the graph is a separate step after it.</p>
-<p><mark class="todo">TODO(Kushaj): why keep these two steps separate?</mark></p>
+<p><strong>Why.</strong> Extraction can be re-run or tested on its own, for example when the model or the prompt changes, without rebuilding the graph. The graph is built only from records that are already in the common shape.</p>
 <h3>6. One knowledge graph underneath the dashboard and Ask AX</h3>
 <p><strong>The decision.</strong> The dashboard reads from the graph. Ask AX queries the graph directly.</p>
 <p><strong>What it changed.</strong> Both show the same facts.</p>
 <h3>7. Show where every fact comes from</h3>
 <p><strong>The decision.</strong> What the dashboard shows, and what Ask AX answers, should point back to the actual source, so a leader can check it.</p>
+<p><strong>How.</strong> Every insight links to the records it was built from: the Jira ticket, the Slack message or the passage in a meeting transcript.</p>
 <p><strong>What it changed.</strong> A leader can verify a claim instead of taking the AI&rsquo;s word for it. This is also what fixed the trust problem in <a href="/work/ask-ax/#trust">Ask AX</a>.</p>
-<p><mark class="todo">TODO(Kushaj): how does the dashboard show the source of an insight?</mark></p>
 <h3 id="onboarding">8. Let prospects see it work before they buy</h3>
 <p><strong>The decision.</strong> Build onboarding as AI-driven workflows. They set up a customer&rsquo;s initiatives and projects, connect their sources and pull the data. If a prospect isn&rsquo;t ready to share data, the workflow generates sample data instead.</p>
 <p><strong>What it changed.</strong> Prospects see how the system performs before they decide to buy.</p>
-<p><mark class="todo">TODO(Kushaj): onboarding details: how long it takes, and what a prospect sees at the end.</mark></p>
 <h2 id="how">How it works</h2>
 <p>Here is the path data takes, from a leader&rsquo;s tools to a leader&rsquo;s next action.</p>
 <figure class="figure wide"><svg class="svg-d" viewBox="0 0 720 1120" role="img" aria-labelledby="t-ah-platform d-ah-platform" focusable="false">
@@ -264,13 +261,13 @@
 <path class="dg-line" d="M175.0 1121.5 V1132.5 H22.0 V1451.0 H31.0" marker-end="url(#ah-platform-m)"/>
 </svg><figcaption>Notice: the knowledge graph is the one box everything above it feeds and everything below it reads from. A schematic of the data path, not a product screenshot.</figcaption></figure>
 <ol>
-<li><strong>Source integrations.</strong> Separate integrations for ServiceNow, Jira, Slack and Teams each pull data in. <mark class="todo">TODO(Kushaj): how do meeting transcripts arrive?</mark></li>
+<li><strong>Source integrations.</strong> Separate integrations for ServiceNow, Jira, Slack and Teams each pull data in.</li>
 <li><strong>PII scrubbing.</strong> Personal information is removed before anything else happens to the data, so the AI never sees it.</li>
 <li><strong>Tenant-separated container.</strong> Each customer account&rsquo;s data goes into its own isolated container. One customer&rsquo;s data never mixes with another&rsquo;s.</li>
-<li><strong>Normalization.</strong> Every record, whatever tool it came from, is put into one common shape: identity, what, when, owner and the other common fields. Not every source can fill every field. <mark class="todo">TODO(Kushaj): list the full field set.</mark></li>
-<li><strong>AI extraction.</strong> This step fills the gaps. A Jira ticket already carries its filed date and owner. A meeting transcript carries neither, so the AI infers them from the text. <mark class="todo">TODO(Kushaj): what else does the AI extract beyond these fields, for example issues, blockers or dependencies?</mark></li>
-<li><strong>Knowledge graph.</strong> A separate step. The normalized records, both source-provided and AI-inferred, become a graph of entities and the relationships between them. <mark class="todo">TODO(Kushaj): entity types and the graph database used.</mark></li>
-<li><strong>Dashboard.</strong> It pulls its data from the knowledge graph. It shows what needs intervention, with recommended next steps. <mark class="todo">TODO(Kushaj): how are the next steps produced?</mark></li>
+<li><strong>Normalization.</strong> Every record, whatever tool it came from, is put into one common shape: identity, what, when, owner and the other common fields. Not every source can fill every field.</li>
+<li><strong>AI extraction.</strong> This step fills the gaps. A Jira ticket already carries its filed date and owner. A meeting transcript carries neither, so the AI infers them from the text. It also picks out the things a leader cares about: risks, issues and blockers.</li>
+<li><strong>Knowledge graph.</strong> A separate step. The normalized records, both source-provided and AI-inferred, become a graph of entities and the relationships between them.</li>
+<li><strong>Dashboard.</strong> It pulls its data from the knowledge graph. It shows what needs intervention, with recommended next steps. The LLM writes each next step from the issue and the records linked to it in the graph, and each step links back to those records.</li>
 <li><strong>Ask AX</strong> is the next layer on top of the dashboard. The leader asks about what the dashboard shows, in chat or voice. Its queries run directly on the knowledge graph, not on the dashboard&rsquo;s computed data. <a href="/work/ask-ax/">The Ask AX case study</a> has the detail.</li>
 </ol>
 <p>Further reading: <a href="https://neo4j.com/blog/developer/construct-knowledge-graphs-unstructured-text/" target="_blank" rel="noopener">how LLMs build knowledge graphs from unstructured text</a> and <a href="https://www.red-gate.com/simple-talk/data-security-privacy-compliance/how-to-anonymize-pii-in-llm-pipelines-5-key-techniques-explained/" target="_blank" rel="noopener">anonymizing PII before LLM pipelines</a>.</p>

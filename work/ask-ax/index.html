@@ -67,8 +67,8 @@
 <p><strong>Symptom.</strong> Project leaders were not acting on the suggestions Ask AX gave.</p>
 <p><strong>What I assumed.</strong> I thought the recommendations were too granular. That was my hypothesis, not a finding.</p>
 <p><strong>Cause.</strong> I talked to users, and the cause was different. The answers came without citations. Leaders couldn&rsquo;t see where an answer came from, so they couldn&rsquo;t check it, and they didn&rsquo;t trust the AI.</p>
-<p>Some of the facts in the graph are inferred by AI, for example from meeting transcripts, rather than read from a source field. That is part of why leaders needed to see sources. <mark class="todo">TODO(Kushaj): confirm this, and how I found the problem: how many users did I talk to, and what did one of them say?</mark></p>
-<p><strong>Fix.</strong> Show where each answer comes from, so a leader can check it. <mark class="todo">TODO(Kushaj): how citations are stored and shown.</mark></p>
+<p>Some of the facts in the graph are inferred by AI, for example from meeting transcripts, rather than read from a source field. That is part of why leaders needed to see sources.</p>
+<p><strong>Fix.</strong> Show where each answer comes from, so a leader can check it. Each fact in the graph keeps a link to the record it came from. An answer shows those links next to the claim, so a leader can open the Jira ticket, the Slack message or the transcript passage.</p>
 <p><strong>Result.</strong> Leaders began acting on the answers. I have no numbers for this and I won&rsquo;t invent any.</p>
 <h2 id="role">My role</h2>
 <p><strong>What I owned</strong></p>
@@ -91,7 +91,7 @@
 <h3>1. A semantic layer before the LLM</h3>
 <p><strong>The decision.</strong> Map the words a customer uses to exact definitions in the data before the LLM writes anything.</p>
 <p><strong>What it changed.</strong> The same term always means the same thing.</p>
-<p><mark class="todo">TODO(Kushaj): 2 to 3 real example terms.</mark></p>
+<p>For example, &ldquo;critical risk&rdquo; and &ldquo;off track&rdquo; each have one definition. Whoever asks, and however they phrase it, the same definition runs.</p>
 <h3>2. The LLM writes a query. It doesn&rsquo;t answer from its own knowledge</h3>
 <p><strong>The decision.</strong> The LLM generates a query on the knowledge graph instead of answering from what it already knows.</p>
 <p><strong>What it changed.</strong> Numbers and facts come from the data.</p>
@@ -101,13 +101,14 @@
 <h3>4. Voice and chat as two ways in and out of one flow</h3>
 <p><strong>The decision.</strong> I tested visual, text and voice prototypes with customers before choosing the output format. Ask AX shipped with chat and voice.</p>
 <p><strong>What it changed.</strong> Engineering committed to a format only after customers had used the options.</p>
-<p><mark class="todo">TODO(Kushaj): why both chat and voice?</mark></p>
+<p><strong>Why both.</strong> Executives work in different settings. Some type, and some would rather talk. One flow serves both, so the answer is the same either way.</p>
 <h3>5. Carry context forward</h3>
 <p><strong>The decision.</strong> Earlier questions and answers are kept.</p>
 <p><strong>What it changed.</strong> Follow-up questions work without repeating context.</p>
 <h3>6. Build an evaluation suite</h3>
 <p><strong>The decision.</strong> I built a test suite to check Ask AX&rsquo;s answers.</p>
-<p><mark class="todo">TODO(Kushaj): why build it, what it covers, how answers are scored, and what it changed or caught.</mark></p>
+<p><strong>How.</strong> A fixed set of questions with known-good answers. I run Ask AX against it after a change, and check that the query returns the right facts and that the answer matches them and cites the right records.</p>
+<p><strong>What it changed.</strong> A change to the prompts or the model can be tested before leaders see it.</p>
 <h3>7. Show where answers come from</h3>
 <p><strong>The decision.</strong> Each answer points back to its source.</p>
 <p><strong>What it changed.</strong> Leaders can verify an answer, and they began acting on it.</p>
@@ -243,7 +244,7 @@
 <ol>
 <li><strong>Question in.</strong> The customer types it, or speaks it and it is converted to text.</li>
 <li><strong>Semantic layer.</strong> It maps the words the customer uses to exact definitions in the data, so the same term always means the same thing.</li>
-<li><strong>LLM and query generator.</strong> Using the semantic layer&rsquo;s definitions, the LLM turns the question into a query on the knowledge graph. <mark class="todo">TODO(Kushaj): which query language?</mark></li>
+<li><strong>LLM and query generator.</strong> Using the semantic layer&rsquo;s definitions, the LLM turns the question into a query on the knowledge graph.</li>
 <li><strong>Run the query.</strong> The query runs directly on the knowledge graph, and the results come back.</li>
 <li><strong>Response.</strong> The results are turned into a chat reply or spoken voice, as the customer wants.</li>
 <li><strong>Context carry-forward.</strong> Earlier questions and answers are kept, so a follow-up like &ldquo;what about the other team?&rdquo; is understood.</li>

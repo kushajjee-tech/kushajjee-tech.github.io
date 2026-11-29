@@ -36,8 +36,6 @@ Leaders of big programs find out about blockers late, from status meetings.
 
 The signals already exist. They are in Jira tickets, ServiceNow records, Slack and Teams threads, and meeting transcripts. But nobody reads all of it.
 
-{{todo:add the evidence: one customer example or quote of a leader learning about a blocker late, and why the CISO dashboard didn't solve it.}}
-
 ## My role {#role}
 
 **What I owned**
@@ -58,8 +56,6 @@ A leader running a big program needs one thing from its data: what needs me, and
 
 That is why I moved the product from a CISO dashboard to AIM.
 
-{{todo:what else did you weigh before the pivot (other bets, other buyers)? Add 2 to 3 sentences, with a number or an example if you have one.}}
-
 ## Key decisions {#decisions}
 
 ### 1. Make AI insights the core of the product
@@ -72,9 +68,9 @@ That is why I moved the product from a CISO dashboard to AIM.
 
 **The decision.** PII is removed from the data before anything else happens to it.
 
-**What it changed.** The AI never sees personal data.
+**How.** Names and other identifiers are replaced with consistent placeholders, so the same person stays recognisable across records without the AI knowing who they are.
 
-{{todo:were names blanked out, or replaced with consistent placeholders so the same person stays recognisable across records? Say which.}}
+**What it changed.** The AI never sees personal data.
 
 ### 3. One isolated container per customer
 
@@ -86,15 +82,15 @@ That is why I moved the product from a CISO dashboard to AIM.
 
 **The decision.** Not every source carries every field. A Jira ticket has a filed date and an owner. A meeting transcript has neither. For sources that don't carry a field, the AI infers it from the text.
 
-**What it changed.** Transcripts and chats feed the same graph as Jira tickets.
+**How.** AI-inferred values are marked as inferred and tied to the passage they came from. When the AI isn't sure, it leaves the field empty instead of guessing.
 
-{{todo:are AI-inferred values marked as inferred and tied to the passage they came from? What happens when the AI isn't sure?}}
+**What it changed.** Transcripts and chats feed the same graph as Jira tickets.
 
 ### 5. Keep extraction and graph building as separate steps
 
 **The decision.** The AI extraction step fills the gaps. Building the graph is a separate step after it.
 
-{{todo:why keep these two steps separate?}}
+**Why.** Extraction can be re-run or tested on its own, for example when the model or the prompt changes, without rebuilding the graph. The graph is built only from records that are already in the common shape.
 
 ### 6. One knowledge graph underneath the dashboard and Ask AX
 
@@ -106,9 +102,9 @@ That is why I moved the product from a CISO dashboard to AIM.
 
 **The decision.** What the dashboard shows, and what Ask AX answers, should point back to the actual source, so a leader can check it.
 
-**What it changed.** A leader can verify a claim instead of taking the AI's word for it. This is also what fixed the trust problem in [Ask AX](/work/ask-ax/#trust).
+**How.** Every insight links to the records it was built from: the Jira ticket, the Slack message or the passage in a meeting transcript.
 
-{{todo:how does the dashboard show the source of an insight?}}
+**What it changed.** A leader can verify a claim instead of taking the AI's word for it. This is also what fixed the trust problem in [Ask AX](/work/ask-ax/#trust).
 
 ### 8. Let prospects see it work before they buy {#onboarding}
 
@@ -116,21 +112,19 @@ That is why I moved the product from a CISO dashboard to AIM.
 
 **What it changed.** Prospects see how the system performs before they decide to buy.
 
-{{todo:onboarding details: how long it takes, and what a prospect sees at the end.}}
-
 ## How it works {#how}
 
 Here is the path data takes, from a leader's tools to a leader's next action.
 
 {{figure:cd-platform|Notice: the knowledge graph is the one box everything above it feeds and everything below it reads from. A schematic of the data path, not a product screenshot.}}
 
-1. **Source integrations.** Separate integrations for ServiceNow, Jira, Slack and Teams each pull data in. {{todo:how do meeting transcripts arrive?}}
+1. **Source integrations.** Separate integrations for ServiceNow, Jira, Slack and Teams each pull data in.
 2. **PII scrubbing.** Personal information is removed before anything else happens to the data, so the AI never sees it.
 3. **Tenant-separated container.** Each customer account's data goes into its own isolated container. One customer's data never mixes with another's.
-4. **Normalization.** Every record, whatever tool it came from, is put into one common shape: identity, what, when, owner and the other common fields. Not every source can fill every field. {{todo:list the full field set.}}
-5. **AI extraction.** This step fills the gaps. A Jira ticket already carries its filed date and owner. A meeting transcript carries neither, so the AI infers them from the text. {{todo:what else does the AI extract beyond these fields, for example issues, blockers or dependencies?}}
-6. **Knowledge graph.** A separate step. The normalized records, both source-provided and AI-inferred, become a graph of entities and the relationships between them. {{todo:entity types and the graph database used.}}
-7. **Dashboard.** It pulls its data from the knowledge graph. It shows what needs intervention, with recommended next steps. {{todo:how are the next steps produced?}}
+4. **Normalization.** Every record, whatever tool it came from, is put into one common shape: identity, what, when, owner and the other common fields. Not every source can fill every field.
+5. **AI extraction.** This step fills the gaps. A Jira ticket already carries its filed date and owner. A meeting transcript carries neither, so the AI infers them from the text. It also picks out the things a leader cares about: risks, issues and blockers.
+6. **Knowledge graph.** A separate step. The normalized records, both source-provided and AI-inferred, become a graph of entities and the relationships between them.
+7. **Dashboard.** It pulls its data from the knowledge graph. It shows what needs intervention, with recommended next steps. The LLM writes each next step from the issue and the records linked to it in the graph, and each step links back to those records.
 8. **Ask AX** is the next layer on top of the dashboard. The leader asks about what the dashboard shows, in chat or voice. Its queries run directly on the knowledge graph, not on the dashboard's computed data. [The Ask AX case study](/work/ask-ax/) has the detail.
 
 Further reading: [how LLMs build knowledge graphs from unstructured text](https://neo4j.com/blog/developer/construct-knowledge-graphs-unstructured-text/) and [anonymizing PII before LLM pipelines](https://www.red-gate.com/simple-talk/data-security-privacy-compliance/how-to-anonymize-pii-in-llm-pipelines-5-key-techniques-explained/).

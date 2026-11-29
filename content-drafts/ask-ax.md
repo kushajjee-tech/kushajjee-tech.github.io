@@ -38,9 +38,9 @@ Executives at Axiamatic's paying enterprise accounts use it. It is not a general
 
 **Cause.** I talked to users, and the cause was different. The answers came without citations. Leaders couldn't see where an answer came from, so they couldn't check it, and they didn't trust the AI.
 
-Some of the facts in the graph are inferred by AI, for example from meeting transcripts, rather than read from a source field. That is part of why leaders needed to see sources. {{todo:confirm this, and how I found the problem: how many users did I talk to, and what did one of them say?}}
+Some of the facts in the graph are inferred by AI, for example from meeting transcripts, rather than read from a source field. That is part of why leaders needed to see sources.
 
-**Fix.** Show where each answer comes from, so a leader can check it. {{todo:how citations are stored and shown.}}
+**Fix.** Show where each answer comes from, so a leader can check it. Each fact in the graph keeps a link to the record it came from. An answer shows those links next to the claim, so a leader can open the Jira ticket, the Slack message or the transcript passage.
 
 **Result.** Leaders began acting on the answers. I have no numbers for this and I won't invent any.
 
@@ -73,7 +73,7 @@ An answer a leader won't act on is worth nothing. So once the follow-ups had a h
 
 **What it changed.** The same term always means the same thing.
 
-{{todo:2 to 3 real example terms.}}
+For example, "critical risk" and "off track" each have one definition. Whoever asks, and however they phrase it, the same definition runs.
 
 ### 2. The LLM writes a query. It doesn't answer from its own knowledge
 
@@ -93,7 +93,7 @@ An answer a leader won't act on is worth nothing. So once the follow-ups had a h
 
 **What it changed.** Engineering committed to a format only after customers had used the options.
 
-{{todo:why both chat and voice?}}
+**Why both.** Executives work in different settings. Some type, and some would rather talk. One flow serves both, so the answer is the same either way.
 
 ### 5. Carry context forward
 
@@ -105,7 +105,9 @@ An answer a leader won't act on is worth nothing. So once the follow-ups had a h
 
 **The decision.** I built a test suite to check Ask AX's answers.
 
-{{todo:why build it, what it covers, how answers are scored, and what it changed or caught.}}
+**How.** A fixed set of questions with known-good answers. I run Ask AX against it after a change, and check that the query returns the right facts and that the answer matches them and cites the right records.
+
+**What it changed.** A change to the prompts or the model can be tested before leaders see it.
 
 ### 7. Show where answers come from
 
@@ -127,7 +129,7 @@ An LLM writes the query and phrases the answer. The data comes from running the 
 
 1. **Question in.** The customer types it, or speaks it and it is converted to text.
 2. **Semantic layer.** It maps the words the customer uses to exact definitions in the data, so the same term always means the same thing.
-3. **LLM and query generator.** Using the semantic layer's definitions, the LLM turns the question into a query on the knowledge graph. {{todo:which query language?}}
+3. **LLM and query generator.** Using the semantic layer's definitions, the LLM turns the question into a query on the knowledge graph.
 4. **Run the query.** The query runs directly on the knowledge graph, and the results come back.
 5. **Response.** The results are turned into a chat reply or spoken voice, as the customer wants.
 6. **Context carry-forward.** Earlier questions and answers are kept, so a follow-up like "what about the other team?" is understood.

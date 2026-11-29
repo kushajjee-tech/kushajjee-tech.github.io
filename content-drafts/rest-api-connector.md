@@ -55,15 +55,13 @@ At Nexla the same cost showed up in time. A new data-source launch took about th
 
 Most REST APIs follow the same few patterns. So the work of a new connector was mostly repeated work. One connector plus a config could cover them.
 
-{{todo:what else did you weigh at Hevo before choosing this? Add 1 to 2 sentences if you remember.}}
-
 ## Key decisions {#decisions}
 
 ### 1. One generic connector instead of one per source {#generic}
 
 **The decision.** Build one connector that works with any REST API, instead of a dedicated connector for each.
 
-**What it changed.** Each new source is cheaper, and odd APIs are handled through config. Long-tail sources no longer needed engineering work, so a customer could connect a source we had never built. Usage of the generic connector also showed which sources deserved a native connector.
+**What it changed.** Each new source is cheaper, and odd APIs are handled through config. Long-tail sources no longer needed engineering work, so a customer could connect a source we had never built. Usage of the generic connector also showed which sources deserved a native connector. It suits the kind of REST API behind CRMs such as HubSpot or Pipedrive, and accounting tools such as QuickBooks.
 
 **Result:** 35+ new sources in under 3 months, and 200+ live customer pipelines.
 
@@ -88,8 +86,8 @@ A config file is the only thing that changes per source. Everything else is the 
 {{figure:cd-connector|Notice: only the config file changes per source. A schematic of how a config becomes a pipeline, not a product screenshot.}}
 
 1. **Config.** It describes the API: base URL, endpoints and parameters.
-2. **Auth.** Whichever way the source authenticates. {{todo:which auth types actually shipped?}}
-3. **Pagination.** How to page through the results. {{todo:which pagination types actually shipped?}}
+2. **Auth.** Whichever way the source authenticates. OAuth 2.0, basic auth, API key or token, and key-pair auth.
+3. **Pagination.** How to page through the results. Cursor-based and pointer-based (next-link) pagination.
 4. **Records path.** Where in the response the actual records sit.
 5. **Schema.** Inferred from the records, with changes detected.
 6. **Pipeline.** Records flow to the destination, incrementally.
@@ -111,7 +109,7 @@ At Nexla I shipped the generic REST API connector and a config-driven wrapper on
 
 {{figure:cd-nexla|Notice: the work moves from building a connector per source to writing a config. A schematic of the launch path before and after, not a product screenshot.}}
 
-**Result:** new source launches from about 3 weeks to under 2 days. {{todo:is there a source where it took hours? I won't write "hours" until you confirm. Also: the Nexla sources and examples besides Pendo.}}
+**Result:** new source launches from about 3 weeks to under 2 days.
 
 ## What shipped {#shipped}
 

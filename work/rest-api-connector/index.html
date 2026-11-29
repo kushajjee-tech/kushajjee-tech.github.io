@@ -81,11 +81,10 @@
 <p><strong>What the team owned.</strong> Engineering built the connectors. I decided what to build and in what order.</p>
 <h2 id="why">Why this problem</h2>
 <p>Most REST APIs follow the same few patterns. So the work of a new connector was mostly repeated work. One connector plus a config could cover them.</p>
-<p><mark class="todo">TODO(Kushaj): what else did you weigh at Hevo before choosing this? Add 1 to 2 sentences if you remember.</mark></p>
 <h2 id="decisions">Key decisions</h2>
 <h3 id="generic">1. One generic connector instead of one per source</h3>
 <p><strong>The decision.</strong> Build one connector that works with any REST API, instead of a dedicated connector for each.</p>
-<p><strong>What it changed.</strong> Each new source is cheaper, and odd APIs are handled through config. Long-tail sources no longer needed engineering work, so a customer could connect a source we had never built. Usage of the generic connector also showed which sources deserved a native connector.</p>
+<p><strong>What it changed.</strong> Each new source is cheaper, and odd APIs are handled through config. Long-tail sources no longer needed engineering work, so a customer could connect a source we had never built. Usage of the generic connector also showed which sources deserved a native connector. It suits the kind of REST API behind CRMs such as HubSpot or Pipedrive, and accounting tools such as QuickBooks.</p>
 <p><strong>Result:</strong> 35+ new sources in under 3 months, and 200+ live customer pipelines.</p>
 <h3>2. Config files instead of code per source</h3>
 <p><strong>The decision.</strong> A source is described by a config file, not by new code.</p>
@@ -209,8 +208,8 @@
 </svg><figcaption>Notice: only the config file changes per source. A schematic of how a config becomes a pipeline, not a product screenshot.</figcaption></figure>
 <ol>
 <li><strong>Config.</strong> It describes the API: base URL, endpoints and parameters.</li>
-<li><strong>Auth.</strong> Whichever way the source authenticates. <mark class="todo">TODO(Kushaj): which auth types actually shipped?</mark></li>
-<li><strong>Pagination.</strong> How to page through the results. <mark class="todo">TODO(Kushaj): which pagination types actually shipped?</mark></li>
+<li><strong>Auth.</strong> Whichever way the source authenticates. OAuth 2.0, basic auth, API key or token, and key-pair auth.</li>
+<li><strong>Pagination.</strong> How to page through the results. Cursor-based and pointer-based (next-link) pagination.</li>
 <li><strong>Records path.</strong> Where in the response the actual records sit.</li>
 <li><strong>Schema.</strong> Inferred from the records, with changes detected.</li>
 <li><strong>Pipeline.</strong> Records flow to the destination, incrementally.</li>
@@ -304,7 +303,7 @@
 <text class="cd-t" x="30" y="749.0">Bundle</text>
 <text class="cd-s" x="30" y="770.0">The calls become one connector.</text>
 </svg><figcaption>Notice: the work moves from building a connector per source to writing a config. A schematic of the launch path before and after, not a product screenshot.</figcaption></figure>
-<p><strong>Result:</strong> new source launches from about 3 weeks to under 2 days. <mark class="todo">TODO(Kushaj): is there a source where it took hours? I won’t write &ldquo;hours&rdquo; until you confirm. Also: the Nexla sources and examples besides Pendo.</mark></p>
+<p><strong>Result:</strong> new source launches from about 3 weeks to under 2 days.</p>
 <h2 id="shipped">What shipped</h2>
 <p><strong>At Hevo Data</strong></p>
 <ul>
